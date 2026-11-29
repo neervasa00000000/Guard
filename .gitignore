@@ -48,6 +48,7 @@ fonts/
 # Approved synthetic/numerical figures and hash-only compressed results.
 !/research/pdf_writers/figures/
 !/research/pdf_writers/figures/*.png
+!/research/main_sweep/cases/**/*.csv.gz
 !/research/original_names/results/font_matched/**/*.csv.gz
 
 # Original text-bearing results stay local; release their *_notext.csv copies.

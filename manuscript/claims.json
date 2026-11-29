@@ -55,12 +55,12 @@
     {
       "id": "t7-five-release",
       "paper": "Table 7",
-      "printed": "1.157 ± 0.001",
+      "printed": "1.157 ± 0.0012",
       "source_path": "results/repeated_releases/five_release_se.json",
       "source_row": "WR N=10000 seed_index 5 and 6",
       "n": 10000,
       "seed": 20261130,
-      "note": "Means 1.1569637258 and 1.1569385518. Standard errors about 0.00118. Printed rounding is 1.157 ± 0.001."
+      "note": "Means 1.1569637258 and 1.1569385518. Monte Carlo standard errors 0.0011842635759 and 0.0011880643701, printed 1.157 ± 0.0012. Both rows use master seed 20261130, so they are not independent replicates. See results/repeated_releases/se_scatter.md."
     },
     {
       "id": "t7-r1-64",
@@ -191,6 +191,56 @@
       "n": 392,
       "seed": null,
       "note": "98 images times four grids, all matching. Locked by scripts/locked_values.json id snapping_matching_redactions."
+    },
+    {
+      "id": "pdf-start-unknown",
+      "paper": "section 4.4",
+      "printed": "4.064405051825068 bits, top-10 0",
+      "source_path": "results/controlled_pdf/summary.csv",
+      "source_row": "test,start,unknown",
+      "n": 240,
+      "seed": 20270228,
+      "note": "Unknown-policy start-aligned arm."
+    },
+    {
+      "id": "pdf-start-oracle",
+      "paper": "section 4.4",
+      "printed": "0.00018092746445582306 bits, top-10 0",
+      "source_path": "results/controlled_pdf/summary.csv",
+      "source_row": "test,start,oracle",
+      "n": 240,
+      "seed": 20270228,
+      "note": "Oracle start-aligned arm."
+    },
+    {
+      "id": "heldout-exact",
+      "paper": "section 4.4",
+      "printed": "0.07352941176470588",
+      "source_path": "research/pdf_writers/results/statistics.json",
+      "source_row": "heldout_font,exact",
+      "n": 816,
+      "seed": null,
+      "note": "Top-10 and truth-in are the same. 68 names. No-box top-10 is 0.08823529411764706."
+    },
+    {
+      "id": "c160",
+      "paper": "Table 5",
+      "printed": "0.0057925588424403",
+      "source_path": "research/main_sweep/data/per_person/tail_summary.csv",
+      "source_row": "pooled,start-aligned,160",
+      "n": 18,
+      "seed": null,
+      "note": "Max pointwise bits 14.56020421783338, 10 names, Liberation Serif 24 px."
+    },
+    {
+      "id": "doclaynet-prior",
+      "paper": "section 4.4",
+      "printed": "0.12264150943396226",
+      "source_path": "research/doclaynet_validation/results/summary.csv",
+      "source_row": "controlled_insertion,evaluation,16,matched_template_known,all",
+      "n": 954,
+      "seed": null,
+      "note": "prior_top10. 500 pages. Not the 11.97 percent Census-head rate."
     }
   ]
 }

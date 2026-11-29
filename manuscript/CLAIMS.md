@@ -9,7 +9,7 @@ Each row is a printed headline and the file that holds it. Machine-checked table
 | t5-pad-128 | Table 5 | surnames, layout box, A2, pen-anchored 128, n=36,000, top-10 0.06233333333333333, bits 0.07857667109264782 | `research/main_sweep/pooled/pooled.csv` |
 | t6-width-class | Table 6 | corrected width-only class, 18 cells, 5.2813030131 bits | `results/class_policies/pooled.csv` |
 | t6-four-edge | Table 6 | corrected four-edge class, 18 cells, 6.6543112091 bits | `results/class_policies/pooled.csv` |
-| t7-five-release | Table 7 | five-release padding 1.157 ± 0.001, from 1.1569637258 and 1.1569385518 at N=10,000, seed 20261130 | `results/repeated_releases/five_release_se.json` |
+| t7-five-release | Table 7 | five-release padding 1.157 ± 0.0012, from 1.1569637258 and 1.1569385518 at N=10,000, master seed 20261130. The two seed-index means are not independent | `results/repeated_releases/five_release_se.json` |
 | t7-r1 | Table 7 | R1 at R=64, bits 0.5986393826228226 for T=1, 2, 3 and 5 | `results/random_padding/part_a_headline.csv` |
 | t7-r2 | Table 7 | R2 at R=64 and T=5, bits 1.8373157955657073 | `results/random_padding/part_a_headline.csv` |
 | t8-weaker | Table 8 | surname top-10 rows for the weaker attackers | `research/main_sweep/pooled/pooled.csv` |
@@ -22,6 +22,14 @@ Each row is a printed headline and the file that holds it. Machine-checked table
 | pdf-counts | §4.4 | unknown-policy true name kept on 157 of 160 in-library exact pages and 8 of 80 held-out exact pages | `results/controlled_pdf/SUMMARY.md` |
 | font-alt | fonts | alternate Liberation Sans SHA-256 `f8ace1f892b2bd9dc1792ba7f097fa7588f84fed48321480e04de5390828221f` | `results/font_sensitivity/font_hashes.csv` |
 | snapping-392 | archive | 392 of 392 redactions match, not a table cell | `results/snapping_check/summary.csv` |
+| pdf-start-unknown | §4.4 | test, start-aligned, unknown policy, n=240, bits 4.064405051825068, top-10 0 | `results/controlled_pdf/summary.csv` |
+| pdf-start-oracle | §4.4 | test, start-aligned, oracle, n=240, bits 0.00018092746445582306, top-10 0 | `results/controlled_pdf/summary.csv` |
+| heldout-exact | §4.4 | held-out font, exact, n=816, 68 names, top-10 and truth-in 0.07352941176470588 | `research/pdf_writers/results/statistics.json` |
+| heldout-grid | §4.4 | held-out font, 16 px grid, top-10 0.2181372549019608, truth-in 0.8553921568627451, difference 0.12990196078431374 | `research/pdf_writers/results/statistics.json` |
+| c160 | Table 5 | pooled start-aligned width 160, mean bits 0.0057925588424403, max 14.56020421783338 at Liberation Serif 24 px, 10 names | `research/main_sweep/data/per_person/tail_summary.csv` |
+| doclaynet-prior | §4.4 | evaluation prior top-10 0.12264150943396226, n=954 | `research/doclaynet_validation/results/summary.csv` |
+
+The 25 case archives named in `research/main_sweep/cases/SHA256SUMS`, and the four knowledge-matched case archives named in `research/main_sweep/data/knowledge_matched/SHA256SUMS`, are in this tree. `results/tables/values.csv` is the rebuilt value table.
 
 The 0.055 [0.051, 0.059] and analytic 0.0586 pair is claim `t5-pad-24px-only`. It is the pooled start-aligned width-128 row. The 12 px and 16 px rows of that policy are 0, and the 24 px row divided by three is the pooled pair.
 

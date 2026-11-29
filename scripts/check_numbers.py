@@ -8,7 +8,7 @@ from number_checks import compare,compare_aggregate
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED = ROOT / "scripts" / "locked_values.json"
-VALUES = ROOT / "out" / "tables" / "values.csv"
+VALUES = ROOT / "results" / "tables" / "values.csv"
 
 
 def main():
@@ -16,7 +16,7 @@ def main():
         print("FAIL\tscripts/locked_values.json is missing")
         return 1
     if not VALUES.is_file():
-        print("FAIL\tout/tables/values.csv is missing; run scripts/regenerate_tables.py")
+        print("FAIL\tresults/tables/values.csv is missing; run scripts/regenerate_tables.py")
         return 1
     spec = json.loads(EXPECTED.read_text())
     got = {}
@@ -34,7 +34,7 @@ def main():
             continue
         if item["id"] not in got:
             failed += 1
-            print(f"FAIL\t{label}\tmissing from out/tables/values.csv")
+            print(f"FAIL\t{label}\tmissing from results/tables/values.csv")
             continue
         value = got[item["id"]]
         rule = item.get("rule", "abs")

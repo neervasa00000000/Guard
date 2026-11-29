@@ -1,0 +1,13 @@
+font,policy,mean_bits,n_cells,n_per_cell
+DejaVuSans,exact,7.3231257528,3,2000
+DejaVuSerif,exact,7.6981511771,3,2000
+LiberationMono,exact,4.5759361567,3,2000
+LiberationSans,exact,6.4427270911,3,2000
+LiberationSerif,exact,6.5976394654,3,2000
+NotoSans,exact,7.2965541628,3,2000
+DejaVuSans,ink-anchored-128,0.4847064856,3,2000
+DejaVuSerif,ink-anchored-128,0.6418980592,3,2000
+LiberationMono,ink-anchored-128,0.1491043732,3,2000
+LiberationSans,ink-anchored-128,0.0288057390,3,2000
+LiberationSerif,ink-anchored-128,0.0089307806,3,2000
+NotoSans,ink-anchored-128,0.2352594856,3,2000

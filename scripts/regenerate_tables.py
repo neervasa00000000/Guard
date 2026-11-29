@@ -458,11 +458,14 @@ def main():
     attacker_and_extra()
     table_a7()
     experiment_knowledge_matched()
-    with (OUT / "values.csv").open("w", newline="") as handle:
-        writer = csv.writer(handle)
-        writer.writerow(["id", "value"])
-        writer.writerows(VALUES)
-    print(f"Wrote {len(VALUES)} values to {OUT}")
+    tracked = ROOT / "results" / "tables"
+    tracked.mkdir(parents=True, exist_ok=True)
+    for path in (OUT / "values.csv", tracked / "values.csv"):
+        with path.open("w", newline="") as handle:
+            writer = csv.writer(handle, lineterminator="\n")
+            writer.writerow(["id", "value"])
+            writer.writerows(VALUES)
+    print(f"Wrote {len(VALUES)} values to {tracked / 'values.csv'}")
 
 
 if __name__ == "__main__":
