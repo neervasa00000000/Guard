@@ -1,0 +1,22 @@
+size_px,font,field_width_px,C_px,C_rule,share_full_line,share_tight_4edge_height,note
+12,DejaVuSans,109,109,C equals this font's field width,1.0000000000,1.0000000000,"Same left edge, same right edge, same full-line height. The ratio is 1."
+12,DejaVuSerif,111,111,C equals this font's field width,1.0000000000,1.0000000000,"Same left edge, same right edge, same full-line height. The ratio is 1."
+12,LiberationSans,97,97,C equals this font's field width,1.0000000000,1.0000000000,"Same left edge, same right edge, same full-line height. The ratio is 1."
+12,LiberationSerif,86,86,C equals this font's field width,1.0000000000,1.0000000000,"Same left edge, same right edge, same full-line height. The ratio is 1."
+12,NotoSans,104,104,C equals this font's field width,1.0000000000,1.0000000000,"Same left edge, same right edge, same full-line height. The ratio is 1."
+12,LiberationMono,110,110,C equals this font's field width,1.0000000000,1.0000000000,"Same left edge, same right edge, same full-line height. The ratio is 1."
+12,six-font median,111,111,one C equal to the widest field at this size,0.9594594595,0.9594594595,Field width of each font divided by the shared C. Heights cancel. This is not rounding: the narrower fonts are a smaller fraction of the widest font.
+16,DejaVuSans,144,144,C equals this font's field width,1.0000000000,1.0000000000,"Same left edge, same right edge, same full-line height. The ratio is 1."
+16,DejaVuSerif,146,146,C equals this font's field width,1.0000000000,1.0000000000,"Same left edge, same right edge, same full-line height. The ratio is 1."
+16,LiberationSans,129,129,C equals this font's field width,1.0000000000,1.0000000000,"Same left edge, same right edge, same full-line height. The ratio is 1."
+16,LiberationSerif,114,114,C equals this font's field width,1.0000000000,1.0000000000,"Same left edge, same right edge, same full-line height. The ratio is 1."
+16,NotoSans,136,136,C equals this font's field width,1.0000000000,1.0000000000,"Same left edge, same right edge, same full-line height. The ratio is 1."
+16,LiberationMono,146,146,C equals this font's field width,1.0000000000,1.0000000000,"Same left edge, same right edge, same full-line height. The ratio is 1."
+16,six-font median,146,146,one C equal to the widest field at this size,0.9589041096,0.9589041096,Field width of each font divided by the shared C. Heights cancel. This is not rounding: the narrower fonts are a smaller fraction of the widest font.
+24,DejaVuSans,215,215,C equals this font's field width,1.0000000000,1.0000000000,"Same left edge, same right edge, same full-line height. The ratio is 1."
+24,DejaVuSerif,218,218,C equals this font's field width,1.0000000000,1.0000000000,"Same left edge, same right edge, same full-line height. The ratio is 1."
+24,LiberationSans,193,193,C equals this font's field width,1.0000000000,1.0000000000,"Same left edge, same right edge, same full-line height. The ratio is 1."
+24,LiberationSerif,170,170,C equals this font's field width,1.0000000000,1.0000000000,"Same left edge, same right edge, same full-line height. The ratio is 1."
+24,NotoSans,204,204,C equals this font's field width,1.0000000000,1.0000000000,"Same left edge, same right edge, same full-line height. The ratio is 1."
+24,LiberationMono,218,218,C equals this font's field width,1.0000000000,1.0000000000,"Same left edge, same right edge, same full-line height. The ratio is 1."
+24,six-font median,218,218,one C equal to the widest field at this size,0.9610091743,0.9610091743,Field width of each font divided by the shared C. Heights cancel. This is not rounding: the narrower fonts are a smaller fraction of the widest font.

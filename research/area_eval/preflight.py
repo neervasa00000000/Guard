@@ -28,7 +28,7 @@ def main():
     pages=sorted({r['file_name'] for r in rows})
     inventory=[]
     for name in pages:
-        p=ROOT/'research/realworld_e1_eval/data/doclaynet/json'/Path(name).with_suffix('.json')
+        p=ROOT/'research/original_names/data/doclaynet/json'/Path(name).with_suffix('.json')
         record=dict(page_id=Path(name).stem,local_text_cells_json_available=int(p.exists()),
                     json_sha256='',n_text_cells='',n_multiword_cells='',explicit_word_box_structure='')
         if p.exists():
@@ -46,7 +46,7 @@ def main():
     if binary:
         result=subprocess.run([binary,'--version'],capture_output=True,text=True)
         version=(result.stdout+result.stderr).splitlines()[0] if result.returncode==0 else None
-    annotations=ROOT/'research/realworld_e1_eval/data/funsd/extracted/dataset/testing_data/annotations'
+    annotations=ROOT/'research/original_names/data/funsd/extracted/dataset/testing_data/annotations'
     forms=sorted(annotations.glob('*.json'));word_boxes=0
     for p in forms:
         payload=json.loads(p.read_text())

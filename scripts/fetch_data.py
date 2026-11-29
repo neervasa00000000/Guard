@@ -107,7 +107,7 @@ def fetch_census():
 def main():
     print("VAN HEUSDEN PAGE IMAGES excluded")
     failed = not fetch_census()
-    failed = not fetch_checked(MODEL_URL, MODEL_FILE, MODEL_SHA, "Qwen2.5-0.5B/model.safetensors") or failed
+    print("MODEL WEIGHTS are not part of this artifact and are not downloaded")
     GUTENBERG_DIR.mkdir(parents=True, exist_ok=True)
     for ebook, expected in GUTENBERG.items():
         dest = GUTENBERG_DIR / f"pg{ebook}.txt"

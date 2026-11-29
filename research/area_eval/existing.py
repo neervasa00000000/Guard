@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 
 def load():
-    path=ROOT/'research/realworld_e1_eval/run_eval.py'
+    path=ROOT/'research/original_names/run_eval.py'
     tree=ast.parse(path.read_text(),filename=str(path))
     omitted=[n for n in tree.body if isinstance(n,ast.Import) and any(a.name=='download_sample' for a in n.names)]
     assert len(omitted)==1 and len(omitted[0].names)==1

@@ -55,12 +55,12 @@ def archive():
         assert changes==int(s['n_class_changes'])=={'128':188,'192':2}[s['C_px']]
         assert end_changes==int(s['n_first_last_changes'])
         intervals(rs,['top10_first','top10_after','bits_first','bits_after','bits_gain','change_fraction'],s)
-    raw=read(out/'tileseal/raw.csv.gz');g=groups(raw,['grid_px']);assert len(raw)==392
+    raw=read(out/'snapping/raw.csv.gz');g=groups(raw,['grid_px']);assert len(raw)==392
     for r in raw:
         a=json.loads(r['predicted_tiles']);b=json.loads(r['sealed_tiles'])
         assert a==b and len(a)==int(r['n_predicted_tiles'])==int(r['n_sealed_tiles'])
         assert len({tuple(t) for t in a})==len(a) and all(t[2:]==[8,8] for t in a)
-    for s in read(out/'tileseal/summary.csv'):
+    for s in read(out/'snapping/summary.csv'):
         assert len(g[(s['grid_px'],)])==int(s['matching'])==int(s['n_redactions'])==98
         assert int(s['mismatching'])==0
     raw=read(out/'noto_rerender/raw.csv.gz');g=groups(raw,['size_px','policy','param']);assert len(raw)==126000
@@ -73,7 +73,7 @@ def archive():
     for r in read(out/'noto_rerender/geometry_checks.csv'):
         assert r['fresh_receipt']==r['archived_receipt'] and int(r['differing_names'])==0 and int(r['n'])==50000
     return dict(font_build_cells=36,new_sensitivity_cells_shifted_4pp=2,historical_build_manifest_verified=False,
-        rerender_changes_C128=188,rerender_changes_C192=2,tileseal_matching=392,noto_target_policy_rows=126000)
+        rerender_changes_C128=188,rerender_changes_C192=2,snapping_matching=392,noto_target_policy_rows=126000)
 
 def secondary():
     out=ROOT/'data/email_digits';spec=json.loads((out/'config.json').read_text())
@@ -123,7 +123,7 @@ def secondary():
 
 def main():
     result=archive();result.update(secondary());result.update(passed=True,numeric_checks=CHECKS,
-        command='research/realworld_e1_eval/.venv/bin/python -B scripts/validate_reruns.py',validator_sha256=digest(__file__))
+        command='research/original_names/.venv/bin/python -B scripts/validate_reruns.py',validator_sha256=digest(__file__))
     (ROOT/'results/reruns/new_runs_validation.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(result,indent=2))
 if __name__=='__main__':main()

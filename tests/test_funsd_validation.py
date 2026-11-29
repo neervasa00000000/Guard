@@ -15,7 +15,7 @@ import funsd_real as real
 
 
 def test_ceil_matches_the_paper_helper():
-    spec = importlib.util.spec_from_file_location("policies", ROOT / "research" / "e1" / "policies.py")
+    spec = importlib.util.spec_from_file_location("policies", ROOT / "research" / "main_sweep" / "policies.py")
     policies = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(policies)
     values = np.array([1, 32, 33, 128])

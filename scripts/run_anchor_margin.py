@@ -6,8 +6,8 @@ from pathlib import Path
 import numpy as np
 ROOT=Path(__file__).resolve().parents[1]
 os.environ['E1_CENSUS']=str(ROOT/'data/census/Names_2010Census.csv')
-sys.path.insert(0,str(ROOT/'research/e1'))
-import e1lib as E
+sys.path.insert(0,str(ROOT/'research/main_sweep'))
+import lib as E
 import policies as P
 import run_tail as T
 import run_perturb as R
@@ -83,10 +83,10 @@ def main():
     assert sha(E.CENSUS)==E.FULL_CENSUS_SHA
     names,counts=E.census(50000);counts=np.array(counts,dtype=np.int64)
     assert len(names)==len(set(names))==50000
-    receipts={(r['font'],int(r['size_px'])):r for r in read(ROOT/'research/e1/data/per_person/geometry_receipts.csv')}
-    tail={(r['font'],int(r['size_px']),r['policy'],int(r['width_px'])):r for r in read(ROOT/'research/e1/data/per_person/tail_summary.csv') if r['font']!='pooled'}
-    oldclasses=read(ROOT/'research/e1/data/per_person/tail_per_class.csv')
-    archived=json.loads((ROOT/'research/e1/data/knowledge_matched/run.json').read_text())['sources']
+    receipts={(r['font'],int(r['size_px'])):r for r in read(ROOT/'research/main_sweep/data/per_person/geometry_receipts.csv')}
+    tail={(r['font'],int(r['size_px']),r['policy'],int(r['width_px'])):r for r in read(ROOT/'research/main_sweep/data/per_person/tail_summary.csv') if r['font']!='pooled'}
+    oldclasses=read(ROOT/'research/main_sweep/data/per_person/tail_per_class.csv')
+    archived=json.loads((ROOT/'research/main_sweep/data/knowledge_matched/run.json').read_text())['sources']
     checks=[];error_checks=[];inputs=[];summary=[];classes=[]
     for font in E.FONTS:
         for size in E.SIZES:
@@ -151,7 +151,7 @@ def main():
         extra_area_vs_m0='prior/error-weighted mean of (painted_area_m - painted_area_0)/painted_area_0, paired on name and error state',
         field='one full-50000-name field per font-size, anchor x_L-m+e, common right edge max padded right; width errors do not change the field',
         numpy=np.__version__,python=sys.version,census_sha256=sha(E.CENSUS),geometry=inputs,
-        source_sha256={s:sha(ROOT/s) for s in ['scripts/run_anchor_margin.py','scripts/run_tail.py','scripts/run_perturb.py','research/e1/policies.py','research/e1/data/knowledge_matched/run.json','research/e1/data/per_person/tail_summary.csv','research/e1/data/per_person/tail_per_class.csv']},
+        source_sha256={s:sha(ROOT/s) for s in ['scripts/run_anchor_margin.py','scripts/run_tail.py','scripts/run_perturb.py','research/main_sweep/policies.py','research/main_sweep/data/knowledge_matched/run.json','research/main_sweep/data/per_person/tail_summary.csv','research/main_sweep/data/per_person/tail_per_class.csv']},
         command='.venv/bin/python -B scripts/run_anchor_margin.py',n_summary_rows=len(summary),n_class_rows=len(classes),m0_summary_checks=len(checks),m0_class_checks_pass=True,
         existing_error_model_checks=len(error_checks))
     (out/'config.json').write_text(json.dumps(config,indent=2)+'\n')

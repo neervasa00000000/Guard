@@ -47,7 +47,7 @@ def main():
             print('Completed alternative build',font,size,flush=True)
     write(out/'raw.csv.gz',raw);write(out/'summary.csv',summary)
     changed=[r for r in summary if r['shift_at_least_4pp']]
-    config=dict(status='complete_new_sensitivity_run',command='research/realworld_e1_eval/.venv/bin/python -B scripts/run_archive_font_builds.py',
+    config=dict(status='complete_new_sensitivity_run',command='research/original_names/.venv/bin/python -B scripts/run_archive_font_builds.py',
         versions=versions,target_seed=20261029,bootstrap_seed=SEED,bootstrap_resamples=DRAWS,
         original_manifest_available=False,historical_claim_status='unverified: original alternative-build identities and exact cell definition were not archived; this explicitly defined rerun is not presented as the original experiment',
         cell_definition=spec['cells'],protocol_sha256=digest(out/'protocol.json'),script_sha256=digest(__file__),n_cells=len(summary),n_cells_shift_at_least_4pp=len(changed),

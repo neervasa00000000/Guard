@@ -5,8 +5,8 @@ The exact local image used was `sha256:5dbe864977e1277e1d20c30166f53796026ca247d
 ```sh
 docker build -t guard-e1-review4 -f results/reruns/recovered_sources/Dockerfile.base .
 docker build -t guard-e1-review4-forms -f results/reruns/recovered_sources/Dockerfile.forms .
-research/realworld_e1_eval/.venv/bin/python -B scripts/run_lo_reconstruction.py
-research/realworld_e1_eval/.venv/bin/python -B scripts/validate_lo_reconstruction.py
+research/original_names/.venv/bin/python -B scripts/run_lo_reconstruction.py
+research/original_names/.venv/bin/python -B scripts/validate_lo_reconstruction.py
 ```
 
 Use `--image LOCAL_IMAGE` to select a compatible local image; the resolved image ID is recorded. No image is pulled automatically. The host uses the pinned E1 Python/font/Census dependencies. The local container receives only the two checked font files, scripts and an ignored working folder, and runs with `--network none`. Generated documents, PDFs, glyph images and text requests remain in ignored out/lo-reconstruction/.

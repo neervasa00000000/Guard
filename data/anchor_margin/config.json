@@ -226,10 +226,10 @@
     "scripts/run_anchor_margin.py": "9bcb7a7002f84712a2c0f1ce9c307dbdc5f749df431b1241c4f9a3c58c516f2f",
     "scripts/run_tail.py": "2c864adf79730adb876aead6e671f49a0cde6b246a74b5b013adff1418aa82e3",
     "scripts/run_perturb.py": "82436c223fde80f3657b02488d02ea2583bfd70a728f26374d59216dad01797c",
-    "research/e1/policies.py": "003665b9fb9ada28985127c3da7eaa85bc2004ec788ab9aa4ea3ee040a05c5c7",
-    "research/e1/data/knowledge_matched/run.json": "729266baf9c0536b40a6bdad4406e6c5641efd69af342fa049f50203bcc03c5d",
-    "research/e1/data/per_person/tail_summary.csv": "5eec351a9e235f97caeb269ed962e1097361460c12e566ce5d2cbe7281ba52dc",
-    "research/e1/data/per_person/tail_per_class.csv": "35810bf8c8e394bfa49cd27ec43d2b9b292ca56ca81d7946b69b9f29a4a427b2"
+    "research/main_sweep/policies.py": "003665b9fb9ada28985127c3da7eaa85bc2004ec788ab9aa4ea3ee040a05c5c7",
+    "research/main_sweep/data/knowledge_matched/run.json": "729266baf9c0536b40a6bdad4406e6c5641efd69af342fa049f50203bcc03c5d",
+    "research/main_sweep/data/per_person/tail_summary.csv": "5eec351a9e235f97caeb269ed962e1097361460c12e566ce5d2cbe7281ba52dc",
+    "research/main_sweep/data/per_person/tail_per_class.csv": "35810bf8c8e394bfa49cd27ec43d2b9b292ca56ca81d7946b69b9f29a4a427b2"
   },
   "command": ".venv/bin/python -B scripts/run_anchor_margin.py",
   "n_summary_rows": 2160,
@@ -244,7 +244,7 @@
       "scripts/run_anchor_margin.py": "0f7ca4a69361c5ec7fce3a5cc361248795df4483e1ba442c9369e8256bbeec48",
       "scripts/run_tail.py": "99ec3e5257b72c6aa4ee7ac0c4b68a3a4f9bb8da97cc3b0fe88e32f0d0646180",
       "scripts/run_perturb.py": "96e7c63a61590d06b913b8ab8cabbacb6360c46368c2bac2ffff7b0250b0430e",
-      "research/e1/policies.py": "7eb6adec4b49c1cd839114b984db9c64b504044865ff07df9e6e5476db0f5ebd"
+      "research/main_sweep/policies.py": "7eb6adec4b49c1cd839114b984db9c64b504044865ff07df9e6e5476db0f5ebd"
     }
   }
 }

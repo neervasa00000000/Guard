@@ -7,7 +7,7 @@ all: data tables figures check
 
 data:
 	$(PY) scripts/verify_inputs.py
-	$(PY) scripts/rebuild_clean_summary.py --check
+	$(PY) scripts/rebuild_pooled_summary.py --check
 
 tables:
 	$(PY) scripts/regenerate_tables.py

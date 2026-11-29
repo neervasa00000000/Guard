@@ -26,7 +26,7 @@ Two tracks stay separate:
 
 - Font file: matplotlib `DejaVuSans.ttf`. Its SHA-256 is recorded. It is not assumed to be the font binary used for the archived knowledge-matched tables.
 - Sizes: 16 px is primary. 12 px is a sensitivity. Both use the same sampled surname when both fit on the page.
-- Prior: Census counts in `research/e1/data/surnames_head1000.csv`, normalized.
+- Prior: Census counts in `research/main_sweep/data/surnames_head1000.csv`, normalized.
 - Anchor: 8 px inside the left of the first detected text band of an eligible layout region (Caption, List-item, Section-header, Text, Title), shifted left only to keep the ink on the page.
 - Eligible region: width 140–980 px, height 10–220 px, inside the page, picture overlap at most 30% of the region.
 - Text band: first run of rows whose dark fraction exceeds 0.012, extended while the fraction exceeds 0.008, capped at 36 px. Dark means luminance below 150.
@@ -34,7 +34,7 @@ Two tracks stay separate:
 
 ## Policies
 
-Applied through `research/realworld_validation/src/guard_rw.py` (`exact_box`, `snap_out`, `candidate_boxes`, `shared_frame`).
+Applied through `research/pdf_writers/src/guard_rw.py` (`exact_box`, `snap_out`, `candidate_boxes`, `shared_frame`).
 
 | Policy | Redactor must know | Scored on insertion | Scored on verified original text |
 | --- | --- | --- | --- |

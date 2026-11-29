@@ -4,13 +4,13 @@ import csv,gzip,hashlib,io,json,os,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 os.environ['E1_CENSUS']=str(ROOT/'data/census/Names_2010Census.csv')
-os.environ['E1_FONT_DIR']=str(ROOT/'research/realworld_e1_eval/fonts')
+os.environ['E1_FONT_DIR']=str(ROOT/'research/original_names/fonts')
 os.environ['E1_OUTPUT']=str(ROOT/'out/rerun-cache')
 os.environ['OMP_NUM_THREADS']='1';os.environ['OPENBLAS_NUM_THREADS']='1'
 sys.dont_write_bytecode=True
-sys.path.insert(0,str(ROOT/'research/e1'))
+sys.path.insert(0,str(ROOT/'research/main_sweep'))
 import numpy as np
-import e1lib as E
+import lib as E
 import policies as P
 SEED=20261121
 DRAWS=10000

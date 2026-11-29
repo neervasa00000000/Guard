@@ -6,9 +6,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-CASES = ROOT / "research" / "e1" / "cases"
+CASES = ROOT / "research" / "main_sweep" / "cases"
 SUMS = CASES / "SHA256SUMS"
-CENSUS = ROOT / "research" / "e1" / "data" / "surnames_head1000.csv"
+CENSUS = ROOT / "research" / "main_sweep" / "data" / "surnames_head1000.csv"
 
 
 def sha256(path):

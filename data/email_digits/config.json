@@ -1,6 +1,6 @@
 {
   "status": "complete",
-  "command": "research/realworld_e1_eval/.venv/bin/python -B scripts/run_email_digits.py --workers 6",
+  "command": "research/original_names/.venv/bin/python -B scripts/run_email_digits.py --workers 6",
   "versions": {
     "python": "3.13.2 (v3.13.2:4f8bb3947cf, Feb  4 2025, 11:51:10) [Clang 15.0.0 (clang-1500.3.9.4)]",
     "numpy": "2.5.4",
@@ -145567,9 +145567,9 @@
   "source_sha256": {
     "scripts/run_email_digits.py": "1c917dfc64227866bf10acf0399c22e5403aa10f2450b624b78164357eac7f30",
     "scripts/rerun_common.py": "31a658468da2909a199ea2ed9fe62bc478bb3114816e1736c0fc6d5bc82e2816",
-    "research/e1/e1lib.py": "ef7114da7689da26c859ac5e7af3a3d4c18494c0dc13df8931e80aad69c4a48f",
-    "research/e1/policies.py": "003665b9fb9ada28985127c3da7eaa85bc2004ec788ab9aa4ea3ee040a05c5c7",
-    "research/e1/e1_run.py": "84714299c71f2687ed726c8b360585fac6dde6dd69dfbf806f8f76f807f858f0"
+    "research/main_sweep/lib.py": "ef7114da7689da26c859ac5e7af3a3d4c18494c0dc13df8931e80aad69c4a48f",
+    "research/main_sweep/policies.py": "003665b9fb9ada28985127c3da7eaa85bc2004ec788ab9aa4ea3ee040a05c5c7",
+    "research/main_sweep/run.py": "84714299c71f2687ed726c8b360585fac6dde6dd69dfbf806f8f76f807f858f0"
   },
   "source_sha256_at_run": {
     "commit": "bd8ec64da8f5b500e3bb3c82ad1dbc252d1eaa78",
@@ -145577,7 +145577,7 @@
     "files": {
       "scripts/run_email_digits.py": "279587cc0e0ad779bbbd936ae2fa4ea34dc3940f02afb2a18ef53fa66f8a3f46",
       "scripts/rerun_common.py": "17e0ecaa8f440026ff768912b67cd8f6806a2c534635615269db0b0173f8192e",
-      "research/e1/policies.py": "7eb6adec4b49c1cd839114b984db9c64b504044865ff07df9e6e5476db0f5ebd"
+      "research/main_sweep/policies.py": "7eb6adec4b49c1cd839114b984db9c64b504044865ff07df9e6e5476db0f5ebd"
     }
   }
 }

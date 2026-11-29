@@ -1,0 +1,232 @@
+{
+  "hostname": "{cloud-vm}",
+  "platform": "Linux-6.8.0-1074-gcp-x86_64-with-glibc2.35",
+  "n_workers": 8,
+  "versions": {
+    "python": "3.10.12",
+    "pillow": "12.3.0",
+    "raqm": "0.10.5",
+    "harfbuzz": "14.2.1",
+    "fribidi": "1.0.8",
+    "freetype2": "2.14.3",
+    "probe_bbox": [
+      0,
+      -12,
+      41,
+      0
+    ]
+  },
+  "step_a": 1.1629968378549786,
+  "one": 0.30491209172523875,
+  "same": 0.30491209172523875,
+  "same_gap": 0.0,
+  "wr_mean": 1.1555696423548074,
+  "wor_mean": 1.171935197463727,
+  "wr_se": 0.0011871955722073625,
+  "wor_se": 0.0011822262294202425,
+  "intervals": {
+    "WR": [
+      0.9251236466901358,
+      1.3888795579747206
+    ],
+    "WOR": [
+      0.9373483824117678,
+      1.399276475117363
+    ]
+  },
+  "fonts": {
+    "WR": {
+      "lo": 1.0886232365579926,
+      "hi": 1.2097376062516971,
+      "distinct_in_draws": 450,
+      "distinct_possible": 462,
+      "font_means": [
+        1.2171219963271451,
+        1.228710148254338,
+        1.1081478861439529,
+        1.008300930890014,
+        1.1699785922796229,
+        1.2011583002337722
+      ],
+      "font_min": 1.008300930890014,
+      "font_max": 1.228710148254338
+    },
+    "WOR": {
+      "lo": 1.1033624666525121,
+      "hi": 1.228351711665684,
+      "distinct_in_draws": 447,
+      "distinct_possible": 462,
+      "font_means": [
+        1.2405941379285839,
+        1.2449051947156569,
+        1.1185667582022392,
+        1.024070538161064,
+        1.1888022893010568,
+        1.21467226647376
+      ],
+      "font_min": 1.024070538161064,
+      "font_max": 1.2449051947156569
+    }
+  },
+  "km_one": 5.0057698648,
+  "km_five": 5.0057698648,
+  "km_worst": 6.6380276315,
+  "km_match": true,
+  "top": [
+    {
+      "policy": "no box",
+      "top1": "0.0100193810",
+      "top10": "0.0593151874",
+      "bits": "0.0000000000",
+      "singletons": "0.0000000000",
+      "singleton_sum": 0,
+      "worst_name_bits_mean": "0.0000000000",
+      "worst_name_bits_max": "0.0000000000"
+    },
+    {
+      "policy": "width-only exact",
+      "top1": "0.1260797523",
+      "top10": "0.3699341731",
+      "bits": "5.2813030131",
+      "singletons": "4.4444444444",
+      "singleton_sum": 80,
+      "worst_name_bits_mean": "18.5960515941",
+      "worst_name_bits_max": "19.1231793964"
+    },
+    {
+      "policy": "K-NAMES k=10",
+      "top1": "0.1258607991",
+      "top10": "0.3698357505",
+      "bits": "5.2797684450",
+      "singletons": "0.0000000000",
+      "singleton_sum": 0,
+      "worst_name_bits_mean": "14.5413336896",
+      "worst_name_bits_max": "15.2006071786"
+    },
+    {
+      "policy": "K-MASS tau=0.01",
+      "top1": "0.1123992387",
+      "top10": "0.3433323737",
+      "bits": "5.0057698648",
+      "singletons": "0.0000000000",
+      "singleton_sum": 0,
+      "worst_name_bits_mean": "6.4558712821",
+      "worst_name_bits_max": "6.6380276315"
+    },
+    {
+      "policy": "K-MASS tau=0.001",
+      "top1": "0.1243688272",
+      "top10": "0.3674311689",
+      "bits": "5.2595032631",
+      "singletons": "0.0000000000",
+      "singleton_sum": 0,
+      "worst_name_bits_mean": "9.7797468276",
+      "worst_name_bits_max": "9.9602987437"
+    },
+    {
+      "policy": "four-edge exact",
+      "top1": "0.2008679683",
+      "top10": "0.5012381334",
+      "bits": "6.6543112091",
+      "singletons": "66.8888888889",
+      "singleton_sum": 1204,
+      "worst_name_bits_mean": "19.0710303264",
+      "worst_name_bits_max": "19.1401724673"
+    }
+  ],
+  "ratios": [
+    {
+      "ratio_id": "R1",
+      "definition": "List-wide raw ink line (lowest ink bottom minus highest ink top, no pad) / per-name raw ink height",
+      "mean_of_cell_medians": "1.2788616431",
+      "pooled_median": "1.2727272727",
+      "min_cell_median": "1.2222222222"
+    },
+    {
+      "ratio_id": "R2",
+      "definition": "That list-wide line plus 2 px / per-name raw ink height",
+      "mean_of_cell_medians": "1.4426803226",
+      "pooled_median": "1.4166666667",
+      "min_cell_median": "1.3846153846"
+    },
+    {
+      "ratio_id": "R3",
+      "definition": "Font ascent plus descent, no pad / per-name raw ink height",
+      "mean_of_cell_medians": "1.6212738242",
+      "pooled_median": "1.5833333333",
+      "min_cell_median": "1.4615384615"
+    },
+    {
+      "ratio_id": "R3pad",
+      "definition": "Font ascent plus descent plus 2 px / per-name raw ink height",
+      "mean_of_cell_medians": "1.7850925037",
+      "pooled_median": "1.7500000000",
+      "min_cell_median": "1.6153846154"
+    },
+    {
+      "ratio_id": "R4",
+      "definition": "Width-only published span / tight ink width. The span and the tight width both use the code's 1 px pad",
+      "mean_of_cell_medians": "1.0138474589",
+      "pooled_median": "1.0000000000",
+      "min_cell_median": "1.0000000000"
+    },
+    {
+      "ratio_id": "R4raw",
+      "definition": "Width-only published span / raw ink width, with no pad on the denominator",
+      "mean_of_cell_medians": "1.0504558719",
+      "pooled_median": "1.0470588235",
+      "min_cell_median": "1.0229885057"
+    },
+    {
+      "ratio_id": "R5",
+      "definition": "K-MASS tau=0.01 class widest span / tight ink width, with the code's 1 px pad",
+      "mean_of_cell_medians": "1.0149156314",
+      "pooled_median": "1.0156250000",
+      "min_cell_median": "1.0000000000"
+    },
+    {
+      "ratio_id": "R6",
+      "definition": "Width-only span times the code line height / tight four-edge area. This is kclass_fixed score_key",
+      "mean_of_cell_medians": "1.5560481731",
+      "pooled_median": "1.5000000000",
+      "min_cell_median": "1.4455782313"
+    },
+    {
+      "ratio_id": "R6nopad",
+      "definition": "Width-only span times the raw list line / raw ink area, no pad",
+      "mean_of_cell_medians": "1.3401945832",
+      "pooled_median": "1.3210784314",
+      "min_cell_median": "1.2711111111"
+    },
+    {
+      "ratio_id": "R6heightpad",
+      "definition": "Width-only span times (raw list line + 2) / raw ink area",
+      "mean_of_cell_medians": "1.5121709705",
+      "pooled_median": "1.4791666667",
+      "min_cell_median": "1.4367816092"
+    },
+    {
+      "ratio_id": "R6ink",
+      "definition": "Width-only span / tight ink width. Ink height cancels, so this is the ink-height area ratio",
+      "mean_of_cell_medians": "1.0138474589",
+      "pooled_median": "1.0000000000",
+      "min_cell_median": "1.0000000000"
+    },
+    {
+      "ratio_id": "R7tight",
+      "definition": "Field width (widest span) times the code line height / tight four-edge area",
+      "mean_of_cell_medians": "3.4267315863",
+      "pooled_median": "3.4240094619",
+      "min_cell_median": "3.0509977827"
+    },
+    {
+      "ratio_id": "R7full",
+      "definition": "Field width / exact span. Both boxes use the line height, so the height cancels",
+      "mean_of_cell_medians": "2.3346915123",
+      "pooled_median": "2.3174603175",
+      "min_cell_median": "2.2352941176"
+    }
+  ],
+  "seconds": 78.04157645600002,
+  "geom": "bc64f3c4cd1a1cf5e4da942a83eb9cf7c3ef0ab7642a708b526b520c48608451"
+}

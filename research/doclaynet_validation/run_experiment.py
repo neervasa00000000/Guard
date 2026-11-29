@@ -97,7 +97,7 @@ def sha256_file(path):
 
 
 def load_surnames():
-    path = ROOT / "research" / "e1" / "data" / "surnames_head1000.csv"
+    path = ROOT / "research" / "main_sweep" / "data" / "surnames_head1000.csv"
     rows = list(csv.DictReader(path.open()))
     names = [row["name"] for row in rows]
     counts = np.array([float(row["count"]) for row in rows], dtype=np.float64)

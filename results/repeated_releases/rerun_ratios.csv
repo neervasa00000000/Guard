@@ -1,0 +1,14 @@
+ratio_id,definition,mean_of_cell_medians,pooled_median,min_cell_median
+R1,"List-wide raw ink line (lowest ink bottom minus highest ink top, no pad) / per-name raw ink height",1.2788616431,1.2727272727,1.2222222222
+R2,That list-wide line plus 2 px / per-name raw ink height,1.4426803226,1.4166666667,1.3846153846
+R3,"Font ascent plus descent, no pad / per-name raw ink height",1.6212738242,1.5833333333,1.4615384615
+R3pad,Font ascent plus descent plus 2 px / per-name raw ink height,1.7850925037,1.7500000000,1.6153846154
+R4,Width-only published span / tight ink width. The span and the tight width both use the code's 1 px pad,1.0138474589,1.0000000000,1.0000000000
+R4raw,"Width-only published span / raw ink width, with no pad on the denominator",1.0504558719,1.0470588235,1.0229885057
+R5,"K-MASS tau=0.01 class widest span / tight ink width, with the code's 1 px pad",1.0149156314,1.0156250000,1.0000000000
+R6,Width-only span times the code line height / tight four-edge area. This is kclass_fixed score_key,1.5560481731,1.5000000000,1.4455782313
+R6nopad,"Width-only span times the raw list line / raw ink area, no pad",1.3401945832,1.3210784314,1.2711111111
+R6heightpad,Width-only span times (raw list line + 2) / raw ink area,1.5121709705,1.4791666667,1.4367816092
+R6ink,"Width-only span / tight ink width. Ink height cancels, so this is the ink-height area ratio",1.0138474589,1.0000000000,1.0000000000
+R7tight,Field width (widest span) times the code line height / tight four-edge area,3.4267315863,3.4240094619,3.0509977827
+R7full,"Field width / exact span. Both boxes use the line height, so the height cancels",2.3346915123,2.3174603175,2.2352941176

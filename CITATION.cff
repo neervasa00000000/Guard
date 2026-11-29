@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-message: "Cite the paper and the software revision you used."
-title: "How Much Does a Redaction Box Reveal? Geometry Leakage and Over-Redaction Under Matched-Renderer Attacks"
+message: "Vasa, N. Guard: Research Code and Data for Measuring Geometry Leakage of Redaction Boxes. GitHub Repository, 2026."
+title: "Guard: Research Code and Data for Measuring Geometry Leakage of Redaction Boxes"
 type: software
 version: "V1"
 authors:
@@ -8,3 +8,4 @@ authors:
     family-names: Vasa
 repository-code: "https://github.com/neervasa00000000/Guard"
 license: MIT
+year: 2026

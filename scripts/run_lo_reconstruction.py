@@ -30,7 +30,7 @@ def tolerance(errors):
     return tuple((int(np.floor(np.percentile(errors[:,j],.5))),int(np.ceil(np.percentile(errors[:,j],99.5)))) for j in range(4))
 
 def prepare(work,pilot):
-    dictionary=E.get_dict('surnames');archived=read(ROOT/'research/e1/data/forms/replayed_forms_obs.csv')
+    dictionary=E.get_dict('surnames');archived=read(ROOT/'research/main_sweep/data/forms/replayed_forms_obs.csv')
     rows=[r for r in archived if r['size']=='16' and r['cond']=='clean'];assert len(rows)==100
     forms=[]
     for r in rows:
@@ -112,7 +112,7 @@ def score(work,dictionary,plan,versions,image):
                         raw.append(dict(common,attacker=a,policy=policy,bits=bits,top1=h1,top10=h10,truth_in=truth,n_candidates=int(np.sum(dictionary['m'][np.isin(scorer.group,np.flatnonzero(mask))])),
                             area_ratio=area,box='' if box is None else json.dumps(box,separators=(',',':')),target_coverage='' if box is None else box[0]<=x+l-1 and box[1]<=y+t-1 and box[2]>=x+r+1 and box[3]>=y+b+1))
     write(out/'raw.csv.gz',raw);write(out/'observations.csv.gz',observations);write(out/'calibration.csv.gz',calibration);write(out/'candidate_geometry.csv.gz',candidate_rows)
-    original={(int(r['size']),r['cond'],r['attacker'],r['variant']):float(r['archived'])/int(r['n']) for r in read(ROOT/'research/e1/data/forms/libreoffice_hit_check.csv')}
+    original={(int(r['size']),r['cond'],r['attacker'],r['variant']):float(r['archived'])/int(r['n']) for r in read(ROOT/'research/main_sweep/data/forms/libreoffice_hit_check.csv')}
     groups=defaultdict(list)
     for r in raw:groups[(r['size_px'],r['condition'],r['attacker'],r['policy'])].append(r)
     summary=[]
@@ -130,7 +130,7 @@ def score(work,dictionary,plan,versions,image):
         summary.append(s)
     write(out/'summary.csv',summary)
     config=dict(status='complete_new_reconstruction',original_generator_recovered=False,historical_replication=False,
-        command='research/realworld_e1_eval/.venv/bin/python -B scripts/run_lo_reconstruction.py',versions=versions,container=source_metadata,docker_image_id=image,
+        command='research/original_names/.venv/bin/python -B scripts/run_lo_reconstruction.py',versions=versions,container=source_metadata,docker_image_id=image,
         network='disabled for container',fonts=plan['fonts'],seed=SEED,bootstrap_seed=SEED,bootstrap_resamples=DRAWS,bootstrap_unit='form: one target on each of the 100 forms in each size/condition cell',
         n_evaluation_forms=100,n_rendered_form_pages=200,n_evaluation_observations=400,n_candidate_geometries=200000,n_calibration_per_font_size=400,
         policies=POLICIES,attackers=ATTACKERS,
@@ -142,7 +142,7 @@ def score(work,dictionary,plan,versions,image):
         historical_comparison='Same target IDs but different reconstructed template and scan model; differences are reported, not claimed replications.',
         policy_frames=frames,tolerance_px=[dict(font=f,size_px=s,condition=c,attacker=a,edges=v) for (f,s,c,a),v in tol.items()],
         calibration_targets={k:dict(target_sha256=[text_hash(s) for s in r['strings']],target_char_length=[len(s) for s in r['strings']],row_phase_px=r['row_phase_px']) for k,r in plan['calibration'].items()},
-        source_sha256={p:digest(ROOT/p) for p in ['scripts/run_lo_reconstruction.py','scripts/lo_reconstruction_worker.py','research/e1/data/forms/replayed_forms_obs.csv','research/e1/data/forms/libreoffice_hit_check.csv']})
+        source_sha256={p:digest(ROOT/p) for p in ['scripts/run_lo_reconstruction.py','scripts/lo_reconstruction_worker.py','research/main_sweep/data/forms/replayed_forms_obs.csv','research/main_sweep/data/forms/libreoffice_hit_check.csv']})
     (out/'config.json').write_text(json.dumps(config,indent=2)+'\n')
     (out/'README.md').write_text('# Fresh LibreOffice reconstruction\n\nThis end-to-end experiment generates new LibreOffice documents, PDF pages, raster ink, full-list candidate measurements and attacks. It uses the same 100 archived synthetic surname targets and font assignments, sizes 16/24, and records one hashed row per target/policy/attacker. No saved target geometry is used to score. LibreOffice and all parameters are recorded in config.json. The container has no network access.\n\nThe original generator/template is still missing. The FODT template and local-word scan model are newly specified, so these results do not establish reproduction of the historical mock-form numbers. summary.csv reports differences wherever directly corresponding historical hit rates exist; no historical row is overwritten. Raw PDFs, glyph images, font binaries and text requests remain ignored under out/. Only derived geometry, hashes, counts, config and code are archived.\n\nRun the command in config.json with the existing LibreOffice container and checked study dependencies. Confidence intervals use 10000 form bootstrap draws, seed 20261121. No-box area/coverage is unknown (blank), rather than a fabricated zero.\n')
     print('Completed fresh reconstruction:',len(raw),'per-form rows;',len(summary),'summaries',flush=True)

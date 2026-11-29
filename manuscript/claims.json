@@ -1,0 +1,196 @@
+{
+  "paper": "How Much Does a Redaction Box Reveal? Geometry Leakage and Over-Redaction Under Matched-Renderer Attacks",
+  "software": "Vasa, N. Guard: Research Code and Data for Measuring Geometry Leakage of Redaction Boxes. GitHub Repository, 2026.",
+  "claims": [
+    {
+      "id": "t4-exact-surnames",
+      "paper": "Table 4",
+      "printed": "6.66 bits, top-10 50.2%",
+      "source_path": "research/main_sweep/pooled/pooled.csv",
+      "source_row": "surnames,all,LAYOUT-BOX,A1,exact,Published condition rerun",
+      "n": 36000,
+      "seed": null,
+      "note": "Matched four-edge exact box. File values are bits 6.6556889676432816 and top-10 0.5019722222222223. The A2 layout-box exact row is a different attacker: bits 6.540028284505521, top-10 0.4901388888888889."
+    },
+    {
+      "id": "t5-pad-24px-only",
+      "paper": "Table 5",
+      "printed": "0.055 [0.051, 0.059], analytic 0.0586",
+      "source_path": "research/main_sweep/data/knowledge_matched/summary.csv",
+      "source_row": "all,start-aligned,128",
+      "n": 36000,
+      "seed": null,
+      "note": "Pooled start-aligned width 128. Bits 0.05505198780970742, interval [0.05073793725660316, 0.05937560138487008], analytic_bits 0.058591178421832577. The 12 px and 16 px rows of this policy are 0. The 24 px row is 0.16515596342912225 bits and analytic 0.1757735352654977. Those 24 px values divided by three match the pooled pair to the last stored digit, so the printed pair is the 24 px cells only."
+    },
+    {
+      "id": "t5-pad-128",
+      "paper": "Table 5",
+      "printed": "surnames, layout box, A2, pen-anchored 128: top-10 0.06233333333333333, bits 0.07857667109264782",
+      "source_path": "research/main_sweep/pooled/pooled.csv",
+      "source_row": "surnames,all,LAYOUT-BOX,A2,pen-anchored-128,New",
+      "n": 36000,
+      "seed": null,
+      "note": "Start-aligned padding."
+    },
+    {
+      "id": "t6-width-class",
+      "paper": "Table 6",
+      "printed": "5.2813030131 bits",
+      "source_path": "results/class_policies/pooled.csv",
+      "source_row": "width-exact,corrected",
+      "n": 18,
+      "seed": 20270228,
+      "note": "Corrected width-only class. Uncorrected pilot outputs are not in this tree."
+    },
+    {
+      "id": "t6-four-edge",
+      "paper": "Table 6",
+      "printed": "6.6543112091 bits",
+      "source_path": "results/class_policies/pooled.csv",
+      "source_row": "edge4-exact,corrected",
+      "n": 18,
+      "seed": 20270228,
+      "note": "Corrected four-edge class."
+    },
+    {
+      "id": "t7-five-release",
+      "paper": "Table 7",
+      "printed": "1.157 ± 0.001",
+      "source_path": "results/repeated_releases/five_release_se.json",
+      "source_row": "WR N=10000 seed_index 5 and 6",
+      "n": 10000,
+      "seed": 20261130,
+      "note": "Means 1.1569637258 and 1.1569385518. Standard errors about 0.00118. Printed rounding is 1.157 ± 0.001."
+    },
+    {
+      "id": "t7-r1-64",
+      "paper": "Table 7",
+      "printed": "0.5986393826228226 bits",
+      "source_path": "results/random_padding/part_a_headline.csv",
+      "source_row": "R1,64",
+      "n": 18,
+      "seed": 20270228,
+      "note": "Same bits at T=1, 2, 3 and 5. R1 stores one pad."
+    },
+    {
+      "id": "t7-r2-64-t5",
+      "paper": "Table 7",
+      "printed": "1.8373157955657073 bits",
+      "source_path": "results/random_padding/part_a_headline.csv",
+      "source_row": "R2,64,5",
+      "n": 18,
+      "seed": 20270228,
+      "note": "R2 draws a fresh pad on each release. At T=1, R2 equals R1."
+    },
+    {
+      "id": "t9-font-known-22",
+      "paper": "Table 9",
+      "printed": "0.4159819190415436 bits, interval [0.3450026728266609, 0.5070018116692444]",
+      "source_path": "research/original_names/results/font_matched/summary.csv",
+      "source_row": "font-known,exact",
+      "n": 1936,
+      "seed": 20261121,
+      "note": "Frozen 22 px rule. Truth-in 0.9607438016528925. The 5,311-token count is the generic set, not this one."
+    },
+    {
+      "id": "t9-generic-31",
+      "paper": "Table 9",
+      "printed": "0.06092671210454497 bits, interval [0.04458418641281253, 0.08040336740891488]",
+      "source_path": "research/original_names/results/generic_attacker/summary.csv",
+      "source_row": "DocLayNet,all surname tokens,exact",
+      "n": 5311,
+      "seed": 20261114,
+      "note": "Frozen 31 px rule. Truth-in 0.9534927508943701."
+    },
+    {
+      "id": "t9-font-known-0",
+      "paper": "Table 9",
+      "printed": "7.191256426438874 bits, top-10 0.01394628099173554, truth-in 0.04493801652892562",
+      "source_path": "results/tolerance_sweep/tol_sweep.csv",
+      "source_row": "font-known,exact,0",
+      "n": 1936,
+      "seed": 20261121,
+      "note": "Tight box. Mean candidates 416.8868801652893."
+    },
+    {
+      "id": "t9-generic-0",
+      "paper": "Table 9",
+      "printed": "4.986556091019626 bits, top-10 0.01638109583882508, truth-in 0.161739785351158",
+      "source_path": "results/tolerance_sweep/tol_sweep.csv",
+      "source_row": "generic,exact,0",
+      "n": 5311,
+      "seed": 20261114,
+      "note": "Not the bank/as-is row of 6.019072309370927 bits and truth-in 0.1402121383292537 in research/original_names/results/summary.csv."
+    },
+    {
+      "id": "scan-16",
+      "paper": "section 4.4",
+      "printed": "0.27",
+      "source_path": "results/reruns/mock_forms_reconstruction/summary.csv",
+      "source_row": "16,scan,libreoffice_matched,exact",
+      "n": 100,
+      "seed": null,
+      "note": "Top-10. Clean pair on the same attacker and policy is 0.36."
+    },
+    {
+      "id": "scan-16-clean",
+      "paper": "section 4.4",
+      "printed": "0.36",
+      "source_path": "results/reruns/mock_forms_reconstruction/summary.csv",
+      "source_row": "16,clean,libreoffice_matched,exact",
+      "n": 100,
+      "seed": null,
+      "note": "Top-10."
+    },
+    {
+      "id": "pdf-oracle",
+      "paper": "section 4.4",
+      "printed": "4.288818767412631 bits",
+      "source_path": "results/controlled_pdf/summary.csv",
+      "source_row": "test,exact,oracle",
+      "n": 240,
+      "seed": 20270228,
+      "note": "Exact oracle arm."
+    },
+    {
+      "id": "pdf-in-library",
+      "paper": "section 4.4",
+      "printed": "157/160",
+      "source_path": "results/controlled_pdf/SUMMARY.md",
+      "source_row": "in-library exact pages",
+      "n": 160,
+      "seed": 20270228,
+      "note": "Unknown-policy attacker kept the true name on 0.981 of in-library exact test pages."
+    },
+    {
+      "id": "pdf-held-out",
+      "paper": "section 4.4",
+      "printed": "8/80",
+      "source_path": "results/controlled_pdf/SUMMARY.md",
+      "source_row": "held-out exact pages",
+      "n": 80,
+      "seed": 20270228,
+      "note": "0.100 of held-out exact pages. Held-out fonts are Liberation Mono and Noto Sans."
+    },
+    {
+      "id": "font-alt-sans",
+      "paper": "font pin",
+      "printed": "f8ace1f892b2bd9dc1792ba7f097fa7588f84fed48321480e04de5390828221f",
+      "source_path": "results/font_sensitivity/font_hashes.csv",
+      "source_row": "alternate,LiberationSans",
+      "n": null,
+      "seed": null,
+      "note": "Alternate Liberation Sans. The baseline hash that matches fonts.json is bade59d822652f76e6941aa87b40a87c13d1cc70db98ededb5011127efafd1d3."
+    },
+    {
+      "id": "snapping-392",
+      "paper": "archive, not a table",
+      "printed": "392",
+      "source_path": "results/snapping_check/summary.csv",
+      "source_row": "grids 8, 16, 32 and 64",
+      "n": 392,
+      "seed": null,
+      "note": "98 images times four grids, all matching. Locked by scripts/locked_values.json id snapping_matching_redactions."
+    }
+  ]
+}

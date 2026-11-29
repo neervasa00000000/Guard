@@ -17,12 +17,12 @@ import PIL
 from PIL import features
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "research/e1"))
-import e1lib as E
+sys.path.insert(0, str(ROOT / "research/main_sweep"))
+import lib as E
 import policies as P
 
-CASES = ROOT / "research/e1/cases/knowledge_matched"
-DATA = ROOT / "research/e1/data/knowledge_matched"
+CASES = ROOT / "research/main_sweep/cases/knowledge_matched"
+DATA = ROOT / "research/main_sweep/data/knowledge_matched"
 N = 2000
 SEED = 20261029
 BOOT = 20261114

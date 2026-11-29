@@ -43,12 +43,12 @@ fonts/
 /research/**/*.gz
 /research/**/*.parquet
 /research/**/*.arrow
-/research/realworld_validation/data/
+/research/pdf_writers/data/
 
 # Approved synthetic/numerical figures and hash-only compressed results.
-!/research/realworld_validation/figures/
-!/research/realworld_validation/figures/*.png
-!/research/realworld_e1_eval/results/font_matched/**/*.csv.gz
+!/research/pdf_writers/figures/
+!/research/pdf_writers/figures/*.png
+!/research/original_names/results/font_matched/**/*.csv.gz
 
 # Original text-bearing results stay local; release their *_notext.csv copies.
 /research/doclaynet_validation/results/**/README.md
@@ -62,10 +62,10 @@ fonts/
 /research/funsd_validation/out/answer_entities.csv
 /research/funsd_validation/out/scores.csv
 /research/funsd_validation/out/training_candidates.csv
-/research/realworld_e1_eval/DEVIATIONS.md
-/research/realworld_e1_eval/FONT_CONSISTENCY.md
-/research/realworld_e1_eval/results/**/per_token.csv
-/research/realworld_e1_eval/results/**/calibration.csv
-/research/realworld_e1_eval/results/font_consistency/attacker_calibration.csv
-/research/realworld_e1_eval/results/font_consistency/attacker_per_token.csv
-/research/realworld_e1_eval/results/font_consistency/examples.csv
+/research/original_names/DEVIATIONS.md
+/research/original_names/FONT_CONSISTENCY.md
+/research/original_names/results/**/per_token.csv
+/research/original_names/results/**/calibration.csv
+/research/original_names/results/font_consistency/attacker_calibration.csv
+/research/original_names/results/font_consistency/attacker_per_token.csv
+/research/original_names/results/font_consistency/examples.csv

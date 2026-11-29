@@ -11,7 +11,7 @@ p.add_argument("kit", type=Path)
 args = p.parse_args()
 k = args.kit
 sys.path.insert(0, str(k/"results/e1-full/scripts"))
-import e1lib as E
+import lib as E
 
 v = k/"v5.7-ieee"
 fonts = list(E.FONTS)

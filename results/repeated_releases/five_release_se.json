@@ -1,0 +1,97 @@
+{
+  "n_workers": 10,
+  "master_seed": 20261130,
+  "seconds": 667.6384754589526,
+  "wr2000_means": [
+    1.154013241,
+    1.1494008899,
+    1.1502893873,
+    1.1534313062,
+    1.1578844621
+  ],
+  "wr2000_mean_of_means": 1.1530038572999999,
+  "wr2000_sd_of_means": 0.0033679219370437827,
+  "wr2000_mean_se": 0.0026583057552000003,
+  "rows": [
+    {
+      "scheme": "WR",
+      "N": 2000,
+      "seed_index": 0,
+      "master_seed": 20261130,
+      "mean": "1.1540132410",
+      "se_independent": "2.6473784024e-03",
+      "se_shared_formula": "2.6498737308e-03",
+      "seconds_note": ""
+    },
+    {
+      "scheme": "WR",
+      "N": 2000,
+      "seed_index": 1,
+      "master_seed": 20261130,
+      "mean": "1.1494008899",
+      "se_independent": "2.6707474703e-03",
+      "se_shared_formula": "2.6791037657e-03",
+      "seconds_note": ""
+    },
+    {
+      "scheme": "WR",
+      "N": 2000,
+      "seed_index": 2,
+      "master_seed": 20261130,
+      "mean": "1.1502893873",
+      "se_independent": "2.6526980326e-03",
+      "se_shared_formula": "2.6475066801e-03",
+      "seconds_note": ""
+    },
+    {
+      "scheme": "WR",
+      "N": 2000,
+      "seed_index": 3,
+      "master_seed": 20261130,
+      "mean": "1.1534313062",
+      "se_independent": "2.6730304005e-03",
+      "se_shared_formula": "2.6520877470e-03",
+      "seconds_note": ""
+    },
+    {
+      "scheme": "WR",
+      "N": 2000,
+      "seed_index": 4,
+      "master_seed": 20261130,
+      "mean": "1.1578844621",
+      "se_independent": "2.6476744702e-03",
+      "se_shared_formula": "2.6555763365e-03",
+      "seconds_note": ""
+    },
+    {
+      "scheme": "WR",
+      "N": 10000,
+      "seed_index": 5,
+      "master_seed": 20261130,
+      "mean": "1.1569637258",
+      "se_independent": "1.1842635759e-03",
+      "se_shared_formula": "1.1913268821e-03",
+      "seconds_note": ""
+    },
+    {
+      "scheme": "WR",
+      "N": 10000,
+      "seed_index": 6,
+      "master_seed": 20261130,
+      "mean": "1.1569385518",
+      "se_independent": "1.1880643701e-03",
+      "se_shared_formula": "1.2012823442e-03",
+      "seconds_note": ""
+    },
+    {
+      "scheme": "WOR",
+      "N": 2000,
+      "seed_index": 7,
+      "master_seed": 20261130,
+      "mean": "1.1731405315",
+      "se_independent": "2.6528143883e-03",
+      "se_shared_formula": "2.6889460393e-03",
+      "seconds_note": ""
+    }
+  ]
+}

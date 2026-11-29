@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare regenerated values with the locked MDPI manuscript numbers."""
+"""Compare regenerated values with the locked result numbers."""
 import csv
 import json
 import sys

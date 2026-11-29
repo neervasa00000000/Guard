@@ -10,9 +10,9 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "research" / "e1" / "data"
-CASES = ROOT / "research" / "e1" / "cases"
-POOLED = ROOT / "research" / "e1" / "pooled" / "pooled.csv"
+DATA = ROOT / "research" / "main_sweep" / "data"
+CASES = ROOT / "research" / "main_sweep" / "cases"
+POOLED = ROOT / "research" / "main_sweep" / "pooled" / "pooled.csv"
 OUT = ROOT / "out" / "tables"
 VALUES = []
 
@@ -385,19 +385,19 @@ def attacker_and_extra():
 
 def table_a7():
     rows = [
-        ["Table 3, Figure 2, Figure 3, Table A6", "research/e1/pooled/pooled.csv, research/e1/data/per_font.csv", "REPRODUCED"],
-        ["Table 4, Figure not separate", "research/e1/data/foia_geometry_summary.csv", "REPRODUCED"],
-        ["Table A1", "research/e1/e1_run.py cell matrix", "REPRODUCED"],
-        ["Table A2, Figure 1", "research/e1/data/pooled_clean_dict_grid_attacker.csv and pooled.csv A2 column", "REPRODUCED"],
-        ["Table A3, Figure 6", "research/e1/data/forms/start_policy_summary.csv", "REPRODUCED"],
-        ["Table A4 DejaVu exact and grids", "research/e1/cases/followup/e1_a4_cases.csv.gz", "REPRODUCED"],
+        ["Table 3, Figure 2, Figure 3, Table A6", "research/main_sweep/pooled/pooled.csv, research/main_sweep/data/per_font.csv", "REPRODUCED"],
+        ["Table 4, Figure not separate", "research/main_sweep/data/foia_geometry_summary.csv", "REPRODUCED"],
+        ["Table A1", "research/main_sweep/run.py cell matrix", "REPRODUCED"],
+        ["Table A2, Figure 1", "research/main_sweep/data/pooled_clean_dict_grid_attacker.csv and pooled.csv A2 column", "REPRODUCED"],
+        ["Table A3, Figure 6", "research/main_sweep/data/forms/start_policy_summary.csv", "REPRODUCED"],
+        ["Table A4 DejaVu exact and grids", "research/main_sweep/cases/followup/e1_a4_cases.csv.gz", "REPRODUCED"],
         ["Table A4 Liberation, sentence-alone 179/400, padding gain", "a4_reproduction.csv", "EXPLORATORY"],
-        ["Table A5 paired Holm and pooled delta", "research/e1/data/paired_tests.csv", "REPRODUCED"],
+        ["Table A5 paired Holm and pooled delta", "research/main_sweep/data/paired_tests.csv", "REPRODUCED"],
         ["Table A5 earlier independent-proportion arrow", "not a column in paired_tests.csv", "EXPLORATORY"],
-        ["Figure 4a grid copies", "research/e1/cases/posterior/a3_cases.csv.gz", "REPRODUCED"],
-        ["Figure 4b jitter and font change", "research/e1/data/results_summary.csv and per_font.csv", "REPRODUCED"],
+        ["Figure 4a grid copies", "research/main_sweep/cases/posterior/a3_cases.csv.gz", "REPRODUCED"],
+        ["Figure 4b jitter and font change", "research/main_sweep/data/results_summary.csv and per_font.csv", "REPRODUCED"],
         ["Figure 4b edge-aligned 0.38 to 1.30", "not in results_summary.csv", "EXPLORATORY"],
-        ["Figure 5 font-unknown and uniform prior", "research/e1/cases/followup/test4_cases.csv.gz", "REPRODUCED"],
+        ["Figure 5 font-unknown and uniform prior", "research/main_sweep/cases/followup/test4_cases.csv.gz", "REPRODUCED"],
         ["Figure 5 word-frequency prior 48.3 to 21.2 and 6.48 bits", "s4_priors.csv", "EXPLORATORY"],
         ["Figure 5 recalibrated 31/100", "not a row in the form summary", "EXPLORATORY"],
         ["Own-height cells", "w1_pooled.csv; the manuscript says these cells are not reported", "EXPLORATORY"],

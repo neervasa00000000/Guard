@@ -5,7 +5,7 @@ cd "$(dirname "$0")/.."
 PY=${PYTHON:-python3}
 case "${1:-}" in
     -h|--help)
-        echo 'Usage: scripts/rerun_full.sh (see README.md and research/e1/requirements-render.txt for renderer inputs)'
+        echo 'Usage: scripts/rerun_full.sh (see README.md and research/main_sweep/requirements-render.txt for renderer inputs)'
         exit 0
         ;;
 esac
@@ -15,4 +15,4 @@ if [ "$#" -ne 0 ]; then
 fi
 export E1_N=2000
 echo 'Full re-render needs Pillow 12.3.0 with RAQM, the six fonts, and the full Census CSV (E1_CENSUS).' >&2
-"$PY" research/e1/e1_run.py
+"$PY" research/main_sweep/run.py

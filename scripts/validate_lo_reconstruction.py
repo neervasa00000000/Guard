@@ -39,7 +39,7 @@ def main():
         assert np.array_equal(expected,tolerance[key])
     observations=read(OUT/'observations.csv.gz');assert len(observations)==400
     obs={(r['doc'],r['size_px'],r['condition']):r for r in observations};assert len(obs)==400
-    source=read(ROOT/'research/e1/data/forms/replayed_forms_obs.csv')
+    source=read(ROOT/'research/main_sweep/data/forms/replayed_forms_obs.csv')
     source={(r['doc'],r['size'],r['cond']):r for r in source}
     for k,r in obs.items():
         old=source[k];assert r['target_sha256']==__import__('hashlib').sha256(old['truth'].encode()).hexdigest()
@@ -79,7 +79,7 @@ def main():
         assert bool(score['truth_in'])==(r['truth_in']=='True')
         summary_groups[tuple(r[k] for k in ['size_px','condition','attacker','policy'])].append(r)
     summaries=read(OUT/'summary.csv');assert len(summaries)==72
-    historical={(r['size'],r['cond'],r['attacker'],r['variant']):float(r['archived'])/int(r['n']) for r in read(ROOT/'research/e1/data/forms/libreoffice_hit_check.csv')}
+    historical={(r['size'],r['cond'],r['attacker'],r['variant']):float(r['archived'])/int(r['n']) for r in read(ROOT/'research/main_sweep/data/forms/libreoffice_hit_check.csv')}
     for s in summaries:
         rs=summary_groups[tuple(s[k] for k in ['size_px','condition','attacker','policy'])];assert len(rs)==int(s['n'])==100
         keys=['bits','top1','top10','truth_in'];a=np.array([[float(r[k]=='True') if k=='truth_in' else float(r[k]) for k in keys] for r in rs])
@@ -97,6 +97,6 @@ def main():
     report=dict(passed=True,historical_replication=False,full_candidate_rows=200000,evaluation_observations=400,calibration_rows=9600,per_form_rows=7200,
         summary_rows=72,numeric_checks=CHECKS,full_array_scores_match_grouped_scores=True,all_policy_boxes_recomputed=True,all_points_and_10000_draw_intervals_recomputed=True,
         original_targets_and_font_assignments_preserved=True,no_document_text_or_images_archived=True,
-        validator_sha256=digest(__file__),command='research/realworld_e1_eval/.venv/bin/python -B scripts/validate_lo_reconstruction.py')
+        validator_sha256=digest(__file__),command='research/original_names/.venv/bin/python -B scripts/validate_lo_reconstruction.py')
     (OUT/'validation.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))
 if __name__=='__main__':main()

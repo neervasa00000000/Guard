@@ -25,7 +25,7 @@ def main():
                 payloads={f['member']:t.extractfile(f['member']).read() for f in asset['files']}
         for f in asset['files']:
             target=(ROOT/f['path']).resolve()
-            assert target.is_relative_to(ROOT/'research/realworld_e1_eval/fonts/context')
+            assert target.is_relative_to(ROOT/'research/original_names/fonts/context')
             body=payloads[f['member']];assert sha(body)==f['sha256']
             target.parent.mkdir(parents=True,exist_ok=True)
             if target.exists():assert sha(target.read_bytes())==f['sha256'],target

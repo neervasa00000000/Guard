@@ -7,7 +7,7 @@
   "font_version": "2.015",
   "license": "SIL Open Font License 1.1; verified from embedded name records 13 and 14",
   "license_url": "https://openfontlicense.org",
-  "local_path": "research/realworld_e1_eval/fonts/NotoSans-VariableFont_wdth,wght.ttf",
+  "local_path": "research/original_names/fonts/NotoSans-VariableFont_wdth,wght.ttf",
   "redistributed": false,
-  "command": "research/realworld_e1_eval/.venv/bin/python -B scripts/fetch_pinned_noto.py"
+  "command": "research/original_names/.venv/bin/python -B scripts/fetch_pinned_noto.py"
 }

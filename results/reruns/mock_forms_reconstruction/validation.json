@@ -13,5 +13,5 @@
   "original_targets_and_font_assignments_preserved": true,
   "no_document_text_or_images_archived": true,
   "validator_sha256": "9d98950fc742dafbb243892d66f2d9e87132a06da6d2e086ffb0ac178dfc07a9",
-  "command": "research/realworld_e1_eval/.venv/bin/python -B scripts/validate_lo_reconstruction.py"
+  "command": "research/original_names/.venv/bin/python -B scripts/validate_lo_reconstruction.py"
 }

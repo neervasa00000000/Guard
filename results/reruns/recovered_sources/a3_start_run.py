@@ -20,7 +20,7 @@ args = P.parse_args()
 K = args.kit
 V = K / "v5.7-ieee"
 sys.path[:0] = [str(K/"results/e1-full/scripts"), str(args.review)]
-import e1lib as E
+import lib as E
 from geometry import text_bounds, Geometry, Policy, ceil_multiple
 from grouped_scores import GroupedScores
 from PIL import __version__ as pillow_version, features

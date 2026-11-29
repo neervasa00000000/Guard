@@ -2,7 +2,7 @@
 """Figure 6 for 'How Much Does a Redaction Box Reveal?': real-document top-10 hit rates.
 
 Every plotted number is recomputed from archived results in the Guard repository:
-  (a) research/realworld_validation/results/attacker_results.csv
+  (a) research/pdf_writers/results/attacker_results.csv
       attacker = matched; mean of hit10 per policy (816 pages); no box = mean of nobox_hit10
   (b) research/doclaynet_validation/results/summary.csv
       track = controlled_insertion, role = evaluation, size_px = 16,
@@ -31,7 +31,7 @@ ROOT = Path(args.repo) if args.repo else HERE.parents[1]
 if not (ROOT / "research").exists():
     sys.exit("Run inside the Guard repository or pass --repo /path/to/Guard")
 OUT = Path(args.out) if args.out else ROOT / "out/paper_figures"; OUT.mkdir(parents=True, exist_ok=True)
-ATT = ROOT / "research/realworld_validation/results/attacker_results.csv"
+ATT = ROOT / "research/pdf_writers/results/attacker_results.csv"
 DLN = ROOT / "research/doclaynet_validation/results/summary.csv"
 FIGS_DATA = ROOT / "manuscript/figures/figs_data.csv"
 

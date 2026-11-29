@@ -2,12 +2,12 @@
 """Figure 3 for 'How Much Does a Redaction Box Reveal?': padding and the field box with the same knowledge.
 
 Reads (knowledge-matched sweep, A1 on the first 1,000 Census surnames, six fonts):
-  research/e1/data/knowledge_matched/summary.csv   columns size_px, policy, width_px, bits
+  research/main_sweep/data/knowledge_matched/summary.csv   columns size_px, policy, width_px, bits
       (a) policy = start-aligned, size_px in {12, 16, 24}: average bits vs class width C;
           policy = field: 0 bits at every size (checked).
-  research/e1/cases/knowledge_matched/cases_{12,16,24}px.csv.gz   per-target rows
+  research/main_sweep/cases/knowledge_matched/cases_{12,16,24}px.csv.gz   per-target rows
       columns font, case, policy, width_px, area_ratio, left_rel, top_rel, right_rel, bottom_rel
-  research/e1/data/knowledge_matched/field_widths.csv   columns font, size_px, width_px
+  research/main_sweep/data/knowledge_matched/field_widths.csv   columns font, size_px, width_px
       (b) dark bars: median over targets of area_ratio(field) / area_ratio(start-aligned, C0),
           C0 = smallest tested C with 0 bits at that size (from summary.csv);
           hatched bars: one C for all six fonts equal to the widest field width W at that size
@@ -33,8 +33,8 @@ ap.add_argument("--repo", default=os.environ.get("GUARD_ROOT"))
 ap.add_argument("--out", default=None)
 args = ap.parse_args()
 ROOT = Path(args.repo) if args.repo else HERE.parents[1]
-DATA = ROOT / "research/e1/data/knowledge_matched"
-CASES = ROOT / "research/e1/cases/knowledge_matched"
+DATA = ROOT / "research/main_sweep/data/knowledge_matched"
+CASES = ROOT / "research/main_sweep/cases/knowledge_matched"
 if not (DATA / "summary.csv").exists():
     sys.exit(f"{DATA}/summary.csv not found: run inside the Guard repository or pass --repo /path/to/Guard")
 OUT = Path(args.out) if args.out else ROOT / "out/paper_figures"; OUT.mkdir(parents=True, exist_ok=True)

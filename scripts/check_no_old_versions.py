@@ -16,7 +16,7 @@ OLD = re.compile(
     r"release-v[0-9]|review4|fontmatched|_v[0-9]+\b|\bv1[0-9]\b|v14_|\bV1_[0-9]|run_v[0-9]+|results/v[0-9]+\b|"
     r"earlier (?:draft|tag)s?|previous (?:draft|version)|v931|v932|v935|v918"
 )
-# Legitimate: GitHub Action versions, TileSeal file formats GRD1-3 and their verify_v1/verify_v2
+# Legitimate: GitHub Action versions, snapping file formats GRD1-3 and their verify_v1/verify_v2
 # functions, the TLS flag, and the Docker image name that the verbatim recovered Dockerfile.forms
 # builds FROM (results/reruns/recovered_sources/ may not be edited).
 ALLOW = re.compile(r"actions/(?:checkout|setup-python)@v\d|GRD[123]|grd3|verify_v[12]\b|tlsv1\.2|guard-e1-review4")

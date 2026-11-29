@@ -135,8 +135,8 @@
   "field_geometry_file_sha256": "865d65410fc3e86c97058da75788d4adcd7ae91dd6cbe3c9dc156a821ff254f7",
   "import_adapter_sha256": "85bd515c82b36b41c657413a98e52e612c809586c31896866b9161e8e7c067a4",
   "archived_helper_sha256": {
-    "research/e1/e1lib.py": "ef7114da7689da26c859ac5e7af3a3d4c18494c0dc13df8931e80aad69c4a48f",
-    "research/e1/policies.py": "003665b9fb9ada28985127c3da7eaa85bc2004ec788ab9aa4ea3ee040a05c5c7"
+    "research/main_sweep/lib.py": "ef7114da7689da26c859ac5e7af3a3d4c18494c0dc13df8931e80aad69c4a48f",
+    "research/main_sweep/policies.py": "003665b9fb9ada28985127c3da7eaa85bc2004ec788ab9aa4ea3ee040a05c5c7"
   },
   "packaging_version": "26.3",
   "validation_script_sha256": "e3407c36f57b937185e39b67924a39815a209848d12aa4dab42e4f3c225d2d8b",
@@ -164,10 +164,10 @@
     "commit": "bd8ec64da8f5b500e3bb3c82ad1dbc252d1eaa78",
     "note": "Original source hashes are retained here; current code/doc hashes reflect mechanical path and label edits.",
     "files": {
-      "research/e1/policies.py": "7eb6adec4b49c1cd839114b984db9c64b504044865ff07df9e6e5476db0f5ebd",
+      "research/main_sweep/policies.py": "7eb6adec4b49c1cd839114b984db9c64b504044865ff07df9e6e5476db0f5ebd",
       "research/area_eval/run_area_eval.py": "61f4fbaa78f7c19ed958c181c999e04b4b1c46321ee1390816308abb97394914",
-      "research/realworld_e1_eval/run_eval.py": "7d7ec3b1f9fd0a2e4b3c464f01dfc12182ebf60ef3a4ba842797a06c1833de3a",
-      "research/realworld_e1_eval/run_generic_attacker.py": "a79c6a23e9fcc5479d621a65ed428b0c6a88d2eea109adb46fcd800bfc77db7d",
+      "research/original_names/run_eval.py": "7d7ec3b1f9fd0a2e4b3c464f01dfc12182ebf60ef3a4ba842797a06c1833de3a",
+      "research/original_names/run_generic_attacker.py": "a79c6a23e9fcc5479d621a65ed428b0c6a88d2eea109adb46fcd800bfc77db7d",
       "research/area_eval/existing.py": "e87e9c6768565815b9f30135be626ad7760eaf049093056e25cebd083b75e5c6",
       "research/area_eval/validate_area_eval.py": "cf8392340b91c92a3b2a99353a99bc97d6f455f5ebd5ba4cfd6f2b0218bb8a0b"
     }

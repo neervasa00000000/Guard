@@ -149,7 +149,7 @@ def load_synthetic_reference():
                 "knowledge": "matched renderer, dictionary prior, synthetic template",
                 "same_estimand_as_funsd": False,
             })
-    knowledge_matched = REPO / "research" / "e1" / "data" / "knowledge_matched" / "summary.csv"
+    knowledge_matched = REPO / "research" / "main_sweep" / "data" / "knowledge_matched" / "summary.csv"
     if knowledge_matched.is_file():
         frame = pd.read_csv(knowledge_matched)
         wanted = frame[

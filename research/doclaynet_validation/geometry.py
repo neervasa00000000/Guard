@@ -51,7 +51,7 @@ def _load(name, path):
 
 
 guard_rw = _load("guard_rw_doclaynet", ROOT / "research" / "realworld_validation" / "src" / "guard_rw.py")
-e1_policies = _load("e1_policies_doclaynet", ROOT / "research" / "e1" / "policies.py")
+e1_policies = _load("e1_policies_doclaynet", ROOT / "research" / "main_sweep" / "policies.py")
 
 
 def clip_box(box, width, height):

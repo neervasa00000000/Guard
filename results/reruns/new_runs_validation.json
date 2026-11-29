@@ -4,7 +4,7 @@
   "historical_build_manifest_verified": false,
   "rerender_changes_C128": 188,
   "rerender_changes_C192": 2,
-  "tileseal_matching": 392,
+  "snapping_matching": 392,
   "noto_target_policy_rows": 126000,
   "secondary_rows": 864000,
   "secondary_summaries": 432,
@@ -14,6 +14,6 @@
   "policy_targets_and_pens_paired": true,
   "passed": true,
   "numeric_checks": 532620,
-  "command": "research/realworld_e1_eval/.venv/bin/python -B scripts/validate_reruns.py",
+  "command": "research/original_names/.venv/bin/python -B scripts/validate_reruns.py",
   "validator_sha256": "58119f2c0f09eff7cb4464669b6b50425d000d49b7f58cfbe6704d06946754bc"
 }

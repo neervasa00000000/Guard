@@ -2,7 +2,7 @@
   "status": "complete_new_reconstruction",
   "original_generator_recovered": false,
   "historical_replication": false,
-  "command": "research/realworld_e1_eval/.venv/bin/python -B scripts/run_lo_reconstruction.py",
+  "command": "research/original_names/.venv/bin/python -B scripts/run_lo_reconstruction.py",
   "versions": {
     "python": "3.13.2 (v3.13.2:4f8bb3947cf, Feb  4 2025, 11:51:10) [Clang 15.0.0 (clang-1500.3.9.4)]",
     "numpy": "2.5.4",
@@ -4394,8 +4394,8 @@
   "source_sha256": {
     "scripts/run_lo_reconstruction.py": "93bac5c9d43a9008d33fbd5b56fe318bfbbbb9e1828c872fd1f659004dfbad06",
     "scripts/lo_reconstruction_worker.py": "aa50f0d040699f1d6c9d67af71287ddf1da30078b235311c6428103669950393",
-    "research/e1/data/forms/replayed_forms_obs.csv": "41112c547ab54b15d08c5afbb017269c93af8ca661dd5f0fa80f85f228c357a5",
-    "research/e1/data/forms/libreoffice_hit_check.csv": "b94cf4ac6c913e228b43122451f370644c44ecbc419a57205489d7e31bf38e20"
+    "research/main_sweep/data/forms/replayed_forms_obs.csv": "41112c547ab54b15d08c5afbb017269c93af8ca661dd5f0fa80f85f228c357a5",
+    "research/main_sweep/data/forms/libreoffice_hit_check.csv": "b94cf4ac6c913e228b43122451f370644c44ecbc419a57205489d7e31bf38e20"
   },
   "source_sha256_at_run": {
     "commit": "bd8ec64da8f5b500e3bb3c82ad1dbc252d1eaa78",

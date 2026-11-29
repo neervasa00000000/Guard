@@ -22,7 +22,7 @@ def main():
         data=lambda d:dictionary,bounds=lambda d,f,s,model,renderer='pillow':fresh[f])
     exec(compile(ast.Module(body=selected,type_ignores=[]),str(source),'exec'),namespace)
     ids,strings,_,_,_=namespace['targets']('surnames','DejaVuSans',24)
-    original=read(ROOT/'research/e1/data/results_summary.csv');raw=[];summ=[]
+    original=read(ROOT/'research/main_sweep/data/results_summary.csv');raw=[];summ=[]
     for width in [128,192]:
         rows=namespace['rerender']('surnames',24,'font','layout',width)
         a1=[r for r in rows if r[7]=='A1'];first={int(r[9]):r for r in a1 if r[8]==1};after={int(r[9]):r for r in a1 if r[8]==5}
@@ -47,7 +47,7 @@ def main():
         assert row['count_matches'];summ.append(row)
         print('Reproduced',width,'px:',row['n_class_changes'],'of 2000 class changes',flush=True)
     write(out/'raw.csv.gz',raw);write(out/'summary.csv',summ)
-    config=dict(status='complete',command='research/realworld_e1_eval/.venv/bin/python -B scripts/run_archive_rerender.py',versions=versions,
+    config=dict(status='complete',command='research/original_names/.venv/bin/python -B scripts/run_archive_rerender.py',versions=versions,
         target_seed=20261029,release_seed=20261120,bootstrap_seed=SEED,bootstrap_resamples=DRAWS,
         recovered_source_commit='733d48a',source_sha256=digest(source),wrapper_sha256=digest(__file__),
         protocol='Original font scenario, layout boxes, same 2000 surname targets, five of six fonts per target chosen by seeded permutation; original rerender function body unchanged',

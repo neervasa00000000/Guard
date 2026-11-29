@@ -1,81 +1,62 @@
-# How Much Does a Redaction Box Reveal?
+# Guard
 
-Code and archived results for Neer Vasa, *How Much Does a Redaction Box Reveal? Geometry Leakage and Over-Redaction Under Matched-Renderer Attacks* (submitted to the *Journal of Cybersecurity and Privacy*, MDPI).
+This repository is the research code and archived results for the paper “How Much Does a Redaction Box Reveal? Geometry Leakage and Over-Redaction Under Matched-Renderer Attacks.”
 
-## What is where
+Cite the software as: Vasa, N. Guard: Research Code and Data for Measuring Geometry Leakage of Redaction Boxes. GitHub Repository, 2026. The manuscript cites this repository as reference [31].
 
-| Path | Contents |
-|---|---|
-| `EVIDENCE.md` | Each result in the paper, with its status, archived input and script |
-| `manuscript/expected_numbers.json` | The paper's numbers (344), each with its source and recomputed value |
-| `manuscript/figures/` | Figure data (`figs_data.csv`) and figure scripts |
-| `scripts/` | `make all` steps and the re-run scripts named in the paper's Table A10 |
-| `scripts/locked_values.json` | Table values that `make all` checks |
-| `research/e1/` | Synthetic study: renderer, padding policies, case archives, data, check scripts |
-| `research/realworld_validation/`, `doclaynet_validation/`, `funsd_validation/`, `realworld_e1_eval/`, `area_eval/` | Real-page checks and their results |
-| `data/anchor_margin/`, `data/email_digits/`, `results/reruns/` | Later re-runs and added sweeps, each with its configuration, seeds and validator |
-| `tileseal/`, `grd*.py` | TileSeal, the tile-sealing tool. The study models its tile snapping and checks it against commit f8f2558; its optional `--pad-boxes` flag (centred 128-px width classes) is not one of the policies the paper evaluates |
-| `tests/` | Smoke and unit tests |
+Older tags are historical snapshots. This tree is tag V1.
 
-## Folder map
+## Requirements
 
-- `research/e1/`: synthetic study.
-- `research/e1/data/knowledge_matched/`: Table A4 sweep.
-- `research/e1/data/per_person/`: Table 3 and Figure 4 class tails.
-- `research/e1/data/template_errors/`: Appendix B.2 sensitivity checks.
-- `research/e1/pooled/`: main-sweep pooled table.
-- `research/realworld_validation/`, `research/doclaynet_validation/`, `research/funsd_validation/` and `research/realworld_e1_eval/`: real-page checks.
-- `research/area_eval/`: readable-text loss and OCR checks.
-- `results/reruns/`: re-runs listed in Table A10.
-- `data/anchor_margin/`: Figure 5 sweep.
-- `data/email_digits/`: Table A12 sweep.
-
-## Reproduce
+Python packages are listed in `requirements.txt` and `environment.yml`. The default check does not render pages and does not download data:
 
 ```sh
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-. .venv/bin/activate
 ./reproduce.sh
 ```
 
-`./reproduce.sh` runs `make all`: it checks the archived inputs, rebuilds the tables (`out/tables/`) and figures (`out/figures/`) from the archived CSVs, and compares every locked value. It exits non-zero if any value differs. There is no model call on this path; `scripts/check_figures.py` downloads one figure font.
+That runs `make all`: it checks the archived inputs, rebuilds the pooled summary, regenerates the table values, checks the figures, and compares them with `scripts/locked_values.json`.
 
-## Checks for the paper
+The main sweep was rendered with Pillow 12.3.0 and RAQM 0.10.5. The original-name study was scored with Pillow 12.0.0 and RAQM off. Do not mix those two stacks when re-rendering.
 
-Each script writes one CSV to the current directory, so run them from `out/` (ignored by git):
+## Layout
 
-```sh
-mkdir -p out/checks && cd out/checks
-python ../../research/e1/scripts/truth_kept.py
-E1_CENSUS=/path/to/Names_2010Census.csv python ../../research/e1/scripts/field_overflow.py
-E1_CENSUS=/path/to/Names_2010Census.csv python ../../research/e1/scripts/margin_sensitivity.py
-E1_CENSUS=/path/to/Names_2010Census.csv python ../../research/e1/scripts/anchor_offsets.py
-python ../../research/e1/scripts/ocr_relative.py
-```
+| Path | Contents |
+|---|---|
+| `research/main_sweep/` | Synthetic surname and word study, box policies, pooled tables |
+| `research/original_names/` | Original-name attackers on DocLayNet and FUNSD |
+| `research/pdf_writers/` | ReportLab, PyMuPDF, and Pillow pages |
+| `research/doclaynet_validation/` | Controlled DocLayNet pages |
+| `research/funsd_validation/` | FUNSD forms |
+| `research/area_eval/` | Text lost around the box |
+| `experiments/` | Later measurement programs |
+| `results/` | Archived outputs for those programs |
+| `data/` | Shared archives and the data licence |
+| `manuscript/` | Claim map and figure scripts |
 
-- `truth_kept.py` splits the exact-box scores of Table A13 by whether the true name was kept (Section 7.3).
-- `field_overflow.py` counts the 50,000 surnames that a field box sized from the 1,000-name list would not cover (Section 8.2). It stops unless all 18 field widths match `research/e1/data/knowledge_matched/field_widths.csv`.
-- `margin_sensitivity.py` re-scores start-aligned padding with a 0-, 1- or 2-px box margin (Appendix B.2). It stops unless the 1-px rows match `research/e1/data/per_person/tail_summary.csv`.
-- `anchor_offsets.py` moves the padding anchor left by every offset from 0 to C − 1 px and counts singletons (Section 6.2). It stops unless offset 0 matches `research/e1/data/per_person/tail_summary.csv` and offsets 2, 4, 8 and 16 match `data/anchor_margin/summary.csv`.
-- `ocr_relative.py` gives each policy's FUNSD OCR drop relative to the exact box on the same redactions (Section 7.4). It stops unless every drop matches `research/area_eval/results/summary.csv`.
+## Reproducing the tables
 
-`field_overflow.py`, `margin_sensitivity.py` and `anchor_offsets.py` re-render the six study fonts. They need the full 2010 Census surname CSV (`scripts/fetch_data.py` downloads it to `data/census/Names_2010Census.csv`; SHA-256 checked) and the fonts named in `research/e1/data/fonts.json` (SHA-256 checked; set `E1_FONT_DIR` if they are elsewhere).
+| Paper | Start | Result |
+|---|---|---|
+| Table 4, exact boxes and grids | `make all` | `research/main_sweep/pooled/pooled.csv` |
+| Tables 5–6, padding, field box, exposed names | `research/main_sweep/scripts/` and `experiments/class_policies/class_policies.py` | `research/main_sweep/data/knowledge_matched/summary.csv`, `data/anchor_margin/`, `results/class_policies/` |
+| Table 7, repeated releases | `experiments/repeated_releases/` and `experiments/random_padding/` | `results/repeated_releases/`, `results/random_padding/part_a_headline.csv` |
+| Table 8, weaker attackers | pooled surname rows | `research/main_sweep/pooled/pooled.csv` |
+| Table 9, original-name tolerances | `research/original_names/run_font_matched.py` and `run_generic_attacker.py` | `research/original_names/results/font_matched/summary.csv`, `research/original_names/results/generic_attacker/summary.csv`, `results/tolerance_sweep/tol_sweep.csv` |
+| Table 10, choice guide | the claim map | `manuscript/claims.json` |
+| Scan-like pages | archived reconstruction | `results/reruns/mock_forms_reconstruction/summary.csv` |
+| Controlled PDFs | `experiments/controlled_pdf/` | `results/controlled_pdf/summary.csv` |
 
-## Environment
+A fresh render needs the pinned fonts and, for the original-name study, the local page JSON. Those files are not in this tree. The commands above check or reread the archived scores.
 
-`requirements.txt` and `environment.yml` pin Python 3.13.2 and numpy 2.5.4, pandas 3.1.1, matplotlib 3.10.7, Pillow 13.0.0, wordfreq 3.1.1 and pytest 8.4.2. The study rendered with Pillow 12.3.0 with RAQM; the checks above were re-run with Pillow 13.0.0 and accepted only because they reproduce the archived field widths and tail values exactly.
+## Data
 
-## Tests
+Third-party page images, font binaries, the full census file, and model weights are not in this tree.
 
-```sh
-.venv/bin/python -m pytest -q tests
-```
+- 2010 Census surnames: <https://www2.census.gov/topics/genealogy/2010surnames/names.zip>. SHA-256 `6b4933178060b4e5ac8dd9a611ec15472d35eab98fe9027474bc5ccc5b7a8708`. Public-domain US government work. `research/main_sweep/data/surnames_head1000.csv` is the first 1,000 alphabetic names only.
+- DocLayNet and FUNSD: use the authors’ releases. Pages are not included.
+- FOIA box geometry: measurements only, from van Heusden, Marx and Meijer, IJDAR 2025, Zenodo 10805206, CC BY 4.0. Page images are not included.
+- Fonts: match the SHA-256 values in `research/main_sweep/data/fonts.json` and `results/font_sensitivity/font_hashes.csv`. DejaVu is under the Bitstream Vera / DejaVu licence. Liberation and Noto are under SIL OFL 1.1. Obtain the pinned builds from those projects and check the hash before rendering. The alternate Liberation Sans build is `f8ace1f892b2bd9dc1792ba7f097fa7588f84fed48321480e04de5390828221f`.
+- wordfreq 3.1.1 is pinned for a dictionary rebuild. Its code is Apache-2.0 and its frequency data are CC BY-SA 4.0 (Speer et al.). `make all` uses the archived tables and does not import wordfreq.
+- Scripts are MIT. Summary tables and derived measurements are CC BY 4.0. See `data/DATA_LICENSE.md`.
 
-## Citation
-
-Neer Vasa. How Much Does a Redaction Box Reveal? Geometry Leakage and Over-Redaction Under Matched-Renderer Attacks. Submitted to the *Journal of Cybersecurity and Privacy*. Code: https://github.com/neervasa00000000/Guard, tag V1.
-
-## Data layout and rendering environment
-
-`research/e1/data/README.md` distinguishes routine table inputs from retained rerun evidence. Top-level `data/` holds the additional anchor-margin and e-mail/digit sweeps. `requirements.txt` is the table-rebuild environment; `research/e1/requirements-render.txt` records the original rendering dependencies. Earlier working files are in the Git history, not in this release.
+`scripts/fetch_data.py` can download the census file. It does not download model weights.

@@ -2,10 +2,10 @@
 """Figure A1 for 'How Much Does a Redaction Box Reveal?': what repeated releases add.
 
 Reads:
-  research/e1/cases/posterior/a3_cases.csv.gz   columns dict, font, grid_px, k, hit10_lik
+  research/main_sweep/cases/posterior/a3_cases.csv.gz   columns dict, font, grid_px, k, hit10_lik
       (a) dict = surnames, grid_px = 16, k in {1, 5}: A3 top-10 hit rate = mean of hit10_lik
           per font (DejaVuSans, LiberationSerif), then the mean of the two fonts, x 100.
-  research/e1/data/results_summary.csv   columns condition, list, font, size, model, class_px,
+  research/main_sweep/data/results_summary.csv   columns condition, list, font, size, model, class_px,
       grid, attacker, k, bits_1, bits_k
       (b) list = surnames, grid = 1; one row per line of the figure (ROWS below); bits_1 is the
           first release and bits_k the value after k releases.
@@ -27,8 +27,8 @@ ap.add_argument("--repo", default=os.environ.get("GUARD_ROOT"))
 ap.add_argument("--out", default=None)
 args = ap.parse_args()
 ROOT = Path(args.repo) if args.repo else HERE.parents[1]
-A3 = ROOT / "research/e1/cases/posterior/a3_cases.csv.gz"
-SUMM = ROOT / "research/e1/data/results_summary.csv"
+A3 = ROOT / "research/main_sweep/cases/posterior/a3_cases.csv.gz"
+SUMM = ROOT / "research/main_sweep/data/results_summary.csv"
 for p in (A3, SUMM):
     if not p.exists(): sys.exit(f"{p} not found: run inside the Guard repository or pass --repo /path/to/Guard")
 OUT = Path(args.out) if args.out else ROOT / "out/paper_figures"; OUT.mkdir(parents=True, exist_ok=True)

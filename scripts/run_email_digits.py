@@ -179,7 +179,7 @@ def main():
                 exact_bits=float(np.mean([float(r['exact_bits']) for r in cells])) if known else '',
                 n_bits=len(a) if known else 0,n_bits_unknown=0 if known else len(a)))
     write(OUT/'table_pooled.csv',pooled)
-    config=dict(status='complete',command='research/realworld_e1_eval/.venv/bin/python -B scripts/run_email_digits.py --workers '+str(args.workers),
+    config=dict(status='complete',command='research/original_names/.venv/bin/python -B scripts/run_email_digits.py --workers '+str(args.workers),
         versions=versions,target_seed=TARGET_SEED,bootstrap_seed=SEED,bootstrap_resamples=DRAWS,n_per_cell=N,calibration_per_cell=NCAL,
         target_design='same 2000 independently generated targets and pen/baseline positions reused by all 12 policies; original E1 per-cell seed scheme',
         renderer='clean E1 ink_box equals Pillow getbbox(anchor=ls), RAQM; no scan/jpeg transformation',
@@ -190,7 +190,7 @@ def main():
         uncertainty='10k exact target-bootstrap means via multinomial sufficient counts; quantile marginal bootstrap via adjacent uniform order statistics; no joint/paired quantile CI claimed',
         pooled_design='all 36000 targets per list-policy pooled, not averaging cell medians; pooled exact_bits equally averages identical target-count font-size cells',
         policies=SETTINGS,workers=args.workers,cells=metadata,n_raw_rows=36*N*len(SETTINGS),n_summary_rows=len(summary),elapsed_seconds=time.monotonic()-started,
-        source_sha256={p:digest(ROOT/p) for p in ['scripts/run_email_digits.py','scripts/rerun_common.py','research/e1/e1lib.py','research/e1/policies.py','research/e1/e1_run.py']})
+        source_sha256={p:digest(ROOT/p) for p in ['scripts/run_email_digits.py','scripts/rerun_common.py','research/main_sweep/lib.py','research/main_sweep/policies.py','research/main_sweep/run.py']})
     (OUT/'config.json').write_text(json.dumps(config,indent=2)+'\n')
     (OUT/'README.md').write_text('# E-mail and digit sweep\n\nSix hash-verified fonts, sizes 12/16/24, 2000 paired targets per cell and 12 policies. All targets are synthetic; only hashes and character lengths are archived. Exact geometry comes from the pinned clean E1 RAQM renderer. Width-only grid snaps both horizontal edges to the page; start padding uses the shared list anchor.\n\nEmail bits are sampled target estimates with CIs; exact_bits separately enumerates the entire prior and every uniform pen phase, compressed only by identical observation partitions. Digit scoring retains the original multiplicity classes and independently calibrated 400-string edge tolerance; entropy inference is not exact for this approximate geometry model, so digit bits are explicitly unknown except the common field geometry (zero). n_bits_unknown records these omissions. Field target containment is separately reported.\n\nConfidence limits use 10000 target-bootstrap resamples, seed 20261121. Means use exact multinomial sufficient counts. Area quantiles use the mathematically identical marginal bootstrap generated from adjacent uniform order statistics; these are marginal intervals, not a joint paired confidence region. Pooled quantiles use all target-level areas.\n\nRun the command in config.json after obtaining checked font inputs. Per-cell numeric working files are cached under ignored .cache/. No fonts, rendered images, original document text or private keys are redistributed.\n')
     print('Completed sweep',len(summary),'cells/policies;',len(pooled),'pooled rows',flush=True)

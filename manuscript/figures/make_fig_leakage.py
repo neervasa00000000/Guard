@@ -2,9 +2,9 @@
 """Figures 2 and 4 for 'How Much Does a Redaction Box Reveal?' (simplified redraw).
 
 Every plotted number is read from an archived CSV in the Guard repository:
-  Figure 2  research/e1/pooled/pooled.csv            (surnames, all sizes pooled, LAYOUT-BOX, A1)
-            research/e1/data/baselines_nobox.csv     (surname prior entropy)
-  Figure 4  research/e1/data/per_person/tail_summary.csv (start-aligned padding, C = 128 px)
+  Figure 2  research/main_sweep/pooled/pooled.csv            (surnames, all sizes pooled, LAYOUT-BOX, A1)
+            research/main_sweep/data/baselines_nobox.csv     (surname prior entropy)
+  Figure 4  research/main_sweep/data/per_person/tail_summary.csv (start-aligned padding, C = 128 px)
 Nothing is typed in by hand. PAPER holds the numbers printed in the manuscript;
 the cross-check prints every plotted value next to its source row and the paper's number
 and counts mismatches (at the paper's rounding).
@@ -34,9 +34,9 @@ else:  # inside the repo this file lives at manuscript/figures/
         sys.exit("Run inside the Guard repository or pass --repo /path/to/Guard")
 OUT = Path(args.out) if args.out else ROOT / "out/paper_figures"; OUT.mkdir(parents=True, exist_ok=True)
 
-POOLED = ROOT / "research/e1/pooled/pooled.csv"
-BASE = ROOT / "research/e1/data/baselines_nobox.csv"
-TAIL = ROOT / "research/e1/data/per_person/tail_summary.csv"
+POOLED = ROOT / "research/main_sweep/pooled/pooled.csv"
+BASE = ROOT / "research/main_sweep/data/baselines_nobox.csv"
+TAIL = ROOT / "research/main_sweep/data/per_person/tail_summary.csv"
 
 # ---------------------------------------------------------------- style
 W = 5.0

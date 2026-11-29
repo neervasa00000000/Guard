@@ -12,11 +12,11 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "research/e1"))
-import e1lib as E
+sys.path.insert(0, str(ROOT / "research/main_sweep"))
+import lib as E
 import policies as P
 
-E1 = ROOT / "research/e1"
+E1 = ROOT / "research/main_sweep"
 OUT = E1 / "data/per_person"
 WIDTHS = (64, 96, 128, 160, 192, 256)
 N = 2000
@@ -90,7 +90,7 @@ def archive_candidate_tails():
     for grid in (1,16,64):
         values = [v for _,_,_,g,block in subset if g==grid for v in block]
         if values:
-            rows.append(target_tail("research/e1/cases/main-subset","two fonts",16,grid,values))
+            rows.append(target_tail("research/main_sweep/cases/main-subset","two fonts",16,grid,values))
     return rows
 
 

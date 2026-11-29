@@ -29,8 +29,8 @@ def main():
     assert (first/'input_manifest.csv').read_bytes()==(second/'input_manifest.csv').read_bytes()
     assert r['force_ocr'] and r['fresh_ocr_jobs']==r['n_unique_ocr_jobs'] and r['cache_hits']==0
     assert c['source_script_sha256']==r['source_script_sha256']==digest(HERE/'run_area_eval.py')
-    for key,path in [('policy_source_sha256','research/realworld_e1_eval/run_eval.py'),
-                     ('selection_source_sha256','research/realworld_e1_eval/run_generic_attacker.py'),
+    for key,path in [('policy_source_sha256','research/original_names/run_eval.py'),
+                     ('selection_source_sha256','research/original_names/run_generic_attacker.py'),
                      ('funsd_helpers_sha256','research/funsd_validation/funsd_real.py')]:
         assert c[key]==r[key]==digest(ROOT/path),('Archived source changed',path)
     assert c['eng_traineddata_sha256']==r['eng_traineddata_sha256']==digest(c['eng_traineddata_path'])
@@ -129,7 +129,7 @@ def main():
     c['python']=sys.version;c['field_geometry_file_sha256']=digest(HERE/'field_geometry.json')
     c['import_adapter_sha256']=digest(HERE/'existing.py')
     c['archived_helper_sha256']={path:digest(ROOT/path) for path in
-        ['research/e1/e1lib.py','research/e1/policies.py']}
+        ['research/main_sweep/lib.py','research/main_sweep/policies.py']}
     c['packaging_version']=importlib.metadata.version('packaging')
     c['validation_script_sha256']=digest(Path(__file__))
     c['reproducibility']=proof

@@ -32,8 +32,8 @@
     "Courier": "c886ca3172d8ce9189976992d145ec090500a4ff516ecb9d4df56b1a78336247"
   },
   "font_paths": {
-    "DejaVuSans": "/Users/neervasa/Library/Python/3.13/lib/python/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSans.ttf",
-    "DejaVuSerif": "/Users/neervasa/Library/Python/3.13/lib/python/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSerif.ttf",
+    "DejaVuSans": "{matplotlib-fonts}/DejaVuSans.ttf",
+    "DejaVuSerif": "{matplotlib-fonts}/DejaVuSerif.ttf",
     "Arial": "/System/Library/Fonts/Supplemental/Arial.ttf",
     "Times": "/System/Library/Fonts/Supplemental/Times New Roman.ttf",
     "Georgia": "/System/Library/Fonts/Supplemental/Georgia.ttf",
