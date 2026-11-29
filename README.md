@@ -2,7 +2,7 @@
 
 This repository is the research code and archived results for the paper “How Much Does a Redaction Box Reveal? Geometry Leakage and Over-Redaction Under Matched-Renderer Attacks.”
 
-Cite the software as: Vasa, N. Guard: Research Code and Data for Measuring Geometry Leakage of Redaction Boxes. GitHub Repository, 2026. The manuscript cites this repository as reference [31].
+Cite the software as: Vasa, N. Guard: Research Code and Data for Measuring Geometry Leakage of Redaction Boxes. GitHub Repository, 2026. The manuscript cites this repository as reference [30].
 
 Older tags are historical snapshots. This tree is tag V1.
 
@@ -37,12 +37,14 @@ The main sweep was rendered with Pillow 12.3.0 and RAQM 0.10.5. The original-nam
 
 | Paper | Start | Result |
 |---|---|---|
-| Table 4, exact boxes and grids | `make all` | `research/main_sweep/pooled/pooled.csv` |
-| Tables 5–6, padding, field box, exposed names | `research/main_sweep/scripts/` and `experiments/class_policies/class_policies.py` | `research/main_sweep/data/knowledge_matched/summary.csv`, `data/anchor_margin/`, `results/class_policies/` |
-| Table 7, repeated releases | `experiments/repeated_releases/` and `experiments/random_padding/` | `results/repeated_releases/`, `results/random_padding/part_a_headline.csv` |
-| Table 8, weaker attackers | pooled surname rows | `research/main_sweep/pooled/pooled.csv` |
-| Table 9, original-name tolerances | `research/original_names/run_font_matched.py` and `run_generic_attacker.py` | `research/original_names/results/font_matched/summary.csv`, `research/original_names/results/generic_attacker/summary.csv`, `results/tolerance_sweep/tol_sweep.csv` |
-| Table 10, choice guide | the claim map | `manuscript/claims.json` |
+| Table 1, attacker knowledge | the claim map | `manuscript/claims.json` |
+| Table 2, exact boxes and grids | `make all` | `research/main_sweep/pooled/pooled.csv` |
+| Table 3, start-aligned padding at the list's own anchor | `research/main_sweep/scripts/` | `research/main_sweep/data/per_person/tail_summary.csv` |
+| Table 4, full-list average and per-name class policies | `experiments/class_policies/class_policies.py` | `results/class_policies/` |
+| Table 5, repeated releases | `experiments/repeated_releases/` and `experiments/random_padding/` | `results/repeated_releases/`, `results/random_padding/part_a_headline.csv` |
+| Table 6, attacker-knowledge ladder | pooled surname rows | `research/main_sweep/pooled/pooled.csv` |
+| Table 7, original-name tolerances | `research/original_names/run_font_matched.py` and `run_generic_attacker.py` | `research/original_names/results/font_matched/summary.csv`, `research/original_names/results/generic_attacker/summary.csv`, `results/tolerance_sweep/tol_sweep.csv` |
+| Table 8, choice guide | the claim map | `manuscript/claims.json` |
 | Scan-like pages | archived reconstruction | `results/reruns/mock_forms_reconstruction/summary.csv` |
 | Controlled PDFs | `experiments/controlled_pdf/` | `results/controlled_pdf/summary.csv` |
 

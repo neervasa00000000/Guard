@@ -4,7 +4,7 @@
   "claims": [
     {
       "id": "t4-exact-surnames",
-      "paper": "Table 4",
+      "paper": "Table 2",
       "printed": "6.66 bits, top-10 50.2%",
       "source_path": "research/main_sweep/pooled/pooled.csv",
       "source_row": "surnames,all,LAYOUT-BOX,A1,exact,Published condition rerun",
@@ -14,7 +14,7 @@
     },
     {
       "id": "t5-pad-24px-only",
-      "paper": "Table 5",
+      "paper": "section 4.2",
       "printed": "0.055 [0.051, 0.059], analytic 0.0586",
       "source_path": "research/main_sweep/data/knowledge_matched/summary.csv",
       "source_row": "all,start-aligned,128",
@@ -24,7 +24,7 @@
     },
     {
       "id": "t5-pad-128",
-      "paper": "Table 5",
+      "paper": "Table 2",
       "printed": "surnames, layout box, A2, pen-anchored 128: top-10 0.06233333333333333, bits 0.07857667109264782",
       "source_path": "research/main_sweep/pooled/pooled.csv",
       "source_row": "surnames,all,LAYOUT-BOX,A2,pen-anchored-128,New",
@@ -34,7 +34,7 @@
     },
     {
       "id": "t6-width-class",
-      "paper": "Table 6",
+      "paper": "Table 4",
       "printed": "5.2813030131 bits",
       "source_path": "results/class_policies/pooled.csv",
       "source_row": "width-exact,corrected",
@@ -44,7 +44,7 @@
     },
     {
       "id": "t6-four-edge",
-      "paper": "Table 6",
+      "paper": "Table 4",
       "printed": "6.6543112091 bits",
       "source_path": "results/class_policies/pooled.csv",
       "source_row": "edge4-exact,corrected",
@@ -54,7 +54,7 @@
     },
     {
       "id": "t7-five-release",
-      "paper": "Table 7",
+      "paper": "Table 5",
       "printed": "1.157 ± 0.0012",
       "source_path": "results/repeated_releases/five_release_se.json",
       "source_row": "WR N=10000 seed_index 5 and 6",
@@ -64,7 +64,7 @@
     },
     {
       "id": "t7-r1-64",
-      "paper": "Table 7",
+      "paper": "Table 5",
       "printed": "0.5986393826228226 bits",
       "source_path": "results/random_padding/part_a_headline.csv",
       "source_row": "R1,64",
@@ -74,7 +74,7 @@
     },
     {
       "id": "t7-r2-64-t5",
-      "paper": "Table 7",
+      "paper": "Table 5",
       "printed": "1.8373157955657073 bits",
       "source_path": "results/random_padding/part_a_headline.csv",
       "source_row": "R2,64,5",
@@ -84,7 +84,7 @@
     },
     {
       "id": "t9-font-known-22",
-      "paper": "Table 9",
+      "paper": "Table 7",
       "printed": "0.4159819190415436 bits, interval [0.3450026728266609, 0.5070018116692444]",
       "source_path": "research/original_names/results/font_matched/summary.csv",
       "source_row": "font-known,exact",
@@ -94,7 +94,7 @@
     },
     {
       "id": "t9-generic-31",
-      "paper": "Table 9",
+      "paper": "Table 7",
       "printed": "0.06092671210454497 bits, interval [0.04458418641281253, 0.08040336740891488]",
       "source_path": "research/original_names/results/generic_attacker/summary.csv",
       "source_row": "DocLayNet,all surname tokens,exact",
@@ -104,7 +104,7 @@
     },
     {
       "id": "t9-font-known-0",
-      "paper": "Table 9",
+      "paper": "Table 7",
       "printed": "7.191256426438874 bits, top-10 0.01394628099173554, truth-in 0.04493801652892562",
       "source_path": "results/tolerance_sweep/tol_sweep.csv",
       "source_row": "font-known,exact,0",
@@ -114,7 +114,7 @@
     },
     {
       "id": "t9-generic-0",
-      "paper": "Table 9",
+      "paper": "Table 7",
       "printed": "4.986556091019626 bits, top-10 0.01638109583882508, truth-in 0.161739785351158",
       "source_path": "results/tolerance_sweep/tol_sweep.csv",
       "source_row": "generic,exact,0",
@@ -224,7 +224,7 @@
     },
     {
       "id": "c160",
-      "paper": "Table 5",
+      "paper": "Table 3",
       "printed": "0.0057925588424403",
       "source_path": "research/main_sweep/data/per_person/tail_summary.csv",
       "source_row": "pooled,start-aligned,160",
