@@ -10,23 +10,16 @@ import numpy as np
 
 SEED = 20270228
 ROOT = Path(__file__).resolve().parents[1]
-MAIN = Path("{repo}")
+REPO = Path(__file__).resolve().parents[2]
 OUT = ROOT / "results_real_pdf"
-FONT_DIR = Path(os.environ.get(
-    "E1_FONT_DIR",
-    MAIN / "research/original_names/fonts" if (MAIN / "research/original_names/fonts").is_dir()
-    else ROOT / "fonts"))
-CENSUS = Path(os.environ.get(
-    "E1_CENSUS",
-    MAIN / "research/bland_compare/inputs/Names_2010Census.csv"
-    if (MAIN / "research/bland_compare/inputs/Names_2010Census.csv").is_file()
-    else ROOT / "census/Names_2010Census.csv"))
-GUARD1 = Path(os.environ.get("GUARD1_ROOT", MAIN / "Guard-1" if (MAIN / "Guard-1").is_dir() else ROOT / "vendor/Guard-1"))
+FONT_DIR = Path(os.environ.get("E1_FONT_DIR", str(REPO / "fonts")))
+CENSUS = Path(os.environ.get("E1_CENSUS", str(REPO / "data" / "census" / "Names_2010Census.csv")))
+GUARD1 = Path(os.environ.get("GUARD1_ROOT", str(REPO)))
 
 os.environ["E1_CENSUS"] = str(CENSUS)
 os.environ["E1_FONT_DIR"] = str(FONT_DIR)
 os.environ["E1_OUTPUT"] = str(OUT / "e1_cache")
-sys.path.insert(0, str(ROOT / "research/main_sweep"))
+sys.path.insert(0, str(REPO / "research/main_sweep"))
 
 PT_PER_PX = 72 / 96
 GRID_PT = 16 * PT_PER_PX

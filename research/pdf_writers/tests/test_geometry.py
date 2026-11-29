@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 
 ROOT = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(ROOT / "research" / "realworld_validation" / "src"))
+sys.path.insert(0, str(ROOT / "research" / "pdf_writers" / "src"))
 sys.path.insert(0, str(ROOT / "research" / "main_sweep"))
 
 import guard_rw as g

@@ -1,6 +1,6 @@
 """Class keys for Experiment 2.
 
-Fixed-width keys use the same expression as Guard-1/research/main_sweep/scripts/anchor_offsets.py.
+Fixed-width keys use the same expression as research/main_sweep/scripts/anchor_offsets.py.
 Variable keys are greedy on that same span, narrow to wide.
 """
 from __future__ import annotations
@@ -13,8 +13,7 @@ from pathlib import Path
 import numpy as np
 
 SEED = 20270228
-ROOT = Path(__file__).resolve().parents[1]
-GUARD1 = ROOT / "Guard-1"
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def _load(name: str, path: Path):
@@ -24,14 +23,20 @@ def _load(name: str, path: Path):
     return module
 
 
+def _module_path(name: str) -> Path:
+    override = os.environ.get("GUARD1_ROOT")
+    base = Path(override) if override else ROOT
+    return base / "research" / "main_sweep" / name
+
+
 def e1lib():
-    os.environ.setdefault("E1_CENSUS", str(ROOT / "research/bland_compare/inputs/Names_2010Census.csv"))
-    os.environ.setdefault("E1_OUTPUT", str(ROOT / "results_kclass" / "e1_cache"))
-    return _load("e1lib_kclass", GUARD1 / "research/main_sweep/lib.py")
+    os.environ.setdefault("E1_CENSUS", str(ROOT / "data" / "census" / "Names_2010Census.csv"))
+    os.environ.setdefault("E1_OUTPUT", str(ROOT / "out" / "e1-rerun"))
+    return _load("e1lib_kclass", _module_path("lib.py"))
 
 
 def policies():
-    return _load("policies_kclass", GUARD1 / "research/main_sweep/policies.py")
+    return _load("policies_kclass", _module_path("policies.py"))
 
 
 def spans_from_bbox(bboxes: np.ndarray):

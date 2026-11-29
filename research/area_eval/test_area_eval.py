@@ -2,6 +2,8 @@
 import sys
 from pathlib import Path
 import numpy as np
+import pytest
+pytest.importorskip("pytesseract")
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from run_area_eval import clipped,overlaps,match_words,norm,sha
 

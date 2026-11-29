@@ -50,7 +50,7 @@ def _load(name, path):
     return module
 
 
-guard_rw = _load("guard_rw_doclaynet", ROOT / "research" / "realworld_validation" / "src" / "guard_rw.py")
+guard_rw = _load("guard_rw_doclaynet", ROOT / "research" / "pdf_writers" / "src" / "guard_rw.py")
 e1_policies = _load("e1_policies_doclaynet", ROOT / "research" / "main_sweep" / "policies.py")
 
 

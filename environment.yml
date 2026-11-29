@@ -1,3 +1,6 @@
+# Archive and table rebuild only. Pillow 13.0.0 is the pin for this non-render path.
+# New renders use research/main_sweep/requirements-render.txt (Pillow 12.3.0 with RAQM 0.10.5).
+# The original-name study used Pillow 12.0.0 with RAQM off. Do not mix the three stacks.
 name: guard
 channels:
   - conda-forge

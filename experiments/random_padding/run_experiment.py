@@ -9,18 +9,18 @@ import bayes
 
 SEED = 20270228
 ROOT = Path(__file__).resolve().parents[1]
-MAIN = Path("{repo}")
+REPO = Path(__file__).resolve().parents[2]
 OUT = ROOT / "results_randpad_large"
-FONT_DIR = Path(os.environ.get("E1_FONT_DIR", str(ROOT / "fonts") if (ROOT / "fonts").is_dir() else str(MAIN / "research/original_names/fonts")))
-CENSUS = Path(os.environ.get("E1_CENSUS", str(ROOT / "census/Names_2010Census.csv") if (ROOT / "census/Names_2010Census.csv").is_file() else str(MAIN / "research/bland_compare/inputs/Names_2010Census.csv")))
-GUARD1 = Path(os.environ.get("GUARD1_ROOT", str(ROOT / "vendor/Guard-1") if (ROOT / "vendor/Guard-1").is_dir() else str(MAIN / "Guard-1")))
-KCLASS = ROOT / "results_kclass_summary.csv" if (ROOT / "results_kclass_summary.csv").is_file() else MAIN / "results_kclass/full_summary.csv"
-TAIL = GUARD1 / "research/main_sweep/data/per_person/tail_summary.csv"
+FONT_DIR = Path(os.environ.get("E1_FONT_DIR", str(REPO / "fonts")))
+CENSUS = Path(os.environ.get("E1_CENSUS", str(REPO / "data" / "census" / "Names_2010Census.csv")))
+GUARD1 = Path(os.environ.get("GUARD1_ROOT", str(REPO)))
+KCLASS = REPO / "results" / "class_policies" / "full_summary.csv"
+TAIL = REPO / "research" / "main_sweep" / "data" / "per_person" / "tail_summary.csv"
 
 os.environ["E1_CENSUS"] = str(CENSUS)
 os.environ["E1_FONT_DIR"] = str(FONT_DIR)
 os.environ["E1_OUTPUT"] = str(OUT / "e1_cache")
-sys.path.insert(0, str(ROOT / "research/main_sweep"))
+sys.path.insert(0, str(REPO / "research/main_sweep"))
 sys.path.insert(0, str(GUARD1 / "research/main_sweep"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 

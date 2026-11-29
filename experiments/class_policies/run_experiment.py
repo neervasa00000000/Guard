@@ -16,9 +16,9 @@ import numpy as np
 import classes
 
 SEED = classes.SEED
-OUT = classes.ROOT / "results_kclass"
-CACHE = OUT / "cache" / "geom.npz"
-TAIL = classes.GUARD1 / "research/main_sweep/data/per_person/tail_summary.csv"
+OUT = classes.ROOT / "out" / "class_policies_run"
+CACHE = classes.ROOT / "results" / "class_policies" / "geom.npz"
+TAIL = classes.ROOT / "research" / "main_sweep" / "data" / "per_person" / "tail_summary.csv"
 TAUS = (1e-4, 1e-3, 1e-2)
 KS = (10, 100, 1000)
 CS = (64, 96, 128, 192, 256)

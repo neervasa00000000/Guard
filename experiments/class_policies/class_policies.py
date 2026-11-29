@@ -22,7 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import classes
 
 OUT = classes.ROOT / "results_kclass_fixed"
-GEOM = classes.ROOT / "results_kclass" / "cache" / "geom.npz"
+GEOM = classes.ROOT / "results" / "class_policies" / "geom.npz"
 TAU_01 = 0.01
 TAU_001 = 0.001
 K_NAMES = 10
@@ -505,7 +505,7 @@ def write_readme(geom_hash: str, n_names: int) -> None:
 
 This folder is a new measurement. It does not replace `results_kclass/`.
 
-Geometry is the existing cache `results_kclass/cache/geom.npz`, SHA-256 `{geom_hash}`. It holds 18 cells: DejaVu Sans, DejaVu Serif, Liberation Sans, Liberation Serif, Noto Sans and Liberation Mono, each at 12, 16 and 24 px, and {n_names} layout boxes per cell. Those boxes were rendered with Pillow 12.3.0, RAQM, and `getbbox` anchor `ls`. This run did not render again.
+Geometry is the shipped cache `results/class_policies/geom.npz`, SHA-256 `{geom_hash}`. It holds 18 cells: DejaVu Sans, DejaVu Serif, Liberation Sans, Liberation Serif, Noto Sans and Liberation Mono, each at 12, 16 and 24 px, and {n_names} layout boxes per cell. Those boxes were rendered with Pillow 12.3.0, RAQM, and `getbbox` anchor `ls`. This run did not render again.
 
 The list is the 50,000 alphabetic 2010 Census surnames. The prior is proportional to the Census count. Census SHA-256 `6b4933178060b4e5ac8dd9a611ec15472d35eab98fe9027474bc5ccc5b7a8708`. Class boundaries are an exact pass over all 50,000 names. No name was sampled, so no sampling seed enters the class table. The constant 20270228 in `exp_kclass/classes.py` is the seed of the earlier font-interval and repeated-release draws. It is not used here.
 

@@ -4,13 +4,22 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import classes
 import run_experiment as run
 
+CENSUS = Path(__file__).resolve().parents[3] / "data" / "census" / "Names_2010Census.csv"
+
+
+def _need_census():
+    if not CENSUS.is_file():
+        pytest.skip("Census file is absent. See the README and run python3 scripts/fetch_data.py")
+
 
 def test_claim_a_on_every_cell():
+    _need_census()
     cells = run.load_cells()
     largest = max(float(np.max(cell["prior"])) for cell in cells)
     assert largest > 0
@@ -40,6 +49,7 @@ def test_claim_a_on_every_cell():
 
 
 def test_claim_b_posterior_cap():
+    _need_census()
     cells = run.load_cells()
     cell = cells[0]
     order, _ = classes.order_narrow_to_wide(cell["right"], cell["xl"], 0)

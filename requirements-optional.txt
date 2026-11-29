@@ -1,0 +1,8 @@
+# Optional research tests. Not required for scripts/run_all.sh or the archive rebuild.
+# Install after requirements.txt. Tesseract itself is a system binary; pytesseract is the Python binding.
+pytesseract==0.3.13
+# research/pdf_writers/requirements.txt names pymupdf==1.28.6. That version is not on PyPI.
+# 1.28.2 is the newest 1.28 release pip can install.
+pymupdf==1.28.2
+reportlab==5.1.0
+pypdf==7.1.0

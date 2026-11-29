@@ -1,14 +1,25 @@
 """Checks that do not need the DocLayNet corpus."""
+import importlib.util
 import sys
 from pathlib import Path
 
 import numpy as np
+import pytest
 from PIL import Image, ImageDraw, ImageFont
 
+pytest.importorskip("fitz")
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import catalog
 import geometry
+
+
+def _run_experiment():
+    path = Path(__file__).resolve().parent / "run_experiment.py"
+    spec = importlib.util.spec_from_file_location("doclaynet_run_experiment", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 FONT = Path(catalog.__file__).resolve().parents[2]
@@ -100,7 +111,7 @@ def test_start_unknown_square_contains_true_size():
 
 
 def test_verifier_accepts_the_drawn_string_only():
-    from run_experiment import verify_render
+    verify_render = _run_experiment().verify_render
 
     image = Image.new("RGB", (240, 80), (255, 255, 255))
     font = ImageFont.truetype(str(FONT), 16)
@@ -114,7 +125,7 @@ def test_verifier_accepts_the_drawn_string_only():
 
 
 def test_tracks_cannot_share_a_label():
-    from run_experiment import separation_problems
+    separation_problems = _run_experiment().separation_problems
 
     rows = [
         {"track": "controlled_insertion", "text_origin": "controlled_insertion", "string": "SMITH"},
