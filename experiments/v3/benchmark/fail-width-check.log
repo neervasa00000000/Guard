@@ -1,0 +1,119 @@
+Hit:1 http://europe-west1.gce.archive.ubuntu.com/ubuntu noble InRelease
+Get:2 http://europe-west1.gce.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+Get:3 http://europe-west1.gce.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+Get:4 http://europe-west1.gce.archive.ubuntu.com/ubuntu noble/universe amd64 Packages [15.0 MB]
+Get:5 https://ppa.launchpadcontent.net/cloud-images/google-cloud/ubuntu noble InRelease [17.8 kB]
+Get:6 http://security.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+Get:7 http://europe-west1.gce.archive.ubuntu.com/ubuntu noble/universe Translation-en [5982 kB]
+Get:8 http://europe-west1.gce.archive.ubuntu.com/ubuntu noble/universe amd64 Components [3871 kB]
+Get:9 http://europe-west1.gce.archive.ubuntu.com/ubuntu noble/universe amd64 c-n-f Metadata [301 kB]
+Get:10 http://europe-west1.gce.archive.ubuntu.com/ubuntu noble/multiverse amd64 Packages [269 kB]
+Get:11 http://europe-west1.gce.archive.ubuntu.com/ubuntu noble/multiverse Translation-en [118 kB]
+Get:12 http://europe-west1.gce.archive.ubuntu.com/ubuntu noble/multiverse amd64 Components [35.0 kB]
+Get:13 http://europe-west1.gce.archive.ubuntu.com/ubuntu noble/multiverse amd64 c-n-f Metadata [8328 B]
+Get:14 http://europe-west1.gce.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1510 kB]
+Get:15 http://europe-west1.gce.archive.ubuntu.com/ubuntu noble-updates/main Translation-en [323 kB]
+Get:16 http://europe-west1.gce.archive.ubuntu.com/ubuntu noble-updates/main amd64 Components [181 kB]
+Get:17 http://europe-west1.gce.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1728 kB]
+Get:18 http://europe-west1.gce.archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [348 kB]
+Get:19 http://europe-west1.gce.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Components [388 kB]
+Get:20 http://europe-west1.gce.archive.ubuntu.com/ubuntu noble-updates/universe amd64 c-n-f Metadata [34.9 kB]
+Get:21 http://europe-west1.gce.archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2010 kB]
+Get:22 http://europe-west1.gce.archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [455 kB]
+Get:23 http://europe-west1.gce.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [59.6 kB]
+Get:24 http://europe-west1.gce.archive.ubuntu.com/ubuntu noble-updates/multiverse Translation-en [15.1 kB]
+Get:25 http://europe-west1.gce.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Components [940 B]
+Get:26 http://europe-west1.gce.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 c-n-f Metadata [656 B]
+Get:27 http://europe-west1.gce.archive.ubuntu.com/ubuntu noble-backports/main amd64 Packages [40.6 kB]
+Get:28 http://europe-west1.gce.archive.ubuntu.com/ubuntu noble-backports/main Translation-en [9172 B]
+Get:29 http://europe-west1.gce.archive.ubuntu.com/ubuntu noble-backports/main amd64 Components [5744 B]
+Get:30 http://europe-west1.gce.archive.ubuntu.com/ubuntu noble-backports/main amd64 c-n-f Metadata [368 B]
+Get:31 http://europe-west1.gce.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [31.2 kB]
+Get:32 http://europe-west1.gce.archive.ubuntu.com/ubuntu noble-backports/universe Translation-en [18.6 kB]
+Get:33 http://europe-west1.gce.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Components [12.6 kB]
+Get:34 http://europe-west1.gce.archive.ubuntu.com/ubuntu noble-backports/universe amd64 c-n-f Metadata [1588 B]
+Get:35 http://europe-west1.gce.archive.ubuntu.com/ubuntu noble-backports/restricted amd64 Components [212 B]
+Get:36 http://europe-west1.gce.archive.ubuntu.com/ubuntu noble-backports/restricted amd64 c-n-f Metadata [116 B]
+Get:37 http://europe-west1.gce.archive.ubuntu.com/ubuntu noble-backports/multiverse amd64 Packages [748 B]
+Get:38 http://europe-west1.gce.archive.ubuntu.com/ubuntu noble-backports/multiverse Translation-en [340 B]
+Get:39 http://europe-west1.gce.archive.ubuntu.com/ubuntu noble-backports/multiverse amd64 Components [212 B]
+Get:40 http://europe-west1.gce.archive.ubuntu.com/ubuntu noble-backports/multiverse amd64 c-n-f Metadata [116 B]
+Get:41 https://ppa.launchpadcontent.net/cloud-images/google-cloud/ubuntu noble/main amd64 Packages [1348 B]
+Get:42 https://ppa.launchpadcontent.net/cloud-images/google-cloud/ubuntu noble/main Translation-en [524 B]
+Get:43 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages [1257 kB]
+Get:44 http://security.ubuntu.com/ubuntu noble-security/main Translation-en [250 kB]
+Get:45 http://security.ubuntu.com/ubuntu noble-security/main amd64 Components [46.4 kB]
+Get:46 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1256 kB]
+Get:47 http://security.ubuntu.com/ubuntu noble-security/universe Translation-en [256 kB]
+Get:48 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Components [76.9 kB]
+Get:49 http://security.ubuntu.com/ubuntu noble-security/universe amd64 c-n-f Metadata [24.2 kB]
+Get:50 http://security.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [45.4 kB]
+Get:51 http://security.ubuntu.com/ubuntu noble-security/multiverse Translation-en [12.7 kB]
+Get:52 http://security.ubuntu.com/ubuntu noble-security/multiverse amd64 Components [208 B]
+Get:53 http://security.ubuntu.com/ubuntu noble-security/multiverse amd64 c-n-f Metadata [468 B]
+Fetched 36.4 MB in 4s (9460 kB/s)
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+python3 is already the newest version (3.12.3-0ubuntu2.1).
+python3 set to manually installed.
+curl is already the newest version (8.5.0-2ubuntu10.16).
+curl set to manually installed.
+Suggested packages:
+  zip
+The following NEW packages will be installed:
+  unzip
+The following packages will be upgraded:
+  ca-certificates
+1 upgraded, 1 newly installed, 0 to remove and 33 not upgraded.
+Need to get 306 kB of archives.
+After this operation, 368 kB of additional disk space will be used.
+Get:1 http://europe-west1.gce.archive.ubuntu.com/ubuntu noble-updates/main amd64 ca-certificates all 20261130ubuntu0.24.04.1 [131 kB]
+Get:2 http://europe-west1.gce.archive.ubuntu.com/ubuntu noble-updates/main amd64 unzip amd64 6.0-28ubuntu4.1 [174 kB]
+Preconfiguring packages ...
+Fetched 306 kB in 0s (14.8 MB/s)
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 80382 files and directories currently installed.)
+Preparing to unpack .../ca-certificates_20261130ubuntu0.24.04.1_all.deb ...
+Unpacking ca-certificates (20261130ubuntu0.24.04.1) over (20260816ubuntu0.24.04.2) ...
+Selecting previously unselected package unzip.
+Preparing to unpack .../unzip_6.0-28ubuntu4.1_amd64.deb ...
+Unpacking unzip (6.0-28ubuntu4.1) ...
+Setting up unzip (6.0-28ubuntu4.1) ...
+Setting up ca-certificates (20261130ubuntu0.24.04.1) ...
+Updating certificates in /etc/ssl/certs...
+rehash: warning: skipping ca-certificates.crt,it does not contain exactly one certificate or CRL
+0 added, 8 removed; done.
+Running hooks in /etc/ca-certificates/update.d...
+done.
+Processing triggers for man-db (2.12.0-4build2) ...
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+Copying gs://guard-v2-k4m8q/inputs/v3/benchmark_pack.tgz to file:///tmp/benchmark_pack.tgz
+  
+.....
+
+Average throughput: 9.0MiB/s
+Copying gs://guard-v2-k4m8q/inputs/bits/Names_2010Census.csv to file:///opt/guard/v3/repo/data/census/Names_2010Census.csv
+  
+......
+
+Average throughput: 16.8MiB/s
+gate True 6.65431120912241 5.281303013132832
+{'defence': 'exact', 'bits': 5.281303013132832, 'worst_name': 18.596051594124855, 'top10': 0.3699341730631609, 'area_cost': 1.0, 'n_cells': 18}
+{'defence': 'width-class C=8', 'bits': 2.843464283511673, 'worst_name': 16.11021553521043, 'top10': 0.18061988341719995, 'area_cost': 1.595046615264333, 'n_cells': 18}
+{'defence': 'width-class C=32', 'bits': 1.152009181862511, 'worst_name': 13.502976194429115, 'top10': 0.10132254326750273, 'area_cost': 1.9462815507886648, 'n_cells': 18}
+{'defence': 'width-class C=64', 'bits': 0.6450015783168469, 'worst_name': 10.182999716634335, 'top10': 0.08172877908819866, 'area_cost': 2.232337896377017, 'n_cells': 18}
+{'defence': 'padme', 'bits': 3.397888960042309, 'worst_name': 17.19998953071322, 'top10': 0.2166133448024632, 'area_cost': 1.5536852614164138, 'n_cells': 18}
+{'defence': 'fixed-p95', 'bits': 0.21460274684362776, 'worst_name': 18.54345819515739, 'top10': 0.0698559234077856, 'area_cost': 2.460094618157113, 'n_cells': 18}
+{'defence': 'field', 'bits': 1.377473396640408e-14, 'worst_name': 1.377473396640408e-14, 'top10': 0.05931518743870966, 'area_cost': 3.8096860567238178, 'n_cells': 18}
+exact box 5.281303013132832 is outside 5 percent of 6.654311
+FAIL plugins

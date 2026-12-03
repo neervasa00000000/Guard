@@ -1,0 +1,58 @@
+#!/bin/bash
+# Item 1 only: confidence intervals and tail metrics. The 2010 gate is rechecked on the verified cache.
+set -u
+export DEBIAN_FRONTEND=noninteractive
+BUCKET=guard-v2-k4m8q
+ROOT=/opt/guard
+V3=$ROOT/v3
+PY=$ROOT/py
+FONT=$ROOT/fonts
+mkdir -p "$V3" "$PY" "$FONT" "$ROOT/fribidi"
+( while true; do
+    date -u +%Y-%m-%dT%H:%M:%SZ > /tmp/gv3-heartbeat
+    gcloud storage cp /tmp/gv3-heartbeat "gs://$BUCKET/runs/v3/p1/heartbeat" >/dev/null 2>&1 || true
+    sleep 60
+  done ) &
+HB=$!
+fail() {
+  echo "FAIL $*" | tee -a /var/log/gv3-p1.log
+  gcloud storage cp /var/log/gv3-p1.log "gs://$BUCKET/runs/v3/p1/fail.log" >/dev/null 2>&1 || true
+  echo "$*" | gcloud storage cp - "gs://$BUCKET/runs/v3/p1/fail" >/dev/null 2>&1 || true
+  kill "$HB" 2>/dev/null || true
+  shutdown -h now
+  exit 1
+}
+apt-get update >> /var/log/gv3-p1.log 2>&1 || fail "apt-get update"
+apt-get install -y python3 curl unzip ca-certificates >> /var/log/gv3-p1.log 2>&1 || fail "apt install"
+cd /tmp
+apt-get download libfribidi0 >> /var/log/gv3-p1.log 2>&1 || fail "fribidi download"
+dpkg -x libfribidi0_*.deb "$ROOT/fribidi" || fail "fribidi unpack"
+export LD_LIBRARY_PATH=$(echo "$ROOT/fribidi"/usr/lib/*)
+python3 - << 'PY' > /tmp/wheels.txt || fail "pypi wheel lookup"
+import json, urllib.request
+for pkg, ver in (("numpy", "2.5.5"), ("pillow", "13.0.0")):
+    data = json.load(urllib.request.urlopen(f"https://pypi.org/pypi/{pkg}/{ver}/json", timeout=60))
+    urls = [u["url"] for u in data["urls"] if "cp312" in u["filename"] and "manylinux" in u["filename"] and "x86_64" in u["filename"]]
+    urls.sort(key=lambda s: (0 if "manylinux_2_28" in s else 1, len(s)))
+    if not urls:
+        raise SystemExit(pkg)
+    print(urls[0])
+PY
+while read -r url; do
+  curl -fsSL "$url" -o /tmp/wheel.whl || fail "wheel curl"
+  unzip -q -o /tmp/wheel.whl -d "$PY" || fail "wheel unzip"
+done < /tmp/wheels.txt
+export PYTHONPATH=$PY
+export E1_FONT_DIR=$FONT
+gcloud storage cp "gs://$BUCKET/inputs/v3/p1_pack.tgz" /tmp/p1_pack.tgz >> /var/log/gv3-p1.log 2>&1 || fail "code download"
+tar -xzf /tmp/p1_pack.tgz -C "$V3" || fail "untar"
+mkdir -p "$V3/out" "$V3/repo/data/census" "$V3/p1_ci"
+gcloud storage cp "gs://$BUCKET/inputs/bits/Names_2010Census.csv" "$V3/repo/data/census/Names_2010Census.csv" >> /var/log/gv3-p1.log 2>&1 || fail "census"
+cp "$V3/repo/results/class_policies/geom_shipped.npz" "$V3/out/geom_rebuilt.npz"
+cd "$V3"
+python3 scripts/gate_2010.py >> /var/log/gv3-p1.log 2>&1 || fail "gate"
+python3 p1_ci/run_ci.py 4 >> /var/log/gv3-p1.log 2>&1 || fail "p1"
+gcloud storage cp p1_ci/results.csv p1_ci/per_cell.csv /var/log/gv3-p1.log "gs://$BUCKET/runs/v3/p1/" >> /var/log/gv3-p1.log 2>&1 || fail "upload"
+kill "$HB" 2>/dev/null || true
+date -u +%Y-%m-%dT%H:%M:%SZ | gcloud storage cp - "gs://$BUCKET/runs/v3/p1/done" >/dev/null 2>&1 || true
+shutdown -h now

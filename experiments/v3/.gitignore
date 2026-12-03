@@ -1,0 +1,14 @@
+# Kept out of the public tree.
+__pycache__/
+*.pyc
+*.pdf
+*court*
+p2c_*
+.env
+.env.*
+*credentials*.json
+*service-account*.json
+*service_account*.json
+*.pem
+*.key
+_import/*.tgz

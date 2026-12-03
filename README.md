@@ -34,6 +34,15 @@ sh scripts/run_all.sh
 | `results/` | Archived outputs for those programs |
 | `data/` | Shared archives and the data licence |
 | `manuscript/` | Claim map and figure scripts |
+| `experiments/v3/` | Public redaction-box benchmark on census, SSA, synthetic, and Arezzo names |
+
+## v3 benchmark
+
+`experiments/v3/` compares defences by how much a published redaction width narrows a public name list. The tables are aggregates. Name strings and real documents are not in the tree. Sources, licences, and the folder layout are in `experiments/v3/README.md`. From the repository root, with NumPy installed:
+
+```sh
+python3 experiments/v3/verify_numbers.py
+```
 
 ## Reproducing the tables
 

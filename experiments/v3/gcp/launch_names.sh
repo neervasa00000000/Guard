@@ -1,0 +1,144 @@
+#!/bin/bash
+# One Spot CPU VM for the other name lists. Does not touch guard-v3-e2. No on-demand fallback.
+set -eu
+PATH="/opt/homebrew/bin:$PATH"
+export PATH
+ROOT="$(CDPATH= cd -- "$(dirname "$0")" && pwd)"
+REPO="$(CDPATH= cd -- "$ROOT/../../.." && pwd)"
+PROJECT=guard-v2-k4m8q
+SA="99468976866-compute@developer.gserviceaccount.com"
+VM=guard-v3-names
+BUCKET=$PROJECT
+RATE_AUD_PER_HOUR=0.26
+HOURS_CAP=3
+python3 - "$REPO/experiments/v3/spend.csv" "$RATE_AUD_PER_HOUR" "$HOURS_CAP" << 'PY'
+import csv, math, sys
+path, rate, hours = sys.argv[1:]
+spent = 0.0
+with open(path, newline="") as handle:
+    for row in csv.DictReader(handle):
+        spent += float(row["aud_list"])
+projected = math.ceil(float(rate) * float(hours) * 100) / 100
+print(f"spent_aud {spent:.2f} projected_aud {projected:.2f}")
+if spent + projected > 35:
+    raise SystemExit("projected total would exceed AUD 35")
+PY
+if gcloud compute instances list --project="$PROJECT" --filter="name=guard-v3-e2" --format="value(status)" | grep -q .; then
+  echo "guard-v3-e2 is present; this launch does not modify it"
+fi
+if gcloud compute instances list --project="$PROJECT" --filter="name=$VM" --format="value(name)" | grep -q .; then
+  echo "refusing: $VM already exists" >&2
+  exit 2
+fi
+gcloud storage rm --recursive "gs://$BUCKET/runs/v3/names/**" >/dev/null 2>&1 || true
+STAGE=$(mktemp -d)
+PACK=$(mktemp -t names_pack.XXXXXX.tgz)
+created_zone=""
+spend_written=""
+cleanup() { rm -rf "$STAGE" "$PACK"; }
+write_spend() {
+  if [ -n "$created_zone" ] && [ -z "$spend_written" ]; then
+    END=$(date +%s)
+    python3 - "$REPO/experiments/v3/spend.csv" "$START" "$END" "$created_zone" "$RATE_AUD_PER_HOUR" "$1" << 'PY' || echo "spend row failed" >&2
+import csv, math, sys
+path, start, end, zone, rate, note = sys.argv[1:]
+hours = (int(end) - int(start)) / 3600
+aud = math.ceil(hours * float(rate) * 100) / 100
+if aud < 0.01:
+    aud = 0.01
+row = {"vm":"guard-v3-names","machine_type":"c2d-highcpu-4","provisioning":"SPOT","zone":zone,
+       "start_unix":start,"end_unix":end,"hours":f"{hours:.4f}","aud_list":f"{aud:.2f}",
+       "note":note}
+with open(path, "a", newline="") as handle:
+    writer = csv.DictWriter(handle, fieldnames=list(row))
+    writer.writerow(row)
+print(row)
+PY
+    spend_written=1
+  fi
+}
+delete_vm() {
+  if [ -n "$created_zone" ]; then
+    gcloud compute instances delete "$VM" --project="$PROJECT" --zone="$created_zone" --quiet >/dev/null 2>&1 || true
+  fi
+}
+trap 'write_spend "name lists; wall clock from launcher start through exit; list price 0.26 AUD/h rounded up"; delete_vm; cleanup' EXIT
+mkdir -p "$STAGE/scripts" "$STAGE/name_lists" \
+  "$STAGE/repo/experiments/class_policies" \
+  "$STAGE/repo/experiments/v2/e5_benchmark" \
+  "$STAGE/repo/experiments/v2/common" \
+  "$STAGE/repo/research/main_sweep/data" \
+  "$STAGE/repo/results/class_policies"
+cp "$REPO/experiments/v3/_import/scripts/"*.py "$STAGE/scripts/"
+cp "$REPO/experiments/v3/name_lists/run_lists.py" "$STAGE/name_lists/"
+cp "$REPO/experiments/class_policies/classes.py" "$REPO/experiments/class_policies/class_policies.py" "$STAGE/repo/experiments/class_policies/"
+cp "$REPO/experiments/v2/e5_benchmark/padme.py" "$REPO/experiments/v2/e5_benchmark/width_class.py" "$REPO/experiments/v2/e5_benchmark/baselines.py" "$STAGE/repo/experiments/v2/e5_benchmark/"
+cp "$REPO/experiments/v2/common/metrics.py" "$REPO/experiments/v2/common/seeds.py" "$STAGE/repo/experiments/v2/common/"
+cp "$REPO/research/main_sweep/lib.py" "$REPO/research/main_sweep/policies.py" "$STAGE/repo/research/main_sweep/"
+cp "$REPO/research/main_sweep/data/fonts.json" "$STAGE/repo/research/main_sweep/data/"
+cp "$REPO/results/class_policies/geom.npz" "$STAGE/repo/results/class_policies/geom.npz"
+cp "$REPO/results/class_policies/geom.npz" "$STAGE/repo/results/class_policies/geom_shipped.npz"
+tar --no-xattrs -C "$STAGE" -czf "$PACK" . 2>/dev/null || COPYFILE_DISABLE=1 tar -C "$STAGE" -czf "$PACK" .
+gcloud storage cp "$PACK" "gs://$BUCKET/inputs/v3/names_pack.tgz"
+START=$(date +%s)
+for zone in europe-west1-b europe-west1-c europe-west1-d; do
+  echo "TRY spot $zone"
+  if gcloud compute instances create "$VM" \
+      --project="$PROJECT" --zone="$zone" --machine-type=c2d-highcpu-4 \
+      --provisioning-model=SPOT --instance-termination-action=DELETE \
+      --max-run-duration=3h --maintenance-policy=TERMINATE --no-address \
+      --boot-disk-size=20GB --boot-disk-type=pd-balanced \
+      --image-family=ubuntu-2404-lts-amd64 --image-project=ubuntu-os-cloud \
+      --service-account="$SA" --scopes=https://www.googleapis.com/auth/devstorage.read_write \
+      --metadata-from-file=startup-script="$ROOT/startup_names.sh"; then
+    created_zone=$zone
+    break
+  fi
+done
+if [ -z "$created_zone" ]; then
+  echo "Spot refused in europe-west1-b/c/d. No on-demand VM was created." >&2
+  exit 1
+fi
+echo "created $VM $created_zone"
+mkdir -p "$REPO/experiments/v3/name_lists"
+last_change=$(date +%s)
+last_hb=""
+i=0
+while [ "$i" -lt 360 ]; do
+  tmp=$(mktemp)
+  if gcloud storage cat "gs://$BUCKET/runs/v3/names/results.csv" > "$tmp" 2>/dev/null; then
+    mv "$tmp" "$REPO/experiments/v3/name_lists/results.csv"
+    gcloud storage cp "gs://$BUCKET/runs/v3/names/per_cell.csv" "$REPO/experiments/v3/name_lists/per_cell.csv"
+    gcloud storage cp "gs://$BUCKET/runs/v3/names/sources.json" "$REPO/experiments/v3/name_lists/sources.json"
+    gcloud storage cp "gs://$BUCKET/runs/v3/names/gv3-names.log" "$REPO/experiments/v3/name_lists/run.log" >/dev/null 2>&1 || \
+      gcloud storage cp "gs://$BUCKET/runs/v3/names/fail.log" "$REPO/experiments/v3/name_lists/run.log" >/dev/null 2>&1 || true
+    # The startup uploads the log under its local filename only when the job succeeds.
+    gcloud storage cp "gs://$BUCKET/runs/v3/names/*.log" "$REPO/experiments/v3/name_lists/" >/dev/null 2>&1 || true
+    write_spend "name lists: SSA given, synthetic full names, Arezzo surnames; list price 0.26 AUD/h rounded up; wall clock from launcher start through result pull"
+    echo "names_pulled"
+    exit 0
+  fi
+  rm -f "$tmp"
+  tmp=$(mktemp)
+  if gcloud storage cat "gs://$BUCKET/runs/v3/names/fail" > "$tmp" 2>/dev/null; then
+    mv "$tmp" "$REPO/experiments/v3/name_lists/fail"
+    gcloud storage cp "gs://$BUCKET/runs/v3/names/fail.log" "$REPO/experiments/v3/name_lists/fail.log" >/dev/null 2>&1 || true
+    echo "name lists failed" >&2
+    exit 1
+  fi
+  rm -f "$tmp"
+  hb=$(gcloud storage cat "gs://$BUCKET/runs/v3/names/heartbeat" 2>/dev/null || true)
+  now=$(date +%s)
+  if [ -n "$hb" ] && [ "$hb" != "$last_hb" ]; then
+    last_hb=$hb
+    last_change=$now
+  fi
+  if [ $((now - last_change)) -gt 1200 ] && [ "$i" -gt 3 ]; then
+    echo "no progress for 20 minutes" >&2
+    exit 1
+  fi
+  sleep 30
+  i=$((i + 1))
+done
+echo "name lists timed out" >&2
+exit 1

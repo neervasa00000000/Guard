@@ -1,0 +1,51 @@
+{
+  "ssa_given": {
+    "list_id": "ssa_given",
+    "kind": "given names",
+    "url": "https://raw.githubusercontent.com/hackerb9/ssa-baby-names/main/raw-data/names.zip",
+    "official_url": "https://www.ssa.gov/oact/babynames/names.zip",
+    "fallback": "HTTPError",
+    "licence": "Work of the US Social Security Administration. A United States government work is not subject to copyright under 17 USC 105.",
+    "sha256": "67cf9c3fbbbcc18994cc071417267c48545130131112bcda83a9a36b2abcbc7e",
+    "yearly_files": 141,
+    "n": 50000,
+    "prior": "sum of national counts across every yobYYYY.txt file and both sexes; alphabetic names; top 50000; title case",
+    "prior_entropy_bits": 10.6473580816528,
+    "mirror_note": "The mirror file is the names.zip published next to the SSA NationalReadMe in hackerb9/ssa-baby-names. The repository code is LGPL-2.1. This job downloads only that zip."
+  },
+  "synthetic_full": {
+    "list_id": "synthetic_full",
+    "kind": "synthetic full names",
+    "n": 50000,
+    "construction": "Independent product of the top 1000 SSA given-name priors and the top 5000 of the census top-50000 surname priors. The 50000 largest products are kept and renormalized. This is the head of the product, not a draw from it.",
+    "licence": "SSA given names: US government work, 17 USC 105. Surnames: US Census Bureau 2010 surnames, US government work.",
+    "census_sha256": "6b4933178060b4e5ac8dd9a611ec15472d35eab98fe9027474bc5ccc5b7a8708",
+    "prior_entropy_bits": 15.07412560925037
+  },
+  "arezzo_surnames": {
+    "list_id": "arezzo_surnames",
+    "kind": "surnames",
+    "url": "https://sit.comune.arezzo.it/metarepo2/api/datasets/statcognomi/resources/247/DATA",
+    "catalog_id": "c_a390-statcognomi-1",
+    "publisher": "Comune di Arezzo",
+    "title": "Statistica sulla frequenza dei cognomi censiti nel Comune di Arezzo al 31/12/2017",
+    "modified": "2018-07-03",
+    "licence_in_bundle": "Creative Commons Attribution 2.0 Italy (CC BY 2.0 IT), file bundled in the zip",
+    "licence_portal": "The data.europa.eu distribution is labelled CC BY 4.0",
+    "attribution": "Comune di Arezzo, Statistica sulla frequenza dei cognomi censiti nel Comune di Arezzo al 31/12/2017, modified 2018-07-03.",
+    "population": "One Italian municipality, not a national surname list. A national bulk file with a clear licence was not available: the INE site states CC BY 4.0 for its own statistics, and the old bulk surname URLs returned 404.",
+    "sha256": "790d1a405385ff44a5d665a81df90eed73f43ccc89a2ae477c1e2263a4027f9d",
+    "source_rows": 17402,
+    "n": 16648,
+    "prior": "sum of the count field over repeated spellings; the middle flag is ignored; title case",
+    "prior_entropy_bits": 12.176158438971033,
+    "licence_files": [
+      "METADATO_E_LICENZA",
+      "CCBYv2.0_IT.pdf",
+      "CCBYv2.0_IT.odt",
+      "METADATO_E_LICENZA",
+      "CCBYv2.0_IT.pdf",
+      "CCBYv2.0_IT.odt"
+    ]
+  }
+}

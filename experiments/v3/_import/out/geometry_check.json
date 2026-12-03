@@ -1,0 +1,13 @@
+{
+ "pillow": "13.0.0",
+ "raqm": "0.11.0",
+ "identical": {
+  "font": true,
+  "size": true,
+  "bbox": true,
+  "ascent": true,
+  "descent": true
+ },
+ "differing_name_cells": 0,
+ "sha256_rebuilt": "eedda47a1e4315cd91eb942dabddbbd9cd8e4cc97af6c32716cf684c541feaae"
+}

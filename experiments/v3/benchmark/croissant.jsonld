@@ -1,0 +1,45 @@
+{
+  "@context": "https://schema.org/",
+  "@type": "Dataset",
+  "name": "Guard v3 redaction-width benchmark tables",
+  "description": "Aggregate leakage tables for published redaction widths on public name lists. Name strings are not included. No court or other real documents are included.",
+  "creator": {
+    "@type": "Organization",
+    "name": "Guard v3 experiment"
+  },
+  "datePublished": "2026-12-03",
+  "license": "Experimental aggregates. Source licences are on isBasedOn. The tables do not contain name strings.",
+  "isBasedOn": [
+    {
+      "@type": "Dataset",
+      "name": "2010 US Census surnames",
+      "license": "https://www.usa.gov/government-works",
+      "url": "https://www2.census.gov/topics/genealogy/2010surnames/names.zip",
+      "identifier": "sha256:6b4933178060b4e5ac8dd9a611ec15472d35eab98fe9027474bc5ccc5b7a8708"
+    },
+    {
+      "@type": "Dataset",
+      "name": "SSA national baby names through 2020",
+      "license": "https://www.usa.gov/government-works",
+      "url": "https://www.ssa.gov/oact/babynames/names.zip",
+      "identifier": "sha256:67cf9c3fbbbcc18994cc071417267c48545130131112bcda83a9a36b2abcbc7e"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Surnames counted in the municipality of Arezzo at 31/12/2017",
+      "creator": {"@type": "Organization", "name": "Comune di Arezzo"},
+      "license": "https://creativecommons.org/licenses/by/2.0/it/",
+      "dateModified": "2018-07-03",
+      "url": "https://sit.comune.arezzo.it/metarepo2/api/datasets/statcognomi/resources/247/DATA"
+    }
+  ],
+  "distribution": [
+    {"@type": "FileObject", "name": "leaderboard.csv", "encodingFormat": "text/csv", "contentUrl": "experiments/v3/benchmark/leaderboard.csv"},
+    {"@type": "FileObject", "name": "name list results", "encodingFormat": "text/csv", "contentUrl": "experiments/v3/name_lists/results.csv"},
+    {"@type": "FileObject", "name": "ablation results", "encodingFormat": "text/csv", "contentUrl": "experiments/v3/ablations/results.csv"},
+    {"@type": "FileObject", "name": "attacker results", "encodingFormat": "text/csv", "contentUrl": "experiments/v3/attackers/results.csv"},
+    {"@type": "FileObject", "name": "unredact aggregate rates", "encodingFormat": "text/csv", "contentUrl": "experiments/v3/unredact/results.csv"}
+  ],
+  "variableMeasured": ["bits", "worst_name_bits", "p99", "top10", "area_cost"],
+  "conditionsOfAccess": "Aggregate tables only. The result files do not contain name strings."
+}

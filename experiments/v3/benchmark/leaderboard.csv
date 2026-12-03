@@ -1,0 +1,12 @@
+defence,version,git_sha,date,releases,mean_bits,worst_name_bits,area_cost,note
+exact box,v3,6cd26fcb468237dbbef32d6c981cb4502abe64a4,2026-12-03,1,6.65431120912241,19.07103032639624,1.0,18-cell census mean from p1_ci/results.csv; four edges; SHA is git rev-parse HEAD and does not contain the untracked experiments/v3 tree
+width-class C=8,v3,6cd26fcb468237dbbef32d6c981cb4502abe64a4,2026-12-03,1,2.843464283511673,16.11021553521043,1.595046615264333,18-cell census mean from p1_ci/results.csv
+width-class C=32,v3,6cd26fcb468237dbbef32d6c981cb4502abe64a4,2026-12-03,1,1.152009181862511,13.502976194429115,1.9462815507886648,18-cell census mean from p1_ci/results.csv
+width-class C=64,v3,6cd26fcb468237dbbef32d6c981cb4502abe64a4,2026-12-03,1,0.6450015783168469,10.182999716634335,2.232337896377017,18-cell census mean from p1_ci/results.csv
+Padme,v3,6cd26fcb468237dbbef32d6c981cb4502abe64a4,2026-12-03,1,3.397888960042309,17.19998953071322,1.5536852614164138,18-cell census mean from p1_ci/results.csv
+fixed p95,v3,6cd26fcb468237dbbef32d6c981cb4502abe64a4,2026-12-03,1,0.21460274684362776,18.54345819515739,2.460094618157113,18-cell census mean from p1_ci/results.csv
+field box,v3,6cd26fcb468237dbbef32d6c981cb4502abe64a4,2026-12-03,1,0,0,3.8096860567238173,source dust is 1.377473396640408e-14 and is reported as 0
+uniform U(0 8),v3,6cd26fcb468237dbbef32d6c981cb4502abe64a4,2026-12-03,1,2.6836911939374373,15.649745911437755,1.6111468048866575,exact average over U; area uses mean extra width k/2
+uniform U(0 8),v3,6cd26fcb468237dbbef32d6c981cb4502abe64a4,2026-12-03,8,4.549371998233728,17.918900361869234,1.6111468048866575,exact average over the release intersection
+uniform U(0 32),v3,6cd26fcb468237dbbef32d6c981cb4502abe64a4,2026-12-03,1,1.1274046224304441,12.48763765121727,1.9456727571532693,exact average over U; area uses mean extra width k/2
+uniform U(0 32),v3,6cd26fcb468237dbbef32d6c981cb4502abe64a4,2026-12-03,8,3.157710531421446,15.994346440576278,1.9456727571532693,exact average over the release intersection

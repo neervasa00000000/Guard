@@ -1,0 +1,15 @@
+vm,machine_type,provisioning,zone,start_unix,end_unix,hours,aud_list,note
+guard-v3-gate,c2d-highcpu-4,SPOT,europe-west1-b,1796280865,1796280997,0.0367,0.01,failed before the gate: out/ was missing; list price 0.26 AUD/h rounded up
+guard-v3-gate,c2d-highcpu-4,SPOT,europe-west1-b,1796281070,1796281114,0.0122,0.01,deleted because a stale fail marker from the previous attempt was still in the bucket; list price rounded up
+guard-v3-gate,c2d-highcpu-4,SPOT,europe-west1-b,1796281151,1796281316,0.0458,0.02,"list price 0.26 AUD/h rounded up from 0.255868, 1 USD = 1.55 AUD"
+guard-v3-p1,c2d-highcpu-4,SPOT,europe-west1-b,1796281466,1796281604,0.0383,0.01,"list price 0.26 AUD/h rounded up from 0.255868, 1 USD = 1.55 AUD"
+guard-v3-p2,c2d-highcpu-4,SPOT,europe-west1-b,1796281739,1796281829,0.0250,0.01,list price 0.26 AUD/h rounded up; wrong-prior and font-unknown only
+guard-v3-names,c2d-highcpu-4,SPOT,europe-west1-b,1796283173,1796283435,0.0728,0.02,"name lists: SSA given, synthetic full names, Arezzo surnames; list price 0.26 AUD/h rounded up; wall clock from launcher start through result pull"
+guard-v3-ablations,c2d-highcpu-4,SPOT,europe-west1-b,1796283568,1796283884,0.0878,0.03,ablations; list price 0.26 AUD/h rounded up; wall clock from launcher start through result pull
+guard-v3-attackers,c2d-highcpu-4,SPOT,europe-west1-b,1796283955,1796284062,0.0297,0.01,attackers; list price 0.26 AUD/h rounded up; wall clock from launcher start through result pull
+guard-v3-unredact,c2d-highcpu-4,SPOT,europe-west1-b,1796284145,1796284260,0.0319,0.01,list price 0.26 AUD/h rounded up; wall clock from launcher start through exit
+guard-v3-unredact,c2d-highcpu-4,SPOT,europe-west1-b,1796284384,1796284635,0.0697,0.02,unredact; list price 0.26 AUD/h rounded up; wall clock from launcher start through result pull
+guard-v3-benchmark,c2d-highcpu-4,SPOT,europe-west1-b,1796284791,1796284890,0.0275,0.01,list price 0.26 AUD/h rounded up; wall clock from launcher start through exit
+guard-v3-benchmark,c2d-highcpu-4,SPOT,europe-west1-b,1796285011,1796285121,0.0306,0.01,benchmark; list price 0.26 AUD/h rounded up; wall clock from launcher start through result pull
+guard-v3-fixes,c2d-highcpu-4,SPOT,europe-west1-b,1796289963,1796290069,0.0294,0.01,list price 0.26 AUD/h rounded up; wall clock from launcher start through exit
+guard-v3-fixes,c2d-highcpu-4,SPOT,europe-west1-b,1796290139,1796290418,0.0775,0.03,fixes; list price 0.26 AUD/h rounded up; wall clock from launcher start through result pull
