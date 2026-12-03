@@ -97,12 +97,12 @@ No containers need to be restarted.
 No user sessions are running outdated binaries.
 
 No VM guests are running outdated hypervisor (qemu) binaries on this host.
-Copying gs://guard-v2-k4m8q/inputs/v3/attackers_pack.tgz to file:///tmp/attackers_pack.tgz
+Copying gs://YOUR_GCP_PROJECT/inputs/v3/attackers_pack.tgz to file:///tmp/attackers_pack.tgz
   
 .....
 
 Average throughput: 8.8MiB/s
-Copying gs://guard-v2-k4m8q/inputs/bits/Names_2010Census.csv to file:///opt/guard/v3/repo/data/census/Names_2010Census.csv
+Copying gs://YOUR_GCP_PROJECT/inputs/bits/Names_2010Census.csv to file:///opt/guard/v3/repo/data/census/Names_2010Census.csv
   
 ........
 
@@ -152,12 +152,12 @@ gate True 6.65431120912241 5.281303013132832
 {'attacker': 'size_unknown', 'method': 'field box', 'setting': 'r=1', 'bits': 0.0, 'worst_name': 0.0, 'p99': 0.0, 'top1': 0.01, 'top10': 0.0593, 'coverage': 1.0}
 {'attacker': 'size_unknown', 'method': 'uniform U(0,8)', 'setting': 'r=1', 'bits': 1.6844, 'worst_name': 10.0453, 'p99': 4.6264, 'top1': 0.0272, 'top10': 0.1228, 'coverage': 1.0}
 {'attacker': 'size_unknown', 'method': 'uniform U(0,32)', 'setting': 'r=1', 'bits': 0.5264, 'worst_name': 6.46, 'p99': 2.7953, 'top1': 0.015, 'top10': 0.0791, 'coverage': 1.0}
-Copying file://attackers/results.csv to gs://guard-v2-k4m8q/runs/v3/attackers/results.csv
-Copying file://attackers/noisy_summary.csv to gs://guard-v2-k4m8q/runs/v3/attackers/noisy_summary.csv
+Copying file://attackers/results.csv to gs://YOUR_GCP_PROJECT/runs/v3/attackers/results.csv
+Copying file://attackers/noisy_summary.csv to gs://YOUR_GCP_PROJECT/runs/v3/attackers/noisy_summary.csv
   
-Copying file://attackers/truncated_summary.csv to gs://guard-v2-k4m8q/runs/v3/attackers/truncated_summary.csv
-Copying file://attackers/size_unknown_summary.csv to gs://guard-v2-k4m8q/runs/v3/attackers/size_unknown_summary.csv
-Copying file://attackers/noisy_per_cell.csv to gs://guard-v2-k4m8q/runs/v3/attackers/noisy_per_cell.csv
-Copying file://attackers/truncated_per_cell.csv to gs://guard-v2-k4m8q/runs/v3/attackers/truncated_per_cell.csv
-Copying file://attackers/size_unknown_per_font.csv to gs://guard-v2-k4m8q/runs/v3/attackers/size_unknown_per_font.csv
-Copying file:///var/log/gv3-attackers.log to gs://guard-v2-k4m8q/runs/v3/attackers/gv3-attackers.log
+Copying file://attackers/truncated_summary.csv to gs://YOUR_GCP_PROJECT/runs/v3/attackers/truncated_summary.csv
+Copying file://attackers/size_unknown_summary.csv to gs://YOUR_GCP_PROJECT/runs/v3/attackers/size_unknown_summary.csv
+Copying file://attackers/noisy_per_cell.csv to gs://YOUR_GCP_PROJECT/runs/v3/attackers/noisy_per_cell.csv
+Copying file://attackers/truncated_per_cell.csv to gs://YOUR_GCP_PROJECT/runs/v3/attackers/truncated_per_cell.csv
+Copying file://attackers/size_unknown_per_font.csv to gs://YOUR_GCP_PROJECT/runs/v3/attackers/size_unknown_per_font.csv
+Copying file:///var/log/gv3-attackers.log to gs://YOUR_GCP_PROJECT/runs/v3/attackers/gv3-attackers.log

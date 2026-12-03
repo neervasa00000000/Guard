@@ -1,6 +1,6 @@
 # 2010 gate
 
-Rebuilt on a Spot `c2d-highcpu-4` in `europe-west1-b` (project `guard-v2-k4m8q`), Ubuntu 24.04, numpy 2.5.5, Pillow 13.0.0, RAQM 0.11.0. The VM had no external IP and used the existing NAT. It was deleted after the result was copied back. `guard-v3-e2` was not changed.
+Rebuilt on a Spot `c2d-highcpu-4` in `europe-west1-b` (project `YOUR_GCP_PROJECT`), Ubuntu 24.04, numpy 2.5.5, Pillow 13.0.0, RAQM 0.11.0. The VM had no external IP and used the existing NAT. It was deleted after the result was copied back. `guard-v3-e2` was not changed.
 
 The rebuilt 18-cell geometry is identical to `results/class_policies/geom.npz` (0 differing name-cells).
 

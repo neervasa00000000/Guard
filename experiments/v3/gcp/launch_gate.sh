@@ -5,11 +5,8 @@ PATH="/opt/homebrew/bin:$PATH"
 export PATH
 ROOT="$(CDPATH= cd -- "$(dirname "$0")" && pwd)"
 REPO="$(CDPATH= cd -- "$ROOT/../../.." && pwd)"
-PROJECT=guard-v2-k4m8q
-PROJECT_NUMBER=99468976866
-SA="${PROJECT_NUMBER}-compute@developer.gserviceaccount.com"
+. "$ROOT/env.sh"
 VM=guard-v3-gate
-BUCKET=$PROJECT
 REGION=europe-west1
 START=$(date +%s)
 # Published list price, C2D EMEA (europe-west1): core 0.032551 USD/h, RAM 0.004359 USD/GiB-h.
@@ -22,7 +19,11 @@ echo "projected_aud $PROJ cap 35"
 python3 -c "import sys; sys.exit(0 if float('$PROJ') <= 35 else 1)"
 
 STAGE=$(mktemp -d)
-cleanup_stage() { rm -rf "$STAGE"; }
+STARTUP=""
+cleanup_stage() {
+  rm -rf "$STAGE"
+  if [ -n "$STARTUP" ]; then rm -f "$STARTUP"; fi
+}
 trap cleanup_stage EXIT
 mkdir -p \
   "$STAGE/scripts" \
@@ -44,7 +45,8 @@ PACK=$(mktemp -t gate_pack.XXXXXX.tgz)
 tar -C "$STAGE" -czf "$PACK" .
 gcloud storage cp "$PACK" "gs://$BUCKET/inputs/v3/gate_pack.tgz"
 rm -f "$PACK"
-gcloud storage cp "$ROOT/startup_gate.sh" "gs://$BUCKET/inputs/v3/startup_gate.sh"
+STARTUP=$(write_startup "$ROOT/startup_gate.sh")
+gcloud storage cp "$STARTUP" "gs://$BUCKET/inputs/v3/startup_gate.sh"
 
 if gcloud compute instances list --project="$PROJECT" --filter="name=$VM" --format="value(name)" | grep -q .; then
   echo "refusing: $VM already exists" >&2
@@ -77,7 +79,7 @@ for zone in europe-west1-b europe-west1-c europe-west1-d; do
       --image-project=ubuntu-os-cloud \
       --service-account="$SA" \
       --scopes=https://www.googleapis.com/auth/devstorage.read_write \
-      --metadata-from-file=startup-script="$ROOT/startup_gate.sh"; then
+      --metadata-from-file=startup-script="$STARTUP"; then
     created_zone=$zone
     MODEL=SPOT
     break
@@ -103,7 +105,7 @@ if [ -z "$created_zone" ]; then
         --image-project=ubuntu-os-cloud \
         --service-account="$SA" \
         --scopes=https://www.googleapis.com/auth/devstorage.read_write \
-        --metadata-from-file=startup-script="$ROOT/startup_gate.sh"; then
+        --metadata-from-file=startup-script="$STARTUP"; then
       created_zone=$zone
       MODEL=STANDARD
       break

@@ -99,23 +99,23 @@ No user sessions are running outdated binaries.
 No VM guests are running outdated hypervisor (qemu) binaries on this host.
 Get:1 http://europe-west1.gce.archive.ubuntu.com/ubuntu noble/main amd64 libfribidi0 amd64 1.0.13-3build1 [26.1 kB]
 Fetched 26.1 kB in 0s (1817 kB/s)
-Copying gs://guard-v2-k4m8q/inputs/v3/ablations_pack.tgz to file:///tmp/ablations_pack.tgz
+Copying gs://YOUR_GCP_PROJECT/inputs/v3/ablations_pack.tgz to file:///tmp/ablations_pack.tgz
   
 .....
 
 Average throughput: 9.3MiB/s
-Copying gs://guard-v2-k4m8q/inputs/bits/Names_2010Census.csv to file:///opt/guard/v3/repo/data/census/Names_2010Census.csv
+Copying gs://YOUR_GCP_PROJECT/inputs/bits/Names_2010Census.csv to file:///opt/guard/v3/repo/data/census/Names_2010Census.csv
   
 ......
 
 Average throughput: 18.6MiB/s
-Copying gs://guard-v2-k4m8q/inputs/fonts/DejaVuSans.ttf to file:///opt/guard/fonts/DejaVuSans.ttf
-Copying gs://guard-v2-k4m8q/inputs/fonts/DejaVuSerif.ttf to file:///opt/guard/fonts/DejaVuSerif.ttf
+Copying gs://YOUR_GCP_PROJECT/inputs/fonts/DejaVuSans.ttf to file:///opt/guard/fonts/DejaVuSans.ttf
+Copying gs://YOUR_GCP_PROJECT/inputs/fonts/DejaVuSerif.ttf to file:///opt/guard/fonts/DejaVuSerif.ttf
   
-Copying gs://guard-v2-k4m8q/inputs/fonts/LiberationMono-Regular.ttf to file:///opt/guard/fonts/LiberationMono-Regular.ttf
-Copying gs://guard-v2-k4m8q/inputs/fonts/LiberationSans-Regular.ttf to file:///opt/guard/fonts/LiberationSans-Regular.ttf
-Copying gs://guard-v2-k4m8q/inputs/fonts/LiberationSerif-Regular.ttf to file:///opt/guard/fonts/LiberationSerif-Regular.ttf
-Copying gs://guard-v2-k4m8q/inputs/fonts/NotoSans-VariableFont_wdth,wght.ttf to file:///opt/guard/fonts/NotoSans-VariableFont_wdth,wght.ttf
+Copying gs://YOUR_GCP_PROJECT/inputs/fonts/LiberationMono-Regular.ttf to file:///opt/guard/fonts/LiberationMono-Regular.ttf
+Copying gs://YOUR_GCP_PROJECT/inputs/fonts/LiberationSans-Regular.ttf to file:///opt/guard/fonts/LiberationSans-Regular.ttf
+Copying gs://YOUR_GCP_PROJECT/inputs/fonts/LiberationSerif-Regular.ttf to file:///opt/guard/fonts/LiberationSerif-Regular.ttf
+Copying gs://YOUR_GCP_PROJECT/inputs/fonts/NotoSans-VariableFont_wdth,wght.ttf to file:///opt/guard/fonts/NotoSans-VariableFont_wdth,wght.ttf
 ....
 
 Average throughput: 13.8MiB/s
@@ -217,10 +217,10 @@ kerning off width-class C=64 bits=0.6370 worst=9.324 p99=3.755 top10=0.0814
 kerning off Padme bits=3.3881 worst=17.289 p99=8.725 top10=0.2163
 kerning off fixed p95 bits=0.2097 worst=18.454 p99=10.676 top10=0.0696
 kerning off field box bits=0.0000 worst=0.000 p99=0.000 top10=0.0593
-Copying file://ablations/results.csv to gs://guard-v2-k4m8q/runs/v3/ablations/results.csv
-Copying file://ablations/class_width_per_cell.csv to gs://guard-v2-k4m8q/runs/v3/ablations/class_width_per_cell.csv
+Copying file://ablations/results.csv to gs://YOUR_GCP_PROJECT/runs/v3/ablations/results.csv
+Copying file://ablations/class_width_per_cell.csv to gs://YOUR_GCP_PROJECT/runs/v3/ablations/class_width_per_cell.csv
   
-Copying file://ablations/focus_per_cell.csv to gs://guard-v2-k4m8q/runs/v3/ablations/focus_per_cell.csv
-Copying file://ablations/alignment_per_cell.csv to gs://guard-v2-k4m8q/runs/v3/ablations/alignment_per_cell.csv
-Copying file://ablations/kerning_per_cell.csv to gs://guard-v2-k4m8q/runs/v3/ablations/kerning_per_cell.csv
-Copying file:///var/log/gv3-ablations.log to gs://guard-v2-k4m8q/runs/v3/ablations/gv3-ablations.log
+Copying file://ablations/focus_per_cell.csv to gs://YOUR_GCP_PROJECT/runs/v3/ablations/focus_per_cell.csv
+Copying file://ablations/alignment_per_cell.csv to gs://YOUR_GCP_PROJECT/runs/v3/ablations/alignment_per_cell.csv
+Copying file://ablations/kerning_per_cell.csv to gs://YOUR_GCP_PROJECT/runs/v3/ablations/kerning_per_cell.csv
+Copying file:///var/log/gv3-ablations.log to gs://YOUR_GCP_PROJECT/runs/v3/ablations/gv3-ablations.log

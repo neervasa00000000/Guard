@@ -15,7 +15,7 @@ Steps: rebuild geometry -> stop unless identical to the shipped V1 cache -> 2010
 
 ## Where it ran
 
-* Box (8 cores) and a GCP Spot VM `c2d-highcpu-4` (europe-west1-b, project guard-v2-k4m8q). The project has a global cap of 12 vCPUs
+* Box (8 cores) and a GCP Spot VM `c2d-highcpu-4` (europe-west1-b, project YOUR_GCP_PROJECT). The project has a global cap of 12 vCPUs
   (CPUS_ALL_REGIONS) and the L4 VM holds 8 of them, so larger c2d/n2 VMs were refused for quota (tried 32 and 16 vCPU).
 * On the clean Ubuntu 24.04 VM the geometry rebuild was bit-identical to the shipped V1 cache, the gate passed,
   and P1a and P2a summaries were byte-identical to the box run.

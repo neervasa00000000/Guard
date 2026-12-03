@@ -97,12 +97,12 @@ No containers need to be restarted.
 No user sessions are running outdated binaries.
 
 No VM guests are running outdated hypervisor (qemu) binaries on this host.
-Copying gs://guard-v2-k4m8q/inputs/v3/benchmark_pack.tgz to file:///tmp/benchmark_pack.tgz
+Copying gs://YOUR_GCP_PROJECT/inputs/v3/benchmark_pack.tgz to file:///tmp/benchmark_pack.tgz
   
 .....
 
 Average throughput: 10.5MiB/s
-Copying gs://guard-v2-k4m8q/inputs/bits/Names_2010Census.csv to file:///opt/guard/v3/repo/data/census/Names_2010Census.csv
+Copying gs://YOUR_GCP_PROJECT/inputs/bits/Names_2010Census.csv to file:///opt/guard/v3/repo/data/census/Names_2010Census.csv
   
 ......
 
@@ -115,6 +115,6 @@ gate True 6.65431120912241 5.281303013132832
 {'defence': 'padme', 'bits': 3.397888960042309, 'worst_name': 17.19998953071322, 'top10': 0.2166133448024632, 'area_cost': 1.5536852614164138, 'n_cells': 18}
 {'defence': 'fixed-p95', 'bits': 0.21460274684362776, 'worst_name': 18.54345819515739, 'top10': 0.0698559234077856, 'area_cost': 2.460094618157113, 'n_cells': 18}
 {'defence': 'field', 'bits': 1.377473396640408e-14, 'worst_name': 1.377473396640408e-14, 'top10': 0.05931518743870966, 'area_cost': 3.8096860567238178, 'n_cells': 18}
-Copying file://benchmark/plugin_scores.csv to gs://guard-v2-k4m8q/runs/v3/benchmark/plugin_scores.csv
-Copying file:///var/log/gv3-benchmark.log to gs://guard-v2-k4m8q/runs/v3/benchmark/gv3-benchmark.log
+Copying file://benchmark/plugin_scores.csv to gs://YOUR_GCP_PROJECT/runs/v3/benchmark/plugin_scores.csv
+Copying file:///var/log/gv3-benchmark.log to gs://YOUR_GCP_PROJECT/runs/v3/benchmark/gv3-benchmark.log
   

@@ -99,23 +99,23 @@ No user sessions are running outdated binaries.
 No VM guests are running outdated hypervisor (qemu) binaries on this host.
 Get:1 http://europe-west1.gce.archive.ubuntu.com/ubuntu noble/main amd64 libfribidi0 amd64 1.0.13-3build1 [26.1 kB]
 Fetched 26.1 kB in 0s (1500 kB/s)
-Copying gs://guard-v2-k4m8q/inputs/v3/names_pack.tgz to file:///tmp/names_pack.tgz
+Copying gs://YOUR_GCP_PROJECT/inputs/v3/names_pack.tgz to file:///tmp/names_pack.tgz
   
 .....
 
 Average throughput: 10.3MiB/s
-Copying gs://guard-v2-k4m8q/inputs/bits/Names_2010Census.csv to file:///opt/guard/v3/repo/data/census/Names_2010Census.csv
+Copying gs://YOUR_GCP_PROJECT/inputs/bits/Names_2010Census.csv to file:///opt/guard/v3/repo/data/census/Names_2010Census.csv
   
 ......
 
 Average throughput: 16.7MiB/s
-Copying gs://guard-v2-k4m8q/inputs/fonts/DejaVuSans.ttf to file:///opt/guard/fonts/DejaVuSans.ttf
-Copying gs://guard-v2-k4m8q/inputs/fonts/DejaVuSerif.ttf to file:///opt/guard/fonts/DejaVuSerif.ttf
+Copying gs://YOUR_GCP_PROJECT/inputs/fonts/DejaVuSans.ttf to file:///opt/guard/fonts/DejaVuSans.ttf
+Copying gs://YOUR_GCP_PROJECT/inputs/fonts/DejaVuSerif.ttf to file:///opt/guard/fonts/DejaVuSerif.ttf
   
-Copying gs://guard-v2-k4m8q/inputs/fonts/LiberationMono-Regular.ttf to file:///opt/guard/fonts/LiberationMono-Regular.ttf
-Copying gs://guard-v2-k4m8q/inputs/fonts/LiberationSans-Regular.ttf to file:///opt/guard/fonts/LiberationSans-Regular.ttf
-Copying gs://guard-v2-k4m8q/inputs/fonts/LiberationSerif-Regular.ttf to file:///opt/guard/fonts/LiberationSerif-Regular.ttf
-Copying gs://guard-v2-k4m8q/inputs/fonts/NotoSans-VariableFont_wdth,wght.ttf to file:///opt/guard/fonts/NotoSans-VariableFont_wdth,wght.ttf
+Copying gs://YOUR_GCP_PROJECT/inputs/fonts/LiberationMono-Regular.ttf to file:///opt/guard/fonts/LiberationMono-Regular.ttf
+Copying gs://YOUR_GCP_PROJECT/inputs/fonts/LiberationSans-Regular.ttf to file:///opt/guard/fonts/LiberationSans-Regular.ttf
+Copying gs://YOUR_GCP_PROJECT/inputs/fonts/LiberationSerif-Regular.ttf to file:///opt/guard/fonts/LiberationSerif-Regular.ttf
+Copying gs://YOUR_GCP_PROJECT/inputs/fonts/NotoSans-VariableFont_wdth,wght.ttf to file:///opt/guard/fonts/NotoSans-VariableFont_wdth,wght.ttf
 .....
 
 Average throughput: 10.3MiB/s
@@ -159,8 +159,8 @@ arezzo_surnames uniform U(0,8) r=1 bits=2.9348 worst=16.594 p99=10.211 top10=0.1
 arezzo_surnames uniform U(0,8) r=8 bits=4.7986 worst=16.607 p99=12.184 top10=0.3388
 arezzo_surnames uniform U(0,32) r=1 bits=1.3292 worst=16.027 p99=8.385 top10=0.0884
 arezzo_surnames uniform U(0,32) r=8 bits=3.4079 worst=16.587 p99=10.731 top10=0.2116
-Copying file://name_lists/results.csv to gs://guard-v2-k4m8q/runs/v3/names/results.csv
-Copying file://name_lists/per_cell.csv to gs://guard-v2-k4m8q/runs/v3/names/per_cell.csv
+Copying file://name_lists/results.csv to gs://YOUR_GCP_PROJECT/runs/v3/names/results.csv
+Copying file://name_lists/per_cell.csv to gs://YOUR_GCP_PROJECT/runs/v3/names/per_cell.csv
   
-Copying file://name_lists/sources.json to gs://guard-v2-k4m8q/runs/v3/names/sources.json
-Copying file:///var/log/gv3-names.log to gs://guard-v2-k4m8q/runs/v3/names/gv3-names.log
+Copying file://name_lists/sources.json to gs://YOUR_GCP_PROJECT/runs/v3/names/sources.json
+Copying file:///var/log/gv3-names.log to gs://YOUR_GCP_PROJECT/runs/v3/names/gv3-names.log

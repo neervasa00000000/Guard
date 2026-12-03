@@ -99,23 +99,23 @@ No user sessions are running outdated binaries.
 No VM guests are running outdated hypervisor (qemu) binaries on this host.
 Get:1 http://europe-west1.gce.archive.ubuntu.com/ubuntu noble/main amd64 libfribidi0 amd64 1.0.13-3build1 [26.1 kB]
 Fetched 26.1 kB in 0s (2121 kB/s)
-Copying gs://guard-v2-k4m8q/inputs/v3/fixes_pack.tgz to file:///tmp/fixes_pack.tgz
+Copying gs://YOUR_GCP_PROJECT/inputs/v3/fixes_pack.tgz to file:///tmp/fixes_pack.tgz
   
 .....
 
 Average throughput: 10.2MiB/s
-Copying gs://guard-v2-k4m8q/inputs/bits/Names_2010Census.csv to file:///opt/guard/v3/repo/data/census/Names_2010Census.csv
+Copying gs://YOUR_GCP_PROJECT/inputs/bits/Names_2010Census.csv to file:///opt/guard/v3/repo/data/census/Names_2010Census.csv
   
 .........
 
 Average throughput: 16.7MiB/s
-Copying gs://guard-v2-k4m8q/inputs/fonts/DejaVuSans.ttf to file:///opt/guard/fonts/DejaVuSans.ttf
-Copying gs://guard-v2-k4m8q/inputs/fonts/DejaVuSerif.ttf to file:///opt/guard/fonts/DejaVuSerif.ttf
+Copying gs://YOUR_GCP_PROJECT/inputs/fonts/DejaVuSans.ttf to file:///opt/guard/fonts/DejaVuSans.ttf
+Copying gs://YOUR_GCP_PROJECT/inputs/fonts/DejaVuSerif.ttf to file:///opt/guard/fonts/DejaVuSerif.ttf
   
-Copying gs://guard-v2-k4m8q/inputs/fonts/LiberationMono-Regular.ttf to file:///opt/guard/fonts/LiberationMono-Regular.ttf
-Copying gs://guard-v2-k4m8q/inputs/fonts/LiberationSans-Regular.ttf to file:///opt/guard/fonts/LiberationSans-Regular.ttf
-Copying gs://guard-v2-k4m8q/inputs/fonts/LiberationSerif-Regular.ttf to file:///opt/guard/fonts/LiberationSerif-Regular.ttf
-Copying gs://guard-v2-k4m8q/inputs/fonts/NotoSans-VariableFont_wdth,wght.ttf to file:///opt/guard/fonts/NotoSans-VariableFont_wdth,wght.ttf
+Copying gs://YOUR_GCP_PROJECT/inputs/fonts/LiberationMono-Regular.ttf to file:///opt/guard/fonts/LiberationMono-Regular.ttf
+Copying gs://YOUR_GCP_PROJECT/inputs/fonts/LiberationSans-Regular.ttf to file:///opt/guard/fonts/LiberationSans-Regular.ttf
+Copying gs://YOUR_GCP_PROJECT/inputs/fonts/LiberationSerif-Regular.ttf to file:///opt/guard/fonts/LiberationSerif-Regular.ttf
+Copying gs://YOUR_GCP_PROJECT/inputs/fonts/NotoSans-VariableFont_wdth,wght.ttf to file:///opt/guard/fonts/NotoSans-VariableFont_wdth,wght.ttf
 .....
 
 Average throughput: 8.4MiB/s

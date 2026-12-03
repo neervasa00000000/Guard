@@ -2,7 +2,7 @@
 # Name lists. Rechecks the 2010 gate on the verified cache, then renders the new lists.
 set -u
 export DEBIAN_FRONTEND=noninteractive
-BUCKET=guard-v2-k4m8q
+BUCKET="${GCP_PROJECT:?Set GCP_PROJECT to your Google Cloud project id}"
 ROOT=/opt/guard
 V3=$ROOT/v3
 PY=$ROOT/py

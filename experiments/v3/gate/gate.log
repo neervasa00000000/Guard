@@ -151,30 +151,30 @@ No VM guests are running outdated hypervisor (qemu) binaries on this host.
 Get:1 http://europe-west1.gce.archive.ubuntu.com/ubuntu noble/main amd64 libfribidi0 amd64 1.0.13-3build1 [26.1 kB]
 Fetched 26.1 kB in 0s (1943 kB/s)
 2.5.5 13.0.0 True 0.11.0
-Copying gs://guard-v2-k4m8q/inputs/v3/gate_pack.tgz to file:///tmp/gate_pack.tgz
+Copying gs://YOUR_GCP_PROJECT/inputs/v3/gate_pack.tgz to file:///tmp/gate_pack.tgz
   
 .....
 
 Average throughput: 10.6MiB/s
-Copying gs://guard-v2-k4m8q/inputs/bits/Names_2010Census.csv to file:///opt/guard/v3/repo/data/census/Names_2010Census.csv
+Copying gs://YOUR_GCP_PROJECT/inputs/bits/Names_2010Census.csv to file:///opt/guard/v3/repo/data/census/Names_2010Census.csv
   
 ......
 
 Average throughput: 18.8MiB/s
-Copying gs://guard-v2-k4m8q/inputs/fonts/DejaVuSans.ttf to file:///opt/guard/fonts/DejaVuSans.ttf
-Copying gs://guard-v2-k4m8q/inputs/fonts/DejaVuSerif.ttf to file:///opt/guard/fonts/DejaVuSerif.ttf
+Copying gs://YOUR_GCP_PROJECT/inputs/fonts/DejaVuSans.ttf to file:///opt/guard/fonts/DejaVuSans.ttf
+Copying gs://YOUR_GCP_PROJECT/inputs/fonts/DejaVuSerif.ttf to file:///opt/guard/fonts/DejaVuSerif.ttf
   
-Copying gs://guard-v2-k4m8q/inputs/fonts/LiberationMono-Regular.ttf to file:///opt/guard/fonts/LiberationMono-Regular.ttf
-Copying gs://guard-v2-k4m8q/inputs/fonts/LiberationSans-Regular.ttf to file:///opt/guard/fonts/LiberationSans-Regular.ttf
-Copying gs://guard-v2-k4m8q/inputs/fonts/LiberationSerif-Regular.ttf to file:///opt/guard/fonts/LiberationSerif-Regular.ttf
-Copying gs://guard-v2-k4m8q/inputs/fonts/NotoSans-VariableFont_wdth,wght.ttf to file:///opt/guard/fonts/NotoSans-VariableFont_wdth,wght.ttf
+Copying gs://YOUR_GCP_PROJECT/inputs/fonts/LiberationMono-Regular.ttf to file:///opt/guard/fonts/LiberationMono-Regular.ttf
+Copying gs://YOUR_GCP_PROJECT/inputs/fonts/LiberationSans-Regular.ttf to file:///opt/guard/fonts/LiberationSans-Regular.ttf
+Copying gs://YOUR_GCP_PROJECT/inputs/fonts/LiberationSerif-Regular.ttf to file:///opt/guard/fonts/LiberationSerif-Regular.ttf
+Copying gs://YOUR_GCP_PROJECT/inputs/fonts/NotoSans-VariableFont_wdth,wght.ttf to file:///opt/guard/fonts/NotoSans-VariableFont_wdth,wght.ttf
 .....
 
 Average throughput: 11.3MiB/s
 Pillow 13.0.0 raqm 0.11.0
 identical to shipped cache: {'font': True, 'size': True, 'bbox': True, 'ascent': True, 'descent': True} differing name-cells: 0
 gate True 6.65431120912241 5.281303013132832
-Copying file://out/geometry_check.json to gs://guard-v2-k4m8q/runs/v3/gate/geometry_check.json
-Copying file://out/gate_2010.json to gs://guard-v2-k4m8q/runs/v3/gate/gate_2010.json
+Copying file://out/geometry_check.json to gs://YOUR_GCP_PROJECT/runs/v3/gate/geometry_check.json
+Copying file://out/gate_2010.json to gs://YOUR_GCP_PROJECT/runs/v3/gate/gate_2010.json
   
-Copying file:///var/log/gv3-gate.log to gs://guard-v2-k4m8q/runs/v3/gate/gv3-gate.log
+Copying file:///var/log/gv3-gate.log to gs://YOUR_GCP_PROJECT/runs/v3/gate/gv3-gate.log

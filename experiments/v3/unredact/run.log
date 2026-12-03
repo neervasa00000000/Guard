@@ -129,23 +129,23 @@ Or undo this operation with:
 Turn off this advice by setting config variable advice.detachedHead to false
 
 HEAD is now at 196cc32 Squash merge feature/user-provided-names into main
-Copying gs://guard-v2-k4m8q/inputs/v3/unredact_pack.tgz to file:///tmp/unredact_pack.tgz
+Copying gs://YOUR_GCP_PROJECT/inputs/v3/unredact_pack.tgz to file:///tmp/unredact_pack.tgz
   
 .....
 
 Average throughput: 9.3MiB/s
-Copying gs://guard-v2-k4m8q/inputs/bits/Names_2010Census.csv to file:///opt/guard/v3/repo/data/census/Names_2010Census.csv
+Copying gs://YOUR_GCP_PROJECT/inputs/bits/Names_2010Census.csv to file:///opt/guard/v3/repo/data/census/Names_2010Census.csv
   
 .....
 
 Average throughput: 18.7MiB/s
-Copying gs://guard-v2-k4m8q/inputs/fonts/DejaVuSans.ttf to file:///opt/guard/fonts/DejaVuSans.ttf
-Copying gs://guard-v2-k4m8q/inputs/fonts/DejaVuSerif.ttf to file:///opt/guard/fonts/DejaVuSerif.ttf
+Copying gs://YOUR_GCP_PROJECT/inputs/fonts/DejaVuSans.ttf to file:///opt/guard/fonts/DejaVuSans.ttf
+Copying gs://YOUR_GCP_PROJECT/inputs/fonts/DejaVuSerif.ttf to file:///opt/guard/fonts/DejaVuSerif.ttf
   
-Copying gs://guard-v2-k4m8q/inputs/fonts/LiberationMono-Regular.ttf to file:///opt/guard/fonts/LiberationMono-Regular.ttf
-Copying gs://guard-v2-k4m8q/inputs/fonts/LiberationSans-Regular.ttf to file:///opt/guard/fonts/LiberationSans-Regular.ttf
-Copying gs://guard-v2-k4m8q/inputs/fonts/LiberationSerif-Regular.ttf to file:///opt/guard/fonts/LiberationSerif-Regular.ttf
-Copying gs://guard-v2-k4m8q/inputs/fonts/NotoSans-VariableFont_wdth,wght.ttf to file:///opt/guard/fonts/NotoSans-VariableFont_wdth,wght.ttf
+Copying gs://YOUR_GCP_PROJECT/inputs/fonts/LiberationMono-Regular.ttf to file:///opt/guard/fonts/LiberationMono-Regular.ttf
+Copying gs://YOUR_GCP_PROJECT/inputs/fonts/LiberationSans-Regular.ttf to file:///opt/guard/fonts/LiberationSans-Regular.ttf
+Copying gs://YOUR_GCP_PROJECT/inputs/fonts/LiberationSerif-Regular.ttf to file:///opt/guard/fonts/LiberationSerif-Regular.ttf
+Copying gs://YOUR_GCP_PROJECT/inputs/fonts/NotoSans-VariableFont_wdth,wght.ttf to file:///opt/guard/fonts/NotoSans-VariableFont_wdth,wght.ttf
 ....
 
 Average throughput: 16.7MiB/s
@@ -156,7 +156,7 @@ unredact_dir /opt/unredact head_file 196cc322d980666782e23a6e26aba9712ca4c6d1
 {'defence': 'exact box', 'tolerance': 2.0, 'commit': '196cc322d980666782e23a6e26aba9712ca4c6d1', 'n_per_cell': 400, 'all_equality_checks': True, 'truth_in_tool_list': 0.97, 'truth_returned': 0.9697, 'truth_returned_given_listed': 0.9997, 'tool_median_candidates': 9128.8333, 'tool_share_le10': 0.0}
 {'defence': 'width-class C=8', 'tolerance': 5.0, 'commit': '196cc322d980666782e23a6e26aba9712ca4c6d1', 'n_per_cell': 400, 'all_equality_checks': True, 'truth_in_tool_list': 0.97, 'truth_returned': 0.9699, 'truth_returned_given_listed': 0.9999, 'tool_median_candidates': 19303.5, 'tool_share_le10': 0.0}
 {'defence': 'width-class C=64', 'tolerance': 33.0, 'commit': '196cc322d980666782e23a6e26aba9712ca4c6d1', 'n_per_cell': 400, 'all_equality_checks': True, 'truth_in_tool_list': 0.97, 'truth_returned': 0.97, 'truth_returned_given_listed': 1.0, 'tool_median_candidates': 69318.6667, 'tool_share_le10': 0.0}
-Copying file://unredact/results.csv to gs://guard-v2-k4m8q/runs/v3/unredact/results.csv
-Copying file://unredact/per_cell.csv to gs://guard-v2-k4m8q/runs/v3/unredact/per_cell.csv
+Copying file://unredact/results.csv to gs://YOUR_GCP_PROJECT/runs/v3/unredact/results.csv
+Copying file://unredact/per_cell.csv to gs://YOUR_GCP_PROJECT/runs/v3/unredact/per_cell.csv
   
-Copying file:///var/log/gv3-unredact.log to gs://guard-v2-k4m8q/runs/v3/unredact/gv3-unredact.log
+Copying file:///var/log/gv3-unredact.log to gs://YOUR_GCP_PROJECT/runs/v3/unredact/gv3-unredact.log

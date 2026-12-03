@@ -2,7 +2,7 @@
 # Item 1 only: confidence intervals and tail metrics. The 2010 gate is rechecked on the verified cache.
 set -u
 export DEBIAN_FRONTEND=noninteractive
-BUCKET=guard-v2-k4m8q
+BUCKET="${GCP_PROJECT:?Set GCP_PROJECT to your Google Cloud project id}"
 ROOT=/opt/guard
 V3=$ROOT/v3
 PY=$ROOT/py

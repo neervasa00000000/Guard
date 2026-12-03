@@ -99,23 +99,23 @@ No user sessions are running outdated binaries.
 No VM guests are running outdated hypervisor (qemu) binaries on this host.
 Get:1 http://europe-west1.gce.archive.ubuntu.com/ubuntu noble/main amd64 libfribidi0 amd64 1.0.13-3build1 [26.1 kB]
 Fetched 26.1 kB in 0s (1172 kB/s)
-Copying gs://guard-v2-k4m8q/inputs/v3/fixes_pack.tgz to file:///tmp/fixes_pack.tgz
+Copying gs://YOUR_GCP_PROJECT/inputs/v3/fixes_pack.tgz to file:///tmp/fixes_pack.tgz
   
 .....
 
 Average throughput: 10.6MiB/s
-Copying gs://guard-v2-k4m8q/inputs/bits/Names_2010Census.csv to file:///opt/guard/v3/repo/data/census/Names_2010Census.csv
+Copying gs://YOUR_GCP_PROJECT/inputs/bits/Names_2010Census.csv to file:///opt/guard/v3/repo/data/census/Names_2010Census.csv
   
 ......
 
 Average throughput: 16.9MiB/s
-Copying gs://guard-v2-k4m8q/inputs/fonts/DejaVuSans.ttf to file:///opt/guard/fonts/DejaVuSans.ttf
-Copying gs://guard-v2-k4m8q/inputs/fonts/DejaVuSerif.ttf to file:///opt/guard/fonts/DejaVuSerif.ttf
+Copying gs://YOUR_GCP_PROJECT/inputs/fonts/DejaVuSans.ttf to file:///opt/guard/fonts/DejaVuSans.ttf
+Copying gs://YOUR_GCP_PROJECT/inputs/fonts/DejaVuSerif.ttf to file:///opt/guard/fonts/DejaVuSerif.ttf
   
-Copying gs://guard-v2-k4m8q/inputs/fonts/LiberationMono-Regular.ttf to file:///opt/guard/fonts/LiberationMono-Regular.ttf
-Copying gs://guard-v2-k4m8q/inputs/fonts/LiberationSans-Regular.ttf to file:///opt/guard/fonts/LiberationSans-Regular.ttf
-Copying gs://guard-v2-k4m8q/inputs/fonts/LiberationSerif-Regular.ttf to file:///opt/guard/fonts/LiberationSerif-Regular.ttf
-Copying gs://guard-v2-k4m8q/inputs/fonts/NotoSans-VariableFont_wdth,wght.ttf to file:///opt/guard/fonts/NotoSans-VariableFont_wdth,wght.ttf
+Copying gs://YOUR_GCP_PROJECT/inputs/fonts/LiberationMono-Regular.ttf to file:///opt/guard/fonts/LiberationMono-Regular.ttf
+Copying gs://YOUR_GCP_PROJECT/inputs/fonts/LiberationSans-Regular.ttf to file:///opt/guard/fonts/LiberationSans-Regular.ttf
+Copying gs://YOUR_GCP_PROJECT/inputs/fonts/LiberationSerif-Regular.ttf to file:///opt/guard/fonts/LiberationSerif-Regular.ttf
+Copying gs://YOUR_GCP_PROJECT/inputs/fonts/NotoSans-VariableFont_wdth,wght.ttf to file:///opt/guard/fonts/NotoSans-VariableFont_wdth,wght.ttf
 .....
 
 Average throughput: 8.2MiB/s
@@ -183,26 +183,26 @@ ci arezzo_surnames width-class C=64 bits=0.814929 raw=0.804995-0.824091 new=0.80
 ci arezzo_surnames Padme bits=3.576612 raw=3.557598-3.579122 new=3.565933-3.587457 cell=3.453726-3.682919
 ci arezzo_surnames fixed p95 bits=0.159460 raw=0.153828-0.162249 new=0.155357-0.163777 cell=0.148157-0.168561
 verified 290 numbers
-Copying file://fixes/results.csv to gs://guard-v2-k4m8q/runs/v3/fixes/results.csv
-Copying file://fixes/NUMBERS_LOCK.csv to gs://guard-v2-k4m8q/runs/v3/fixes/NUMBERS_LOCK.csv
+Copying file://fixes/results.csv to gs://YOUR_GCP_PROJECT/runs/v3/fixes/results.csv
+Copying file://fixes/NUMBERS_LOCK.csv to gs://YOUR_GCP_PROJECT/runs/v3/fixes/NUMBERS_LOCK.csv
   
-Copying file://fixes/ci_compare.csv to gs://guard-v2-k4m8q/runs/v3/fixes/ci_compare.csv
-Copying file://fixes/tracks.csv to gs://guard-v2-k4m8q/runs/v3/fixes/tracks.csv
-Copying file://fixes/stored_padding.csv to gs://guard-v2-k4m8q/runs/v3/fixes/stored_padding.csv
-Copying file://fixes/noise_padme.csv to gs://guard-v2-k4m8q/runs/v3/fixes/noise_padme.csv
-Copying file://fixes/font_family_c8.csv to gs://guard-v2-k4m8q/runs/v3/fixes/font_family_c8.csv
-Copying file://fixes/area_c1.csv to gs://guard-v2-k4m8q/runs/v3/fixes/area_c1.csv
-Copying file://fixes/gate.json to gs://guard-v2-k4m8q/runs/v3/fixes/gate.json
-Copying file://fixes/sources.json to gs://guard-v2-k4m8q/runs/v3/fixes/sources.json
-Copying file://fixes/spans_arezzo_surnames.npz to gs://guard-v2-k4m8q/runs/v3/fixes/spans_arezzo_surnames.npz
-Copying file://fixes/spans_census_2010.npz to gs://guard-v2-k4m8q/runs/v3/fixes/spans_census_2010.npz
-Copying file://fixes/spans_ssa_given.npz to gs://guard-v2-k4m8q/runs/v3/fixes/spans_ssa_given.npz
-Copying file://fixes/spans_synthetic_full.npz to gs://guard-v2-k4m8q/runs/v3/fixes/spans_synthetic_full.npz
-Copying file://NUMBERS_LOCK.csv to gs://guard-v2-k4m8q/runs/v3/fixes/NUMBERS_LOCK.csv
-Skipping FileUploadTask for gs://guard-v2-k4m8q/runs/v3/fixes/NUMBERS_LOCK.csv. This can occur if a cp command results in multiple writes to the same resource.
-Copying file:///var/log/gv3-fixes.log to gs://guard-v2-k4m8q/runs/v3/fixes/gv3-fixes.log
+Copying file://fixes/ci_compare.csv to gs://YOUR_GCP_PROJECT/runs/v3/fixes/ci_compare.csv
+Copying file://fixes/tracks.csv to gs://YOUR_GCP_PROJECT/runs/v3/fixes/tracks.csv
+Copying file://fixes/stored_padding.csv to gs://YOUR_GCP_PROJECT/runs/v3/fixes/stored_padding.csv
+Copying file://fixes/noise_padme.csv to gs://YOUR_GCP_PROJECT/runs/v3/fixes/noise_padme.csv
+Copying file://fixes/font_family_c8.csv to gs://YOUR_GCP_PROJECT/runs/v3/fixes/font_family_c8.csv
+Copying file://fixes/area_c1.csv to gs://YOUR_GCP_PROJECT/runs/v3/fixes/area_c1.csv
+Copying file://fixes/gate.json to gs://YOUR_GCP_PROJECT/runs/v3/fixes/gate.json
+Copying file://fixes/sources.json to gs://YOUR_GCP_PROJECT/runs/v3/fixes/sources.json
+Copying file://fixes/spans_arezzo_surnames.npz to gs://YOUR_GCP_PROJECT/runs/v3/fixes/spans_arezzo_surnames.npz
+Copying file://fixes/spans_census_2010.npz to gs://YOUR_GCP_PROJECT/runs/v3/fixes/spans_census_2010.npz
+Copying file://fixes/spans_ssa_given.npz to gs://YOUR_GCP_PROJECT/runs/v3/fixes/spans_ssa_given.npz
+Copying file://fixes/spans_synthetic_full.npz to gs://YOUR_GCP_PROJECT/runs/v3/fixes/spans_synthetic_full.npz
+Copying file://NUMBERS_LOCK.csv to gs://YOUR_GCP_PROJECT/runs/v3/fixes/NUMBERS_LOCK.csv
+Skipping FileUploadTask for gs://YOUR_GCP_PROJECT/runs/v3/fixes/NUMBERS_LOCK.csv. This can occur if a cp command results in multiple writes to the same resource.
+Copying file:///var/log/gv3-fixes.log to gs://YOUR_GCP_PROJECT/runs/v3/fixes/gv3-fixes.log
 ........
 
 Average throughput: 10.8MiB/s
-Copying file:///var/log/gv3-fixes.log to gs://guard-v2-k4m8q/runs/v3/fixes/gv3-fixes.log
+Copying file:///var/log/gv3-fixes.log to gs://YOUR_GCP_PROJECT/runs/v3/fixes/gv3-fixes.log
   

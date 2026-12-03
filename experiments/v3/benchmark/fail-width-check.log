@@ -97,12 +97,12 @@ No containers need to be restarted.
 No user sessions are running outdated binaries.
 
 No VM guests are running outdated hypervisor (qemu) binaries on this host.
-Copying gs://guard-v2-k4m8q/inputs/v3/benchmark_pack.tgz to file:///tmp/benchmark_pack.tgz
+Copying gs://YOUR_GCP_PROJECT/inputs/v3/benchmark_pack.tgz to file:///tmp/benchmark_pack.tgz
   
 .....
 
 Average throughput: 9.0MiB/s
-Copying gs://guard-v2-k4m8q/inputs/bits/Names_2010Census.csv to file:///opt/guard/v3/repo/data/census/Names_2010Census.csv
+Copying gs://YOUR_GCP_PROJECT/inputs/bits/Names_2010Census.csv to file:///opt/guard/v3/repo/data/census/Names_2010Census.csv
   
 ......
 

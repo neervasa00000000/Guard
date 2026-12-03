@@ -5,10 +5,8 @@ PATH="/opt/homebrew/bin:$PATH"
 export PATH
 ROOT="$(CDPATH= cd -- "$(dirname "$0")" && pwd)"
 REPO="$(CDPATH= cd -- "$ROOT/../../.." && pwd)"
-PROJECT=guard-v2-k4m8q
-SA="99468976866-compute@developer.gserviceaccount.com"
+. "$ROOT/env.sh"
 VM=guard-v3-p1
-BUCKET=$PROJECT
 RATE_AUD_PER_HOUR=0.26
 HOURS_CAP=3
 python3 - "$REPO/experiments/v3/spend.csv" "$RATE_AUD_PER_HOUR" "$HOURS_CAP" << 'PY'
@@ -33,7 +31,11 @@ fi
 gcloud storage rm --recursive "gs://$BUCKET/runs/v3/p1/**" >/dev/null 2>&1 || true
 STAGE=$(mktemp -d)
 PACK=$(mktemp -t p1_pack.XXXXXX.tgz)
-cleanup() { rm -rf "$STAGE" "$PACK"; }
+STARTUP=""
+cleanup() {
+  rm -rf "$STAGE" "$PACK"
+  if [ -n "$STARTUP" ]; then rm -f "$STARTUP"; fi
+}
 trap cleanup EXIT
 mkdir -p "$STAGE/scripts" "$STAGE/p1_ci" \
   "$STAGE/repo/experiments/class_policies" \
@@ -54,6 +56,7 @@ cp "$REPO/results/class_policies/geom.npz" "$STAGE/repo/results/class_policies/g
 tar --no-xattrs -C "$STAGE" -czf "$PACK" . 2>/dev/null || tar -C "$STAGE" -czf "$PACK" .
 gcloud storage cp "$PACK" "gs://$BUCKET/inputs/v3/p1_pack.tgz"
 START=$(date +%s)
+STARTUP=$(write_startup "$ROOT/startup_p1.sh")
 created_zone=""
 delete_vm() {
   if [ -n "$created_zone" ]; then
@@ -70,7 +73,7 @@ for zone in europe-west1-b europe-west1-c europe-west1-d; do
       --boot-disk-size=20GB --boot-disk-type=pd-balanced \
       --image-family=ubuntu-2404-lts-amd64 --image-project=ubuntu-os-cloud \
       --service-account="$SA" --scopes=https://www.googleapis.com/auth/devstorage.read_write \
-      --metadata-from-file=startup-script="$ROOT/startup_p1.sh"; then
+      --metadata-from-file=startup-script="$STARTUP"; then
     created_zone=$zone
     break
   fi
@@ -85,7 +88,7 @@ if [ -z "$created_zone" ]; then
         --boot-disk-size=20GB --boot-disk-type=pd-balanced \
         --image-family=ubuntu-2404-lts-amd64 --image-project=ubuntu-os-cloud \
         --service-account="$SA" --scopes=https://www.googleapis.com/auth/devstorage.read_write \
-        --metadata-from-file=startup-script="$ROOT/startup_p1.sh"; then
+        --metadata-from-file=startup-script="$STARTUP"; then
       created_zone=$zone
       break
     fi

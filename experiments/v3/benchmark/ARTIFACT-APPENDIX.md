@@ -8,7 +8,7 @@ The tables live in `experiments/v3/`. The scoring code for a new defence is `exp
 
 ## Environment
 
-Google Cloud project `guard-v2-k4m8q`, Spot `c2d-highcpu-4` in `europe-west1`, no external IP, Ubuntu 24.04. Python packages pinned on the VM: NumPy 2.5.5, Pillow 13.0.0, RAQM 0.11.0. The 2010 geometry gate passed before each job: exact box 6.654311 bits, width only 5.281303 bits. List price used for the machine is 0.26 AUD per hour, from 0.165076 USD per hour at 1 USD = 1.55 AUD, rounded up.
+Google Cloud project `YOUR_GCP_PROJECT`, Spot `c2d-highcpu-4` in `europe-west1`, no external IP, Ubuntu 24.04. Python packages pinned on the VM: NumPy 2.5.5, Pillow 13.0.0, RAQM 0.11.0. The 2010 geometry gate passed before each job: exact box 6.654311 bits, width only 5.281303 bits. List price used for the machine is 0.26 AUD per hour, from 0.165076 USD per hour at 1 USD = 1.55 AUD, rounded up.
 
 ## Claims and how to recompute them
 

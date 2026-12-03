@@ -27,6 +27,18 @@ python3 -m pip install numpy
 
 A fresh render, which the check does not do, also needs Pillow 13.0.0 with RAQM 0.11.0, the six study fonts, and the 2010 census file from `python3 scripts/fetch_data.py`.
 
+## Google Cloud
+
+The launch scripts read the account from the environment. Nothing in this folder contains a project id or a service-account email.
+
+```sh
+export GCP_PROJECT=YOUR_GCP_PROJECT
+export GCP_SERVICE_ACCOUNT=YOUR_SERVICE_ACCOUNT
+bash experiments/v3/gcp/launch_job.sh benchmark
+```
+
+`GCP_PROJECT` is the Google Cloud project id. `GCP_SERVICE_ACCOUNT` is the compute service-account email, such as `YOUR_SERVICE_ACCOUNT`. Each launcher copies the project id into a temporary startup script and deletes that file when the launch ends.
+
 ## Check the locked numbers
 
 ```sh
