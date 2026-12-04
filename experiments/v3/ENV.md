@@ -12,7 +12,7 @@ Recorded from the Spot VMs that produced these tables.
 | `git rev-parse HEAD` | `6cd26fcb468237dbbef32d6c981cb4502abe64a4` on `v2-experiments` |
 | list price | 0.26 AUD per hour, from 0.165076 USD per hour at 1 USD = 1.55 AUD, rounded up |
 
-The `git rev-parse HEAD` row above is the VM history. The scripts are now committed in this repository; the commit that holds them is recorded after this file is committed.
+The `git rev-parse HEAD` row above is the VM history. The scripts are now committed in this repository, in `88ccffc84b2ec10680c7f864fdf2696a232362b5`.
 
 `MANIFEST.sha256` names the result files.
 
