@@ -1,0 +1,10 @@
+comparison,first_yes_second_no,second_yes_first_no,n,mcnemar_p
+exact lm_top10 vs prior_top10,12,18,150,0.361595
+C8 lm_top10 vs prior_top10,11,4,150,0.118469
+C16 lm_top10 vs prior_top10,17,3,150,0.00257683
+C64 lm_top10 vs prior_top10,29,2,150,4.62867e-07
+padme lm_top10 vs prior_top10,10,5,150,0.301758
+field lm_top10 vs prior_top10,29,1,150,5.7742e-08
+lm_top10 exact vs C8,5,2,150,0.453125
+lm_top10 exact vs C64,4,18,150,0.00434351
+lm_top10 exact vs padme,5,1,150,0.21875

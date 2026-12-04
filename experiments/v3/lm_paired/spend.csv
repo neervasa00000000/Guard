@@ -1,0 +1,6 @@
+vm,machine_type,provisioning,zone,start_unix,end_unix,hours,aud_list,note
+guard-lm-paired,g2-standard-8,SPOT,europe-west1-b,1796304583,1796305495,0.2533,0.19,pip install failed before scoring; hours rounded up to the last poll
+guard-lm-paired,g2-standard-8,SPOT,europe-west1-b,1796305844,1796306101,0.0714,0.06,system Python refused pip; VM deleted
+guard-lm-paired,g2-standard-8,SPOT,europe-west1-b,1796306570,1796307105,0.1486,0.11,worker exited during model load; VM deleted
+guard-lm-paired,g2-standard-8,SPOT,europe-west1-b,1796308294,1796308790,0.1378,0.11,model load failed compiling CUDA without Python.h; VM deleted
+guard-lm-paired,g2-standard-8,SPOT,europe-west1-b,1796309487,1796317570,2.2453,1.67,spot L4 attempt 0

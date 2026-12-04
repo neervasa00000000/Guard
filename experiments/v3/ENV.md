@@ -12,4 +12,8 @@ Recorded from the Spot VMs that produced these tables.
 | `git rev-parse HEAD` | `6cd26fcb468237dbbef32d6c981cb4502abe64a4` on `v2-experiments` |
 | list price | 0.26 AUD per hour, from 0.165076 USD per hour at 1 USD = 1.55 AUD, rounded up |
 
-`experiments/v3` is untracked, so the commit above does not contain these scripts. `MANIFEST.sha256` names the result files.
+The `git rev-parse HEAD` row above is the VM history. The scripts are now committed in this repository; the commit that holds them is recorded after this file is committed.
+
+`MANIFEST.sha256` names the result files.
+
+In `name_lists/results.csv`, `p1_ci/results.csv`, and similar tables, the label "exact box" is the four-edge tight box (6.654 bits on the census list). The paper's width-only exact box is 5.281 bits.

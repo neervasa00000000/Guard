@@ -18,3 +18,8 @@ jobs:
         run: python -m pytest -q tests
       - name: Rebuild tables, figures, and check the manuscript
         run: make all
+      - name: IEEE Access tables
+        run: |
+          export GUARD_REPO=$PWD
+          python3 ieee_access/make_all.py
+          python3 ieee_access/scripts/check_paper.py ieee_access

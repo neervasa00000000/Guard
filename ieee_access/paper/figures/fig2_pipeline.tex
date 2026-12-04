@@ -1,0 +1,23 @@
+% Fig. 2: evaluation pipeline (flat boxes, three colours)
+\begin{tikzpicture}[font=\scriptsize,
+  every node/.append style={},
+  stage/.style={draw,rounded corners=1pt,minimum width=2.28cm,minimum height=1.9cm,text width=2.05cm,align=center,inner sep=2pt,line width=0.5pt},
+  inp/.style={stage,fill=blue!10,draw=blue!60!black},
+  dfn/.style={stage,fill=orange!15,draw=orange!70!black},
+  atk/.style={stage,fill=gray!15,draw=gray!70!black},
+  arr/.style={-{Stealth[length=4pt]},line width=0.6pt}]
+  \node[inp] (s1) at (0,0) {\textbf{1 Name lists}\\census, SSA,\\synthetic, Arezzo\\(4 lists)};
+  \node[inp,right=0.28cm of s1] (s2) {\textbf{2 Render}\\6 fonts, 3 sizes\\= 18 cells};
+  \node[dfn,right=0.28cm of s2] (s3) {\textbf{3 Span}\\width of each name\\from the text start};
+  \node[dfn,right=0.28cm of s3] (s4) {\textbf{4 Defense}\\publish a box:\\exact, Padm\'e,\\width class, p95,\\field, random};
+  \node[atk,right=0.28cm of s4] (s5) {\textbf{5 Attacker}\\sees the width,\\keeps names\\that fit};
+  \node[atk,right=0.28cm of s5] (s6) {\textbf{6 Measures}\\bits, top-10,\\worst name,\\area, releases};
+  \foreach \a/\b in {s1/s2,s2/s3,s3/s4,s4/s5,s5/s6} \draw[arr] (\a) -- (\b);
+  % interpretive boundary around 5 and 6
+  \draw[dashed,line width=0.6pt,draw=red!60!black,rounded corners=2pt] ($(s5.north west)+(-0.12,0.14)$) rectangle ($(s6.south east)+(0.12,-1.5)$);
+  \node[text width=4.8cm,align=center,text=red!60!black] at ($(s5.south)!0.5!(s6.south)+(0,-0.8)$) {\textbf{Interpretive boundary.} Counts how many names a box leaves possible. It does not test OCR or image attacks on scans.};
+  % legend
+  \node[draw=blue!60!black,fill=blue!10,minimum width=0.35cm,minimum height=0.25cm,label={[font=\scriptsize]right:data}] at (0.2,-3.6) {};
+  \node[draw=orange!70!black,fill=orange!15,minimum width=0.35cm,minimum height=0.25cm,label={[font=\scriptsize]right:what is published}] at (2.2,-3.6) {};
+  \node[draw=gray!70!black,fill=gray!15,minimum width=0.35cm,minimum height=0.25cm,label={[font=\scriptsize]right:what is measured}] at (5.6,-3.6) {};
+\end{tikzpicture}

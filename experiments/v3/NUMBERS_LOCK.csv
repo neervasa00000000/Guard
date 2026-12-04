@@ -1,291 +1,291 @@
-name,value,script,output_file,seed
-census.gate.exact_box,6.65431120912241,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/gate.json,none
-census.gate.width_only,5.281303013132832,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/gate.json,none
-census.gate.n_names,50000.0,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/gate.json,none
-census.gate.n_cells,18.0,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/gate.json,none
-census_2010.ci.exact box.bits,6.65431120912241,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell
-census_2010.ci.exact box.name_raw_lo,6.573484016563481,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell
-census_2010.ci.exact box.name_raw_hi,6.606012623637879,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell
-census_2010.ci.exact box.name_lo,6.638090472739276,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell
-census_2010.ci.exact box.name_hi,6.670619079813674,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell
-census_2010.ci.exact box.cell_lo,6.091179110298836,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+10007+0
-census_2010.ci.exact box.cell_hi,7.13177112405545,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+10007+0
-census_2010.ci.width-class C=8.bits,2.843464283511673,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell
-census_2010.ci.width-class C=8.name_raw_lo,2.8287844996209657,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell
-census_2010.ci.width-class C=8.name_raw_hi,2.848782240293309,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell
-census_2010.ci.width-class C=8.name_lo,2.8333801492194395,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell
-census_2010.ci.width-class C=8.name_hi,2.853377889891783,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell
-census_2010.ci.width-class C=8.cell_lo,2.690028155875784,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+10007+1
-census_2010.ci.width-class C=8.cell_hi,3.031540153151639,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+10007+1
-census_2010.ci.width-class C=32.bits,1.152009181862511,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell
-census_2010.ci.width-class C=32.name_raw_lo,1.139812467727672,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell
-census_2010.ci.width-class C=32.name_raw_hi,1.1623520597623092,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell
-census_2010.ci.width-class C=32.name_lo,1.1409817776849245,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell
-census_2010.ci.width-class C=32.name_hi,1.1635213697195617,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell
-census_2010.ci.width-class C=32.cell_lo,1.0010545263585788,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+10007+2
-census_2010.ci.width-class C=32.cell_hi,1.2904374574316197,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+10007+2
-census_2010.ci.width-class C=64.bits,0.6450015783168469,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell
-census_2010.ci.width-class C=64.name_raw_lo,0.6349940493353178,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell
-census_2010.ci.width-class C=64.name_raw_hi,0.6541891550427499,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell
-census_2010.ci.width-class C=64.name_lo,0.635761780311971,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell
-census_2010.ci.width-class C=64.name_hi,0.654956886019403,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell
-census_2010.ci.width-class C=64.cell_lo,0.4997449595781737,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+10007+3
-census_2010.ci.width-class C=64.cell_hi,0.7825677712080847,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+10007+3
-census_2010.ci.Padme.bits,3.397888960042309,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell
-census_2010.ci.Padme.name_raw_lo,3.3794626170358733,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell
-census_2010.ci.Padme.name_raw_hi,3.4013767892464535,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell
-census_2010.ci.Padme.name_lo,3.38653145052482,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell
-census_2010.ci.Padme.name_hi,3.4084456227354,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell
-census_2010.ci.Padme.cell_lo,3.257565695223104,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+10007+4
-census_2010.ci.Padme.cell_hi,3.5290967621440976,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+10007+4
-census_2010.ci.fixed p95.bits,0.21460274684362776,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell
-census_2010.ci.fixed p95.name_raw_lo,0.20668344455156226,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell
-census_2010.ci.fixed p95.name_raw_hi,0.22055167799829023,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell
-census_2010.ci.fixed p95.name_lo,0.2079718804958303,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell
-census_2010.ci.fixed p95.name_hi,0.22184011394255826,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell
-census_2010.ci.fixed p95.cell_lo,0.18681135697385998,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+10007+5
-census_2010.ci.fixed p95.cell_hi,0.23858475076311428,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+10007+5
-ssa_given.ci.exact box.bits,6.441203393992285,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell
-ssa_given.ci.exact box.name_raw_lo,6.263678274749669,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell
-ssa_given.ci.exact box.name_raw_hi,6.326346797396434,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell
-ssa_given.ci.exact box.name_lo,6.4087842491674065,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell
-ssa_given.ci.exact box.name_hi,6.471452771814172,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell
-ssa_given.ci.exact box.cell_lo,5.911187785616122,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+10007+0
-ssa_given.ci.exact box.cell_hi,6.957661227919758,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+10007+0
-ssa_given.ci.width-class C=8.bits,2.6404701487363926,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell
-ssa_given.ci.width-class C=8.name_raw_lo,2.6072243197519915,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell
-ssa_given.ci.width-class C=8.name_raw_hi,2.6468474708291825,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell
-ssa_given.ci.width-class C=8.name_lo,2.6204747688243413,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell
-ssa_given.ci.width-class C=8.name_hi,2.660097919901532,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell
-ssa_given.ci.width-class C=8.cell_lo,2.4870683653800443,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+10007+1
-ssa_given.ci.width-class C=8.cell_hi,2.8153946072399267,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+10007+1
-ssa_given.ci.width-class C=32.bits,1.0275223111987732,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell
-ssa_given.ci.width-class C=32.name_raw_lo,1.0042047446389961,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell
-ssa_given.ci.width-class C=32.name_raw_hi,1.0445062880292668,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell
-ssa_given.ci.width-class C=32.name_lo,1.0079820735710867,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell
-ssa_given.ci.width-class C=32.name_hi,1.0482836169613574,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell
-ssa_given.ci.width-class C=32.cell_lo,0.8916954963988654,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+10007+2
-ssa_given.ci.width-class C=32.cell_hi,1.1633526739030982,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+10007+2
-ssa_given.ci.width-class C=64.bits,0.5292895098779001,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell
-ssa_given.ci.width-class C=64.name_raw_lo,0.5109334645415425,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell
-ssa_given.ci.width-class C=64.name_raw_hi,0.5435003905120354,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell
-ssa_given.ci.width-class C=64.name_lo,0.5130562717440157,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell
-ssa_given.ci.width-class C=64.name_hi,0.5456231977145085,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell
-ssa_given.ci.width-class C=64.cell_lo,0.36136518230943027,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+10007+3
-ssa_given.ci.width-class C=64.cell_hi,0.6952684787772961,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+10007+3
-ssa_given.ci.Padme.bits,3.26218641845458,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell
-ssa_given.ci.Padme.name_raw_lo,3.2227207913124643,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell
-ssa_given.ci.Padme.name_raw_hi,3.264053095263061,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell
-ssa_given.ci.Padme.name_lo,3.2420607821158764,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell
-ssa_given.ci.Padme.name_hi,3.2833930860664733,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell
-ssa_given.ci.Padme.cell_lo,3.111158847930774,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+10007+4
-ssa_given.ci.Padme.cell_hi,3.3922661100416467,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+10007+4
-ssa_given.ci.fixed p95.bits,0.2037782320135159,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell
-ssa_given.ci.fixed p95.name_raw_lo,0.1753056443696637,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell
-ssa_given.ci.fixed p95.name_raw_hi,0.22021752903100414,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell
-ssa_given.ci.fixed p95.name_lo,0.18275451013581095,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell
-ssa_given.ci.fixed p95.name_hi,0.2276663947971514,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell
-ssa_given.ci.fixed p95.cell_lo,0.17790670462638628,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+10007+5
-ssa_given.ci.fixed p95.cell_hi,0.22459435714991788,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+10007+5
-synthetic_full.ci.exact box.bits,7.239721824095609,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell
-synthetic_full.ci.exact box.name_raw_lo,7.222588033421596,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell
-synthetic_full.ci.exact box.name_raw_hi,7.230934782273345,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell
-synthetic_full.ci.exact box.name_lo,7.235718855224361,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell
-synthetic_full.ci.exact box.name_hi,7.24406560407611,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell
-synthetic_full.ci.exact box.cell_lo,6.5918296280371855,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+10007+0
-synthetic_full.ci.exact box.cell_hi,7.862498024606658,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+10007+0
-synthetic_full.ci.width-class C=8.bits,3.1505942070871877,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell
-synthetic_full.ci.width-class C=8.name_raw_lo,3.147021156838901,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell
-synthetic_full.ci.width-class C=8.name_raw_hi,3.153221215192507,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell
-synthetic_full.ci.width-class C=8.name_lo,3.1475557599863246,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell
-synthetic_full.ci.width-class C=8.name_hi,3.153755818339931,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell
-synthetic_full.ci.width-class C=8.cell_lo,2.9659466400369254,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+10007+1
-synthetic_full.ci.width-class C=8.cell_hi,3.343318224248174,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+10007+1
-synthetic_full.ci.width-class C=32.bits,1.3892155060826596,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell
-synthetic_full.ci.width-class C=32.name_raw_lo,1.3860736341621023,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell
-synthetic_full.ci.width-class C=32.name_raw_hi,1.3922836013953217,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell
-synthetic_full.ci.width-class C=32.name_lo,1.3862155910835765,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell
-synthetic_full.ci.width-class C=32.name_hi,1.392425558316796,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell
-synthetic_full.ci.width-class C=32.cell_lo,1.234629701419304,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+10007+2
-synthetic_full.ci.width-class C=32.cell_hi,1.5536317210937103,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+10007+2
-synthetic_full.ci.width-class C=64.bits,0.6789699186767844,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell
-synthetic_full.ci.width-class C=64.name_raw_lo,0.6759245021002629,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell
-synthetic_full.ci.width-class C=64.name_raw_hi,0.6818781743984368,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell
-synthetic_full.ci.width-class C=64.name_lo,0.6759846870622365,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell
-synthetic_full.ci.width-class C=64.name_hi,0.6819383593604104,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell
-synthetic_full.ci.width-class C=64.cell_lo,0.5241078062014822,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+10007+3
-synthetic_full.ci.width-class C=64.cell_hi,0.8289320011200234,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+10007+3
-synthetic_full.ci.Padme.bits,2.8647632298729984,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell
-synthetic_full.ci.Padme.name_raw_lo,2.8611735568038186,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell
-synthetic_full.ci.Padme.name_raw_hi,2.8677579243619684,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell
-synthetic_full.ci.Padme.name_lo,2.8615573591333954,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell
-synthetic_full.ci.Padme.name_hi,2.868141726691545,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell
-synthetic_full.ci.Padme.cell_lo,2.827792766500583,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+10007+4
-synthetic_full.ci.Padme.cell_hi,2.9090704725999803,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+10007+4
-synthetic_full.ci.fixed p95.bits,0.4475231583773877,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell
-synthetic_full.ci.fixed p95.name_raw_lo,0.44103560780156165,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell
-synthetic_full.ci.fixed p95.name_raw_hi,0.4521980852366584,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell
-synthetic_full.ci.fixed p95.name_lo,0.44214516919748453,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell
-synthetic_full.ci.fixed p95.name_hi,0.4533076466325813,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell
-synthetic_full.ci.fixed p95.cell_lo,0.3848612827914567,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+10007+5
-synthetic_full.ci.fixed p95.cell_hi,0.4960727455955918,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+10007+5
-arezzo_surnames.ci.exact box.bits,6.583996114335496,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell
-arezzo_surnames.ci.exact box.name_raw_lo,6.503499241155853,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell
-arezzo_surnames.ci.exact box.name_raw_hi,6.540765628748898,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell
-arezzo_surnames.ci.exact box.name_lo,6.564633168132054,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell
-arezzo_surnames.ci.exact box.name_hi,6.601899555725098,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell
-arezzo_surnames.ci.exact box.cell_lo,6.028930402460129,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+10007+0
-arezzo_surnames.ci.exact box.cell_hi,7.0669202847320305,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+10007+0
-arezzo_surnames.ci.width-class C=8.bits,3.095096363226545,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell
-arezzo_surnames.ci.width-class C=8.name_raw_lo,3.079948252734653,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell
-arezzo_surnames.ci.width-class C=8.name_raw_hi,3.099578848851368,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell
-arezzo_surnames.ci.width-class C=8.name_lo,3.085378480710353,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell
-arezzo_surnames.ci.width-class C=8.name_hi,3.1050090768270677,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell
-arezzo_surnames.ci.width-class C=8.cell_lo,2.914339068982821,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+10007+1
-arezzo_surnames.ci.width-class C=8.cell_hi,3.2703397878786222,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+10007+1
-arezzo_surnames.ci.width-class C=32.bits,1.351940731736349,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell
-arezzo_surnames.ci.width-class C=32.name_raw_lo,1.3385751135325046,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell
-arezzo_surnames.ci.width-class C=32.name_raw_hi,1.3613235137255066,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell
-arezzo_surnames.ci.width-class C=32.name_lo,1.3400325950943743,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell
-arezzo_surnames.ci.width-class C=32.name_hi,1.3627809952873764,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell
-arezzo_surnames.ci.width-class C=32.cell_lo,1.1764935185212273,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+10007+2
-arezzo_surnames.ci.width-class C=32.cell_hi,1.5287484967612737,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+10007+2
-arezzo_surnames.ci.width-class C=64.bits,0.8149285922158502,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell
-arezzo_surnames.ci.width-class C=64.name_raw_lo,0.8049948016576426,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell
-arezzo_surnames.ci.width-class C=64.name_raw_hi,0.8240906677818252,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell
-arezzo_surnames.ci.width-class C=64.name_lo,0.8055312182445923,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell
-arezzo_surnames.ci.width-class C=64.name_hi,0.8246270843687749,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell
-arezzo_surnames.ci.width-class C=64.cell_lo,0.6707059916870277,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+10007+3
-arezzo_surnames.ci.width-class C=64.cell_hi,0.9453772819928049,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+10007+3
-arezzo_surnames.ci.Padme.bits,3.5766118640794082,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell
-arezzo_surnames.ci.Padme.name_raw_lo,3.557597900095581,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell
-arezzo_surnames.ci.Padme.name_raw_hi,3.5791218864688394,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell
-arezzo_surnames.ci.Padme.name_lo,3.5659332260552485,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell
-arezzo_surnames.ci.Padme.name_hi,3.587457212428507,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell
-arezzo_surnames.ci.Padme.cell_lo,3.4537256315325076,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+10007+4
-arezzo_surnames.ci.Padme.cell_hi,3.6829193640025344,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+10007+4
-arezzo_surnames.ci.fixed p95.bits,0.159459662067149,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell
-arezzo_surnames.ci.fixed p95.name_raw_lo,0.15382848133832405,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell
-arezzo_surnames.ci.fixed p95.name_raw_hi,0.16224894737689527,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell
-arezzo_surnames.ci.fixed p95.name_lo,0.15535689113590473,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell
-arezzo_surnames.ci.fixed p95.name_hi,0.16377735717447595,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell
-arezzo_surnames.ci.fixed p95.cell_lo,0.14815726888266606,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+10007+5
-arezzo_surnames.ci.fixed p95.cell_hi,0.16856086948270446,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+10007+5
-census.area.C1.bits,5.281303013132832,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/area_c1.csv,none
-census.area.C1.ratio,1.4996381541311201,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/area_c1.csv,none
-census.track.width.width-only exact.r1.bits,5.281303013132832,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-census.track.width.width-only exact.r1.reduction_percent,0.0,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-census.track.width.width-only exact.r1.area_ratio,1.4996381541311201,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-census.track.width.width-class C=8.r1.bits,2.843464283511673,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-census.track.width.width-class C=8.r1.reduction_percent,46.159796617597415,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-census.track.width.width-class C=8.r1.area_ratio,1.595046615264333,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-census.track.width.width-class C=32.r1.bits,1.152009181862511,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-census.track.width.width-class C=32.r1.reduction_percent,78.18702734916269,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-census.track.width.width-class C=32.r1.area_ratio,1.9462815507886648,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-census.track.width.width-class C=64.r1.bits,0.6450015783168469,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-census.track.width.width-class C=64.r1.reduction_percent,87.78707495644647,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-census.track.width.width-class C=64.r1.area_ratio,2.232337896377017,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-census.track.width.Padme.r1.bits,3.397888960042309,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-census.track.width.Padme.r1.reduction_percent,35.66191995435792,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-census.track.width.Padme.r1.area_ratio,1.5536852614164138,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-census.track.width.fixed p95.r1.bits,0.21460274684362776,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-census.track.width.fixed p95.r1.reduction_percent,95.93655682489752,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-census.track.width.fixed p95.r1.area_ratio,2.460094618157113,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-census.track.width.field box.r1.bits,0.0,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-census.track.width.field box.r1.reduction_percent,100.0,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-census.track.width.field box.r1.area_ratio,3.8096860567238173,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-"census.track.width.uniform U(0,8) fresh.r1.bits",2.6836911939374373,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-"census.track.width.uniform U(0,8) fresh.r1.reduction_percent",49.18505552012456,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-"census.track.width.uniform U(0,8) fresh.r1.area_ratio",1.6111468048866575,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-"census.track.width.uniform U(0,8) stored.r1.bits",2.6836911939374373,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-"census.track.width.uniform U(0,8) stored.r1.reduction_percent",49.18505552012456,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-"census.track.width.uniform U(0,8) stored.r1.area_ratio",1.6111468048866575,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-"census.track.width.uniform U(0,8) fresh.r8.bits",4.549371998233728,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-"census.track.width.uniform U(0,8) fresh.r8.reduction_percent",13.858909687231282,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-"census.track.width.uniform U(0,8) fresh.r8.area_ratio",1.6111468048866575,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-"census.track.width.uniform U(0,8) stored.r8.bits",2.6836911939374373,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-"census.track.width.uniform U(0,8) stored.r8.reduction_percent",49.18505552012456,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-"census.track.width.uniform U(0,8) stored.r8.area_ratio",1.6111468048866575,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-"census.track.width.uniform U(0,32) fresh.r1.bits",1.1274046224304441,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-"census.track.width.uniform U(0,32) fresh.r1.reduction_percent",78.65290782166888,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-"census.track.width.uniform U(0,32) fresh.r1.area_ratio",1.9456727571532693,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-"census.track.width.uniform U(0,32) stored.r1.bits",1.1274046224304441,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-"census.track.width.uniform U(0,32) stored.r1.reduction_percent",78.65290782166888,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-"census.track.width.uniform U(0,32) stored.r1.area_ratio",1.9456727571532693,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-"census.track.width.uniform U(0,32) fresh.r8.bits",3.157710531421446,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-"census.track.width.uniform U(0,32) fresh.r8.reduction_percent",40.20963153280019,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-"census.track.width.uniform U(0,32) fresh.r8.area_ratio",1.9456727571532693,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-"census.track.width.uniform U(0,32) stored.r8.bits",1.1274046224304441,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-"census.track.width.uniform U(0,32) stored.r8.reduction_percent",78.65290782166888,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-"census.track.width.uniform U(0,32) stored.r8.area_ratio",1.9456727571532693,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-census.track.edge.exact box.r1.bits,6.65431120912241,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-census.track.edge.exact box.r1.reduction_percent,0.0,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-census.track.edge.exact box.r1.area_ratio,1.0,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-census.track.edge.centred width-class C=8.r1.bits,4.545556960200871,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-census.track.edge.centred width-class C=8.r1.reduction_percent,31.69004548555894,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-census.track.edge.centred width-class C=8.r1.area_ratio,1.595046615264333,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-census.track.edge.centred width-class C=32.r1.bits,4.490970333127781,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-census.track.edge.centred width-class C=32.r1.reduction_percent,32.51036520547611,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-census.track.edge.centred width-class C=32.r1.area_ratio,1.9462815507886648,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-census.track.edge.centred width-class C=64.r1.bits,4.484121268896873,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-census.track.edge.centred width-class C=64.r1.reduction_percent,32.61329192494663,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-census.track.edge.centred width-class C=64.r1.area_ratio,2.232337896377017,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-census.track.edge.centred fixed p95.r1.bits,4.491326286752621,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-census.track.edge.centred fixed p95.r1.reduction_percent,32.5050159872978,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-census.track.edge.centred fixed p95.r1.area_ratio,2.460094618157113,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-census.track.edge.centred field box.r1.bits,4.4722161871615285,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-census.track.edge.centred field box.r1.reduction_percent,32.79219972413437,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-census.track.edge.centred field box.r1.area_ratio,3.8096860567238173,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none
-census_2010.stored.U8.r1.bits,2.6836911939374373,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact
-census_2010.stored.U8.r1.area_ratio,1.6111468048866575,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact
-census_2010.stored.U8.r8.bits,2.6836911939374373,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact
-census_2010.stored.U8.r8.area_ratio,1.6111468048866575,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact
-census_2010.stored.U32.r1.bits,1.1274046224304441,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact
-census_2010.stored.U32.r1.area_ratio,1.9456727571532693,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact
-census_2010.stored.U32.r8.bits,1.1274046224304441,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact
-census_2010.stored.U32.r8.area_ratio,1.9456727571532693,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact
-ssa_given.stored.U8.r1.bits,2.4775531343896664,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact
-ssa_given.stored.U8.r1.area_ratio,1.5958541898723386,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact
-ssa_given.stored.U8.r8.bits,2.4775531343896664,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact
-ssa_given.stored.U8.r8.area_ratio,1.5958541898723386,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact
-ssa_given.stored.U32.r1.bits,0.9886305383478842,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact
-ssa_given.stored.U32.r1.area_ratio,1.9453200840431575,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact
-ssa_given.stored.U32.r8.bits,0.9886305383478842,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact
-ssa_given.stored.U32.r8.area_ratio,1.9453200840431575,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact
-synthetic_full.stored.U8.r1.bits,3.008780637828242,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact
-synthetic_full.stored.U8.r1.area_ratio,1.4609986959790937,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact
-synthetic_full.stored.U8.r8.bits,3.008780637828242,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact
-synthetic_full.stored.U8.r8.area_ratio,1.4609986959790937,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact
-synthetic_full.stored.U32.r1.bits,1.366497607110852,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact
-synthetic_full.stored.U32.r1.area_ratio,1.6154248751796303,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact
-synthetic_full.stored.U32.r8.bits,1.366497607110852,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact
-synthetic_full.stored.U32.r8.area_ratio,1.6154248751796303,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact
-arezzo_surnames.stored.U8.r1.bits,2.934757516415173,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact
-arezzo_surnames.stored.U8.r1.area_ratio,1.6216197645641313,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact
-arezzo_surnames.stored.U8.r8.bits,2.934757516415173,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact
-arezzo_surnames.stored.U8.r8.area_ratio,1.6216197645641313,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact
-arezzo_surnames.stored.U32.r1.bits,1.329230153606766,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact
-arezzo_surnames.stored.U32.r1.area_ratio,1.9374563823153,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact
-arezzo_surnames.stored.U32.r8.bits,1.329230153606766,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact
-arezzo_surnames.stored.U32.r8.area_ratio,1.9374563823153,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact
-census.noise.padme.pm0.5.bits,3.397888960042309,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/noise_padme.csv,none
-census.noise.padme.pm1.bits,3.3693920407277886,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/noise_padme.csv,none
-census.noise.padme.pm2.bits,3.1584754792847263,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/noise_padme.csv,none
-census.font.DejaVuSans.C8.bits,2.9774301656919344,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/font_family_c8.csv,none
-census.font.DejaVuSans.C8.top10,0.18775281317516193,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/font_family_c8.csv,none
-census.font.DejaVuSans.C8.area_ratio,1.5476010478807523,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/font_family_c8.csv,none
-census.font.DejaVuSerif.C8.bits,2.988113251147775,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/font_family_c8.csv,none
-census.font.DejaVuSerif.C8.top10,0.18962423079404991,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/font_family_c8.csv,none
-census.font.DejaVuSerif.C8.area_ratio,1.553863471751549,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/font_family_c8.csv,none
-census.font.LiberationSans.C8.bits,2.796172421572546,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/font_family_c8.csv,none
-census.font.LiberationSans.C8.top10,0.1777736125888664,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/font_family_c8.csv,none
-census.font.LiberationSans.C8.area_ratio,1.544065258262255,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/font_family_c8.csv,none
-census.font.LiberationSerif.C8.bits,2.643304006211638,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/font_family_c8.csv,none
-census.font.LiberationSerif.C8.top10,0.17048672254370442,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/font_family_c8.csv,none
-census.font.LiberationSerif.C8.area_ratio,1.5923983499096466,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/font_family_c8.csv,none
-census.font.NotoSans.C8.bits,2.912938375882982,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/font_family_c8.csv,none
-census.font.NotoSans.C8.top10,0.18534122429972102,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/font_family_c8.csv,none
-census.font.NotoSans.C8.area_ratio,1.7956555361901578,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/font_family_c8.csv,none
-census.font.LiberationMono.C8.bits,2.742827480563161,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/font_family_c8.csv,none
-census.font.LiberationMono.C8.top10,0.17274069710169593,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/font_family_c8.csv,none
-census.font.LiberationMono.C8.area_ratio,1.5366960275916373,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/font_family_c8.csv,none
+name,value,script,output_file,seed,note
+census.gate.exact_box,6.65431120912241,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/gate.json,none,
+census.gate.width_only,5.281303013132832,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/gate.json,none,
+census.gate.n_names,50000.0,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/gate.json,none,
+census.gate.n_cells,18.0,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/gate.json,none,
+census_2010.ci.exact box.bits,6.65431120912241,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell,"older per-cell bootstrap, not the paper's Table 14"
+census_2010.ci.exact box.name_raw_lo,6.573484016563481,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell,"older per-cell bootstrap, not the paper's Table 14"
+census_2010.ci.exact box.name_raw_hi,6.606012623637879,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell,"older per-cell bootstrap, not the paper's Table 14"
+census_2010.ci.exact box.name_lo,6.638090472739276,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell,"older per-cell bootstrap, not the paper's Table 14"
+census_2010.ci.exact box.name_hi,6.670619079813674,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell,"older per-cell bootstrap, not the paper's Table 14"
+census_2010.ci.exact box.cell_lo,6.091179110298836,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+10007+0,"older per-cell bootstrap, not the paper's Table 14"
+census_2010.ci.exact box.cell_hi,7.13177112405545,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+10007+0,"older per-cell bootstrap, not the paper's Table 14"
+census_2010.ci.width-class C=8.bits,2.843464283511673,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell,"older per-cell bootstrap, not the paper's Table 14"
+census_2010.ci.width-class C=8.name_raw_lo,2.8287844996209657,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell,"older per-cell bootstrap, not the paper's Table 14"
+census_2010.ci.width-class C=8.name_raw_hi,2.848782240293309,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell,"older per-cell bootstrap, not the paper's Table 14"
+census_2010.ci.width-class C=8.name_lo,2.8333801492194395,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell,"older per-cell bootstrap, not the paper's Table 14"
+census_2010.ci.width-class C=8.name_hi,2.853377889891783,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell,"older per-cell bootstrap, not the paper's Table 14"
+census_2010.ci.width-class C=8.cell_lo,2.690028155875784,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+10007+1,"older per-cell bootstrap, not the paper's Table 14"
+census_2010.ci.width-class C=8.cell_hi,3.031540153151639,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+10007+1,"older per-cell bootstrap, not the paper's Table 14"
+census_2010.ci.width-class C=32.bits,1.152009181862511,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell,"older per-cell bootstrap, not the paper's Table 14"
+census_2010.ci.width-class C=32.name_raw_lo,1.139812467727672,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell,"older per-cell bootstrap, not the paper's Table 14"
+census_2010.ci.width-class C=32.name_raw_hi,1.1623520597623092,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell,"older per-cell bootstrap, not the paper's Table 14"
+census_2010.ci.width-class C=32.name_lo,1.1409817776849245,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell,"older per-cell bootstrap, not the paper's Table 14"
+census_2010.ci.width-class C=32.name_hi,1.1635213697195617,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell,"older per-cell bootstrap, not the paper's Table 14"
+census_2010.ci.width-class C=32.cell_lo,1.0010545263585788,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+10007+2,"older per-cell bootstrap, not the paper's Table 14"
+census_2010.ci.width-class C=32.cell_hi,1.2904374574316197,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+10007+2,"older per-cell bootstrap, not the paper's Table 14"
+census_2010.ci.width-class C=64.bits,0.6450015783168469,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell,"older per-cell bootstrap, not the paper's Table 14"
+census_2010.ci.width-class C=64.name_raw_lo,0.6349940493353178,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell,"older per-cell bootstrap, not the paper's Table 14"
+census_2010.ci.width-class C=64.name_raw_hi,0.6541891550427499,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell,"older per-cell bootstrap, not the paper's Table 14"
+census_2010.ci.width-class C=64.name_lo,0.635761780311971,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell,"older per-cell bootstrap, not the paper's Table 14"
+census_2010.ci.width-class C=64.name_hi,0.654956886019403,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell,"older per-cell bootstrap, not the paper's Table 14"
+census_2010.ci.width-class C=64.cell_lo,0.4997449595781737,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+10007+3,"older per-cell bootstrap, not the paper's Table 14"
+census_2010.ci.width-class C=64.cell_hi,0.7825677712080847,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+10007+3,"older per-cell bootstrap, not the paper's Table 14"
+census_2010.ci.Padme.bits,3.397888960042309,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell,"older per-cell bootstrap, not the paper's Table 14"
+census_2010.ci.Padme.name_raw_lo,3.3794626170358733,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell,"older per-cell bootstrap, not the paper's Table 14"
+census_2010.ci.Padme.name_raw_hi,3.4013767892464535,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell,"older per-cell bootstrap, not the paper's Table 14"
+census_2010.ci.Padme.name_lo,3.38653145052482,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell,"older per-cell bootstrap, not the paper's Table 14"
+census_2010.ci.Padme.name_hi,3.4084456227354,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell,"older per-cell bootstrap, not the paper's Table 14"
+census_2010.ci.Padme.cell_lo,3.257565695223104,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+10007+4,"older per-cell bootstrap, not the paper's Table 14"
+census_2010.ci.Padme.cell_hi,3.5290967621440976,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+10007+4,"older per-cell bootstrap, not the paper's Table 14"
+census_2010.ci.fixed p95.bits,0.21460274684362776,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell,"older per-cell bootstrap, not the paper's Table 14"
+census_2010.ci.fixed p95.name_raw_lo,0.20668344455156226,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell,"older per-cell bootstrap, not the paper's Table 14"
+census_2010.ci.fixed p95.name_raw_hi,0.22055167799829023,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell,"older per-cell bootstrap, not the paper's Table 14"
+census_2010.ci.fixed p95.name_lo,0.2079718804958303,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell,"older per-cell bootstrap, not the paper's Table 14"
+census_2010.ci.fixed p95.name_hi,0.22184011394255826,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+cell,"older per-cell bootstrap, not the paper's Table 14"
+census_2010.ci.fixed p95.cell_lo,0.18681135697385998,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+10007+5,"older per-cell bootstrap, not the paper's Table 14"
+census_2010.ci.fixed p95.cell_hi,0.23858475076311428,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261205+10007+5,"older per-cell bootstrap, not the paper's Table 14"
+ssa_given.ci.exact box.bits,6.441203393992285,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell,"older per-cell bootstrap, not the paper's Table 14"
+ssa_given.ci.exact box.name_raw_lo,6.263678274749669,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell,"older per-cell bootstrap, not the paper's Table 14"
+ssa_given.ci.exact box.name_raw_hi,6.326346797396434,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell,"older per-cell bootstrap, not the paper's Table 14"
+ssa_given.ci.exact box.name_lo,6.4087842491674065,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell,"older per-cell bootstrap, not the paper's Table 14"
+ssa_given.ci.exact box.name_hi,6.471452771814172,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell,"older per-cell bootstrap, not the paper's Table 14"
+ssa_given.ci.exact box.cell_lo,5.911187785616122,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+10007+0,"older per-cell bootstrap, not the paper's Table 14"
+ssa_given.ci.exact box.cell_hi,6.957661227919758,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+10007+0,"older per-cell bootstrap, not the paper's Table 14"
+ssa_given.ci.width-class C=8.bits,2.6404701487363926,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell,"older per-cell bootstrap, not the paper's Table 14"
+ssa_given.ci.width-class C=8.name_raw_lo,2.6072243197519915,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell,"older per-cell bootstrap, not the paper's Table 14"
+ssa_given.ci.width-class C=8.name_raw_hi,2.6468474708291825,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell,"older per-cell bootstrap, not the paper's Table 14"
+ssa_given.ci.width-class C=8.name_lo,2.6204747688243413,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell,"older per-cell bootstrap, not the paper's Table 14"
+ssa_given.ci.width-class C=8.name_hi,2.660097919901532,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell,"older per-cell bootstrap, not the paper's Table 14"
+ssa_given.ci.width-class C=8.cell_lo,2.4870683653800443,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+10007+1,"older per-cell bootstrap, not the paper's Table 14"
+ssa_given.ci.width-class C=8.cell_hi,2.8153946072399267,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+10007+1,"older per-cell bootstrap, not the paper's Table 14"
+ssa_given.ci.width-class C=32.bits,1.0275223111987732,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell,"older per-cell bootstrap, not the paper's Table 14"
+ssa_given.ci.width-class C=32.name_raw_lo,1.0042047446389961,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell,"older per-cell bootstrap, not the paper's Table 14"
+ssa_given.ci.width-class C=32.name_raw_hi,1.0445062880292668,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell,"older per-cell bootstrap, not the paper's Table 14"
+ssa_given.ci.width-class C=32.name_lo,1.0079820735710867,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell,"older per-cell bootstrap, not the paper's Table 14"
+ssa_given.ci.width-class C=32.name_hi,1.0482836169613574,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell,"older per-cell bootstrap, not the paper's Table 14"
+ssa_given.ci.width-class C=32.cell_lo,0.8916954963988654,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+10007+2,"older per-cell bootstrap, not the paper's Table 14"
+ssa_given.ci.width-class C=32.cell_hi,1.1633526739030982,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+10007+2,"older per-cell bootstrap, not the paper's Table 14"
+ssa_given.ci.width-class C=64.bits,0.5292895098779001,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell,"older per-cell bootstrap, not the paper's Table 14"
+ssa_given.ci.width-class C=64.name_raw_lo,0.5109334645415425,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell,"older per-cell bootstrap, not the paper's Table 14"
+ssa_given.ci.width-class C=64.name_raw_hi,0.5435003905120354,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell,"older per-cell bootstrap, not the paper's Table 14"
+ssa_given.ci.width-class C=64.name_lo,0.5130562717440157,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell,"older per-cell bootstrap, not the paper's Table 14"
+ssa_given.ci.width-class C=64.name_hi,0.5456231977145085,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell,"older per-cell bootstrap, not the paper's Table 14"
+ssa_given.ci.width-class C=64.cell_lo,0.36136518230943027,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+10007+3,"older per-cell bootstrap, not the paper's Table 14"
+ssa_given.ci.width-class C=64.cell_hi,0.6952684787772961,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+10007+3,"older per-cell bootstrap, not the paper's Table 14"
+ssa_given.ci.Padme.bits,3.26218641845458,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell,"older per-cell bootstrap, not the paper's Table 14"
+ssa_given.ci.Padme.name_raw_lo,3.2227207913124643,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell,"older per-cell bootstrap, not the paper's Table 14"
+ssa_given.ci.Padme.name_raw_hi,3.264053095263061,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell,"older per-cell bootstrap, not the paper's Table 14"
+ssa_given.ci.Padme.name_lo,3.2420607821158764,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell,"older per-cell bootstrap, not the paper's Table 14"
+ssa_given.ci.Padme.name_hi,3.2833930860664733,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell,"older per-cell bootstrap, not the paper's Table 14"
+ssa_given.ci.Padme.cell_lo,3.111158847930774,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+10007+4,"older per-cell bootstrap, not the paper's Table 14"
+ssa_given.ci.Padme.cell_hi,3.3922661100416467,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+10007+4,"older per-cell bootstrap, not the paper's Table 14"
+ssa_given.ci.fixed p95.bits,0.2037782320135159,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell,"older per-cell bootstrap, not the paper's Table 14"
+ssa_given.ci.fixed p95.name_raw_lo,0.1753056443696637,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell,"older per-cell bootstrap, not the paper's Table 14"
+ssa_given.ci.fixed p95.name_raw_hi,0.22021752903100414,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell,"older per-cell bootstrap, not the paper's Table 14"
+ssa_given.ci.fixed p95.name_lo,0.18275451013581095,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell,"older per-cell bootstrap, not the paper's Table 14"
+ssa_given.ci.fixed p95.name_hi,0.2276663947971514,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+cell,"older per-cell bootstrap, not the paper's Table 14"
+ssa_given.ci.fixed p95.cell_lo,0.17790670462638628,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+10007+5,"older per-cell bootstrap, not the paper's Table 14"
+ssa_given.ci.fixed p95.cell_hi,0.22459435714991788,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261216+10007+5,"older per-cell bootstrap, not the paper's Table 14"
+synthetic_full.ci.exact box.bits,7.239721824095609,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell,"older per-cell bootstrap, not the paper's Table 14"
+synthetic_full.ci.exact box.name_raw_lo,7.222588033421596,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell,"older per-cell bootstrap, not the paper's Table 14"
+synthetic_full.ci.exact box.name_raw_hi,7.230934782273345,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell,"older per-cell bootstrap, not the paper's Table 14"
+synthetic_full.ci.exact box.name_lo,7.235718855224361,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell,"older per-cell bootstrap, not the paper's Table 14"
+synthetic_full.ci.exact box.name_hi,7.24406560407611,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell,"older per-cell bootstrap, not the paper's Table 14"
+synthetic_full.ci.exact box.cell_lo,6.5918296280371855,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+10007+0,"older per-cell bootstrap, not the paper's Table 14"
+synthetic_full.ci.exact box.cell_hi,7.862498024606658,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+10007+0,"older per-cell bootstrap, not the paper's Table 14"
+synthetic_full.ci.width-class C=8.bits,3.1505942070871877,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell,"older per-cell bootstrap, not the paper's Table 14"
+synthetic_full.ci.width-class C=8.name_raw_lo,3.147021156838901,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell,"older per-cell bootstrap, not the paper's Table 14"
+synthetic_full.ci.width-class C=8.name_raw_hi,3.153221215192507,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell,"older per-cell bootstrap, not the paper's Table 14"
+synthetic_full.ci.width-class C=8.name_lo,3.1475557599863246,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell,"older per-cell bootstrap, not the paper's Table 14"
+synthetic_full.ci.width-class C=8.name_hi,3.153755818339931,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell,"older per-cell bootstrap, not the paper's Table 14"
+synthetic_full.ci.width-class C=8.cell_lo,2.9659466400369254,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+10007+1,"older per-cell bootstrap, not the paper's Table 14"
+synthetic_full.ci.width-class C=8.cell_hi,3.343318224248174,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+10007+1,"older per-cell bootstrap, not the paper's Table 14"
+synthetic_full.ci.width-class C=32.bits,1.3892155060826596,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell,"older per-cell bootstrap, not the paper's Table 14"
+synthetic_full.ci.width-class C=32.name_raw_lo,1.3860736341621023,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell,"older per-cell bootstrap, not the paper's Table 14"
+synthetic_full.ci.width-class C=32.name_raw_hi,1.3922836013953217,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell,"older per-cell bootstrap, not the paper's Table 14"
+synthetic_full.ci.width-class C=32.name_lo,1.3862155910835765,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell,"older per-cell bootstrap, not the paper's Table 14"
+synthetic_full.ci.width-class C=32.name_hi,1.392425558316796,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell,"older per-cell bootstrap, not the paper's Table 14"
+synthetic_full.ci.width-class C=32.cell_lo,1.234629701419304,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+10007+2,"older per-cell bootstrap, not the paper's Table 14"
+synthetic_full.ci.width-class C=32.cell_hi,1.5536317210937103,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+10007+2,"older per-cell bootstrap, not the paper's Table 14"
+synthetic_full.ci.width-class C=64.bits,0.6789699186767844,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell,"older per-cell bootstrap, not the paper's Table 14"
+synthetic_full.ci.width-class C=64.name_raw_lo,0.6759245021002629,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell,"older per-cell bootstrap, not the paper's Table 14"
+synthetic_full.ci.width-class C=64.name_raw_hi,0.6818781743984368,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell,"older per-cell bootstrap, not the paper's Table 14"
+synthetic_full.ci.width-class C=64.name_lo,0.6759846870622365,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell,"older per-cell bootstrap, not the paper's Table 14"
+synthetic_full.ci.width-class C=64.name_hi,0.6819383593604104,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell,"older per-cell bootstrap, not the paper's Table 14"
+synthetic_full.ci.width-class C=64.cell_lo,0.5241078062014822,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+10007+3,"older per-cell bootstrap, not the paper's Table 14"
+synthetic_full.ci.width-class C=64.cell_hi,0.8289320011200234,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+10007+3,"older per-cell bootstrap, not the paper's Table 14"
+synthetic_full.ci.Padme.bits,2.8647632298729984,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell,"older per-cell bootstrap, not the paper's Table 14"
+synthetic_full.ci.Padme.name_raw_lo,2.8611735568038186,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell,"older per-cell bootstrap, not the paper's Table 14"
+synthetic_full.ci.Padme.name_raw_hi,2.8677579243619684,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell,"older per-cell bootstrap, not the paper's Table 14"
+synthetic_full.ci.Padme.name_lo,2.8615573591333954,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell,"older per-cell bootstrap, not the paper's Table 14"
+synthetic_full.ci.Padme.name_hi,2.868141726691545,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell,"older per-cell bootstrap, not the paper's Table 14"
+synthetic_full.ci.Padme.cell_lo,2.827792766500583,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+10007+4,"older per-cell bootstrap, not the paper's Table 14"
+synthetic_full.ci.Padme.cell_hi,2.9090704725999803,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+10007+4,"older per-cell bootstrap, not the paper's Table 14"
+synthetic_full.ci.fixed p95.bits,0.4475231583773877,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell,"older per-cell bootstrap, not the paper's Table 14"
+synthetic_full.ci.fixed p95.name_raw_lo,0.44103560780156165,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell,"older per-cell bootstrap, not the paper's Table 14"
+synthetic_full.ci.fixed p95.name_raw_hi,0.4521980852366584,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell,"older per-cell bootstrap, not the paper's Table 14"
+synthetic_full.ci.fixed p95.name_lo,0.44214516919748453,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell,"older per-cell bootstrap, not the paper's Table 14"
+synthetic_full.ci.fixed p95.name_hi,0.4533076466325813,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+cell,"older per-cell bootstrap, not the paper's Table 14"
+synthetic_full.ci.fixed p95.cell_lo,0.3848612827914567,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+10007+5,"older per-cell bootstrap, not the paper's Table 14"
+synthetic_full.ci.fixed p95.cell_hi,0.4960727455955918,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261228+10007+5,"older per-cell bootstrap, not the paper's Table 14"
+arezzo_surnames.ci.exact box.bits,6.583996114335496,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell,"older per-cell bootstrap, not the paper's Table 14"
+arezzo_surnames.ci.exact box.name_raw_lo,6.503499241155853,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell,"older per-cell bootstrap, not the paper's Table 14"
+arezzo_surnames.ci.exact box.name_raw_hi,6.540765628748898,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell,"older per-cell bootstrap, not the paper's Table 14"
+arezzo_surnames.ci.exact box.name_lo,6.564633168132054,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell,"older per-cell bootstrap, not the paper's Table 14"
+arezzo_surnames.ci.exact box.name_hi,6.601899555725098,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell,"older per-cell bootstrap, not the paper's Table 14"
+arezzo_surnames.ci.exact box.cell_lo,6.028930402460129,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+10007+0,"older per-cell bootstrap, not the paper's Table 14"
+arezzo_surnames.ci.exact box.cell_hi,7.0669202847320305,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+10007+0,"older per-cell bootstrap, not the paper's Table 14"
+arezzo_surnames.ci.width-class C=8.bits,3.095096363226545,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell,"older per-cell bootstrap, not the paper's Table 14"
+arezzo_surnames.ci.width-class C=8.name_raw_lo,3.079948252734653,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell,"older per-cell bootstrap, not the paper's Table 14"
+arezzo_surnames.ci.width-class C=8.name_raw_hi,3.099578848851368,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell,"older per-cell bootstrap, not the paper's Table 14"
+arezzo_surnames.ci.width-class C=8.name_lo,3.085378480710353,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell,"older per-cell bootstrap, not the paper's Table 14"
+arezzo_surnames.ci.width-class C=8.name_hi,3.1050090768270677,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell,"older per-cell bootstrap, not the paper's Table 14"
+arezzo_surnames.ci.width-class C=8.cell_lo,2.914339068982821,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+10007+1,"older per-cell bootstrap, not the paper's Table 14"
+arezzo_surnames.ci.width-class C=8.cell_hi,3.2703397878786222,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+10007+1,"older per-cell bootstrap, not the paper's Table 14"
+arezzo_surnames.ci.width-class C=32.bits,1.351940731736349,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell,"older per-cell bootstrap, not the paper's Table 14"
+arezzo_surnames.ci.width-class C=32.name_raw_lo,1.3385751135325046,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell,"older per-cell bootstrap, not the paper's Table 14"
+arezzo_surnames.ci.width-class C=32.name_raw_hi,1.3613235137255066,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell,"older per-cell bootstrap, not the paper's Table 14"
+arezzo_surnames.ci.width-class C=32.name_lo,1.3400325950943743,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell,"older per-cell bootstrap, not the paper's Table 14"
+arezzo_surnames.ci.width-class C=32.name_hi,1.3627809952873764,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell,"older per-cell bootstrap, not the paper's Table 14"
+arezzo_surnames.ci.width-class C=32.cell_lo,1.1764935185212273,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+10007+2,"older per-cell bootstrap, not the paper's Table 14"
+arezzo_surnames.ci.width-class C=32.cell_hi,1.5287484967612737,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+10007+2,"older per-cell bootstrap, not the paper's Table 14"
+arezzo_surnames.ci.width-class C=64.bits,0.8149285922158502,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell,"older per-cell bootstrap, not the paper's Table 14"
+arezzo_surnames.ci.width-class C=64.name_raw_lo,0.8049948016576426,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell,"older per-cell bootstrap, not the paper's Table 14"
+arezzo_surnames.ci.width-class C=64.name_raw_hi,0.8240906677818252,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell,"older per-cell bootstrap, not the paper's Table 14"
+arezzo_surnames.ci.width-class C=64.name_lo,0.8055312182445923,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell,"older per-cell bootstrap, not the paper's Table 14"
+arezzo_surnames.ci.width-class C=64.name_hi,0.8246270843687749,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell,"older per-cell bootstrap, not the paper's Table 14"
+arezzo_surnames.ci.width-class C=64.cell_lo,0.6707059916870277,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+10007+3,"older per-cell bootstrap, not the paper's Table 14"
+arezzo_surnames.ci.width-class C=64.cell_hi,0.9453772819928049,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+10007+3,"older per-cell bootstrap, not the paper's Table 14"
+arezzo_surnames.ci.Padme.bits,3.5766118640794082,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell,"older per-cell bootstrap, not the paper's Table 14"
+arezzo_surnames.ci.Padme.name_raw_lo,3.557597900095581,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell,"older per-cell bootstrap, not the paper's Table 14"
+arezzo_surnames.ci.Padme.name_raw_hi,3.5791218864688394,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell,"older per-cell bootstrap, not the paper's Table 14"
+arezzo_surnames.ci.Padme.name_lo,3.5659332260552485,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell,"older per-cell bootstrap, not the paper's Table 14"
+arezzo_surnames.ci.Padme.name_hi,3.587457212428507,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell,"older per-cell bootstrap, not the paper's Table 14"
+arezzo_surnames.ci.Padme.cell_lo,3.4537256315325076,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+10007+4,"older per-cell bootstrap, not the paper's Table 14"
+arezzo_surnames.ci.Padme.cell_hi,3.6829193640025344,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+10007+4,"older per-cell bootstrap, not the paper's Table 14"
+arezzo_surnames.ci.fixed p95.bits,0.159459662067149,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell,"older per-cell bootstrap, not the paper's Table 14"
+arezzo_surnames.ci.fixed p95.name_raw_lo,0.15382848133832405,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell,"older per-cell bootstrap, not the paper's Table 14"
+arezzo_surnames.ci.fixed p95.name_raw_hi,0.16224894737689527,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell,"older per-cell bootstrap, not the paper's Table 14"
+arezzo_surnames.ci.fixed p95.name_lo,0.15535689113590473,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell,"older per-cell bootstrap, not the paper's Table 14"
+arezzo_surnames.ci.fixed p95.name_hi,0.16377735717447595,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+cell,"older per-cell bootstrap, not the paper's Table 14"
+arezzo_surnames.ci.fixed p95.cell_lo,0.14815726888266606,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+10007+5,"older per-cell bootstrap, not the paper's Table 14"
+arezzo_surnames.ci.fixed p95.cell_hi,0.16856086948270446,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/ci_compare.csv,20261242+10007+5,"older per-cell bootstrap, not the paper's Table 14"
+census.area.C1.bits,5.281303013132832,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/area_c1.csv,none,
+census.area.C1.ratio,1.4996381541311201,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/area_c1.csv,none,
+census.track.width.width-only exact.r1.bits,5.281303013132832,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+census.track.width.width-only exact.r1.reduction_percent,0.0,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+census.track.width.width-only exact.r1.area_ratio,1.4996381541311201,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+census.track.width.width-class C=8.r1.bits,2.843464283511673,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+census.track.width.width-class C=8.r1.reduction_percent,46.159796617597415,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+census.track.width.width-class C=8.r1.area_ratio,1.595046615264333,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+census.track.width.width-class C=32.r1.bits,1.152009181862511,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+census.track.width.width-class C=32.r1.reduction_percent,78.18702734916269,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+census.track.width.width-class C=32.r1.area_ratio,1.9462815507886648,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+census.track.width.width-class C=64.r1.bits,0.6450015783168469,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+census.track.width.width-class C=64.r1.reduction_percent,87.78707495644647,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+census.track.width.width-class C=64.r1.area_ratio,2.232337896377017,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+census.track.width.Padme.r1.bits,3.397888960042309,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+census.track.width.Padme.r1.reduction_percent,35.66191995435792,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+census.track.width.Padme.r1.area_ratio,1.5536852614164138,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+census.track.width.fixed p95.r1.bits,0.21460274684362776,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+census.track.width.fixed p95.r1.reduction_percent,95.93655682489752,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+census.track.width.fixed p95.r1.area_ratio,2.460094618157113,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+census.track.width.field box.r1.bits,0.0,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+census.track.width.field box.r1.reduction_percent,100.0,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+census.track.width.field box.r1.area_ratio,3.8096860567238173,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+"census.track.width.uniform U(0,8) fresh.r1.bits",2.6836911939374373,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+"census.track.width.uniform U(0,8) fresh.r1.reduction_percent",49.18505552012456,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+"census.track.width.uniform U(0,8) fresh.r1.area_ratio",1.6111468048866575,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+"census.track.width.uniform U(0,8) stored.r1.bits",2.6836911939374373,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+"census.track.width.uniform U(0,8) stored.r1.reduction_percent",49.18505552012456,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+"census.track.width.uniform U(0,8) stored.r1.area_ratio",1.6111468048866575,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+"census.track.width.uniform U(0,8) fresh.r8.bits",4.549371998233728,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+"census.track.width.uniform U(0,8) fresh.r8.reduction_percent",13.858909687231282,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+"census.track.width.uniform U(0,8) fresh.r8.area_ratio",1.6111468048866575,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+"census.track.width.uniform U(0,8) stored.r8.bits",2.6836911939374373,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+"census.track.width.uniform U(0,8) stored.r8.reduction_percent",49.18505552012456,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+"census.track.width.uniform U(0,8) stored.r8.area_ratio",1.6111468048866575,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+"census.track.width.uniform U(0,32) fresh.r1.bits",1.1274046224304441,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+"census.track.width.uniform U(0,32) fresh.r1.reduction_percent",78.65290782166888,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+"census.track.width.uniform U(0,32) fresh.r1.area_ratio",1.9456727571532693,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+"census.track.width.uniform U(0,32) stored.r1.bits",1.1274046224304441,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+"census.track.width.uniform U(0,32) stored.r1.reduction_percent",78.65290782166888,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+"census.track.width.uniform U(0,32) stored.r1.area_ratio",1.9456727571532693,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+"census.track.width.uniform U(0,32) fresh.r8.bits",3.157710531421446,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+"census.track.width.uniform U(0,32) fresh.r8.reduction_percent",40.20963153280019,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+"census.track.width.uniform U(0,32) fresh.r8.area_ratio",1.9456727571532693,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+"census.track.width.uniform U(0,32) stored.r8.bits",1.1274046224304441,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+"census.track.width.uniform U(0,32) stored.r8.reduction_percent",78.65290782166888,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+"census.track.width.uniform U(0,32) stored.r8.area_ratio",1.9456727571532693,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+census.track.edge.exact box.r1.bits,6.65431120912241,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+census.track.edge.exact box.r1.reduction_percent,0.0,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+census.track.edge.exact box.r1.area_ratio,1.0,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+census.track.edge.centred width-class C=8.r1.bits,4.545556960200871,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+census.track.edge.centred width-class C=8.r1.reduction_percent,31.69004548555894,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+census.track.edge.centred width-class C=8.r1.area_ratio,1.595046615264333,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+census.track.edge.centred width-class C=32.r1.bits,4.490970333127781,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+census.track.edge.centred width-class C=32.r1.reduction_percent,32.51036520547611,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+census.track.edge.centred width-class C=32.r1.area_ratio,1.9462815507886648,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+census.track.edge.centred width-class C=64.r1.bits,4.484121268896873,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+census.track.edge.centred width-class C=64.r1.reduction_percent,32.61329192494663,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+census.track.edge.centred width-class C=64.r1.area_ratio,2.232337896377017,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+census.track.edge.centred fixed p95.r1.bits,4.491326286752621,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+census.track.edge.centred fixed p95.r1.reduction_percent,32.5050159872978,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+census.track.edge.centred fixed p95.r1.area_ratio,2.460094618157113,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+census.track.edge.centred field box.r1.bits,4.4722161871615285,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+census.track.edge.centred field box.r1.reduction_percent,32.79219972413437,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+census.track.edge.centred field box.r1.area_ratio,3.8096860567238173,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/tracks.csv,none,
+census_2010.stored.U8.r1.bits,2.6836911939374373,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact,
+census_2010.stored.U8.r1.area_ratio,1.6111468048866575,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact,
+census_2010.stored.U8.r8.bits,2.6836911939374373,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact,
+census_2010.stored.U8.r8.area_ratio,1.6111468048866575,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact,
+census_2010.stored.U32.r1.bits,1.1274046224304441,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact,
+census_2010.stored.U32.r1.area_ratio,1.9456727571532693,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact,
+census_2010.stored.U32.r8.bits,1.1274046224304441,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact,
+census_2010.stored.U32.r8.area_ratio,1.9456727571532693,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact,
+ssa_given.stored.U8.r1.bits,2.4775531343896664,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact,
+ssa_given.stored.U8.r1.area_ratio,1.5958541898723386,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact,
+ssa_given.stored.U8.r8.bits,2.4775531343896664,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact,
+ssa_given.stored.U8.r8.area_ratio,1.5958541898723386,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact,
+ssa_given.stored.U32.r1.bits,0.9886305383478842,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact,
+ssa_given.stored.U32.r1.area_ratio,1.9453200840431575,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact,
+ssa_given.stored.U32.r8.bits,0.9886305383478842,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact,
+ssa_given.stored.U32.r8.area_ratio,1.9453200840431575,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact,
+synthetic_full.stored.U8.r1.bits,3.008780637828242,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact,
+synthetic_full.stored.U8.r1.area_ratio,1.4609986959790937,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact,
+synthetic_full.stored.U8.r8.bits,3.008780637828242,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact,
+synthetic_full.stored.U8.r8.area_ratio,1.4609986959790937,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact,
+synthetic_full.stored.U32.r1.bits,1.366497607110852,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact,
+synthetic_full.stored.U32.r1.area_ratio,1.6154248751796303,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact,
+synthetic_full.stored.U32.r8.bits,1.366497607110852,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact,
+synthetic_full.stored.U32.r8.area_ratio,1.6154248751796303,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact,
+arezzo_surnames.stored.U8.r1.bits,2.934757516415173,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact,
+arezzo_surnames.stored.U8.r1.area_ratio,1.6216197645641313,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact,
+arezzo_surnames.stored.U8.r8.bits,2.934757516415173,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact,
+arezzo_surnames.stored.U8.r8.area_ratio,1.6216197645641313,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact,
+arezzo_surnames.stored.U32.r1.bits,1.329230153606766,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact,
+arezzo_surnames.stored.U32.r1.area_ratio,1.9374563823153,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact,
+arezzo_surnames.stored.U32.r8.bits,1.329230153606766,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact,
+arezzo_surnames.stored.U32.r8.area_ratio,1.9374563823153,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/stored_padding.csv,exact,
+census.noise.padme.pm0.5.bits,3.397888960042309,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/noise_padme.csv,none,
+census.noise.padme.pm1.bits,3.3693920407277886,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/noise_padme.csv,none,
+census.noise.padme.pm2.bits,3.1584754792847263,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/noise_padme.csv,none,
+census.font.DejaVuSans.C8.bits,2.9774301656919344,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/font_family_c8.csv,none,
+census.font.DejaVuSans.C8.top10,0.18775281317516193,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/font_family_c8.csv,none,
+census.font.DejaVuSans.C8.area_ratio,1.5476010478807523,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/font_family_c8.csv,none,
+census.font.DejaVuSerif.C8.bits,2.988113251147775,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/font_family_c8.csv,none,
+census.font.DejaVuSerif.C8.top10,0.18962423079404991,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/font_family_c8.csv,none,
+census.font.DejaVuSerif.C8.area_ratio,1.553863471751549,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/font_family_c8.csv,none,
+census.font.LiberationSans.C8.bits,2.796172421572546,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/font_family_c8.csv,none,
+census.font.LiberationSans.C8.top10,0.1777736125888664,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/font_family_c8.csv,none,
+census.font.LiberationSans.C8.area_ratio,1.544065258262255,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/font_family_c8.csv,none,
+census.font.LiberationSerif.C8.bits,2.643304006211638,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/font_family_c8.csv,none,
+census.font.LiberationSerif.C8.top10,0.17048672254370442,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/font_family_c8.csv,none,
+census.font.LiberationSerif.C8.area_ratio,1.5923983499096466,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/font_family_c8.csv,none,
+census.font.NotoSans.C8.bits,2.912938375882982,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/font_family_c8.csv,none,
+census.font.NotoSans.C8.top10,0.18534122429972102,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/font_family_c8.csv,none,
+census.font.NotoSans.C8.area_ratio,1.7956555361901578,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/font_family_c8.csv,none,
+census.font.LiberationMono.C8.bits,2.742827480563161,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/font_family_c8.csv,none,
+census.font.LiberationMono.C8.top10,0.17274069710169593,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/font_family_c8.csv,none,
+census.font.LiberationMono.C8.area_ratio,1.5366960275916373,experiments/v3/fixes/run_fixes.py,experiments/v3/fixes/font_family_c8.csv,none,

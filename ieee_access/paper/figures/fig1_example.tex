@@ -1,0 +1,13 @@
+% Fig. 1: one concrete example (illustrative; Pillow, DejaVu Sans 16 px, 50,000 census surnames, unweighted counts)
+\begingroup\hyphenpenalty=10000\exhyphenpenalty=10000
+\begin{tikzpicture}[x=0.05cm,y=1cm,font=\footnotesize]
+  \definecolor{cA}{HTML}{1F4E79}\definecolor{cB}{HTML}{C55A11}\definecolor{cC}{HTML}{595959}
+  \foreach \y/\w/\lab/\col/\cnt in {2.0/73/{Exact box, 73 px}/cA/{895 names fit},1.0/80/{Width class $C{=}8$, 80 px}/cB/{5,684 names fit},0.0/144/{Field box, 144 px}/cC/{all 50,000 fit}} {
+    \node[anchor=west,text=\col] at (0,\y+0.42) {\lab\ $\rightarrow$ \textbf{\cnt}};
+    \fill[\col] (0,\y-0.17) rectangle (\w,\y+0.17);
+    \fill[\col!14] (\w,\y-0.17) rectangle (144,\y+0.17);
+    \draw[\col!70,thin] (0,\y-0.17) rectangle (144,\y+0.17);
+  }
+  \node[anchor=east,text=cC,font=\scriptsize] at (144,-0.55) {every box starts at the text start (left)};
+\end{tikzpicture}
+\endgroup

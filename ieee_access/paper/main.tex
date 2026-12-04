@@ -1,0 +1,474 @@
+\let\primyear\year % keep TeX's \year for pgf/TikZ (the class redefines \year)
+\documentclass{ieeeaccess}
+%Adjusted 05/13/2026 at the byline author names
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{amsthm}
+\usepackage{url}
+\let\ieeeyear\year\let\year\primyear
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\let\year\ieeeyear
+\usepackage{graphicx}
+% The class defines accessblue as a Pantone spot colour, which current xcolor cannot use,
+% so titles, headings and caption labels vanished. Redefine it as plain RGB (Pantone 3015 C).
+\definecolor{accessblue}{RGB}{0,98,152}
+\usepackage{textcomp}
+\newtheorem{theorem}{Theorem}
+
+\usepackage{bm}
+\makeatletter
+\AtBeginDocument{\DeclareMathVersion{bold}
+\SetSymbolFont{operators}{bold}{T1}{times}{b}{n}
+\SetSymbolFont{NewLetters}{bold}{T1}{times}{b}{it}
+\SetMathAlphabet{\mathrm}{bold}{T1}{times}{b}{n}
+\SetMathAlphabet{\mathit}{bold}{T1}{times}{b}{it}
+\SetMathAlphabet{\mathbf}{bold}{T1}{times}{b}{n}
+\SetMathAlphabet{\mathtt}{bold}{OT1}{pcr}{b}{n}
+\SetSymbolFont{symbols}{bold}{OMS}{cmsy}{b}{n}
+\renewcommand\boldmath{\@nomath\boldmath\mathversion{bold}}}
+\makeatother
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+%Your document starts from here ___________________________________________________
+\begin{document}
+% Publication dates and DOI are assigned by the publisher; no placeholder values are printed.
+\history{}
+\doi{(assigned by the publisher)}
+\makeatletter\gdef\thevol{14}\gdef\theyear{2026}\makeatother % footer: IEEE Access volume 14 is the 2026 volume
+
+\title{How Much Does a Redaction Box Give Away? An Empirical Evaluation of Width-Based Defenses}
+\author{\uppercase{Neer Jaykumar Vasa}\authorrefmark{1}}
+
+\address[1]{Faculty of Information Technology, Monash University, Clayton, VIC 3800, Australia (e-mail: nvas0013@student.monash.edu)}
+\tfootnote{This research received no external funding.}
+
+\markboth
+{Vasa: How Much Does a Redaction Box Give Away?}
+{Vasa: How Much Does a Redaction Box Give Away?}
+
+\corresp{Corresponding author: Neer Jaykumar Vasa (e-mail: nvas0013@student.monash.edu). ORCID: 0009-0002-1097-9083.}
+
+\begin{abstract}
+A redaction box still has a width, and the width can narrow a hidden name to a few candidates. We measure how much this width reveals and how well common box designs reduce it, against an attacker who knows the font, size, renderer, and text start and matches the width against a list of names. Each bit roughly halves the candidate list. On 50,000 census surnames, averaged over 18 font-size settings, an exact box measured in whole pixels leaked 5.28 bits against an attacker who reproduces the renderer exactly. Rounding the width up to a multiple of 8 pixels removed 46\% of the leak for about 6\% more area than the exact box; a multiple of 64 pixels removed 88\% for about 49\% more. A simple step-size model predicts the leak of rounding rules from the width distribution alone: in all 60 proportional-font cells it predicted the gap between Padm\'e and 8-pixel classes within 0.06 bits. Doubling the rendering resolution added about 0.9 bits to the exact box but almost none to a class of fixed page width. Re-releasing the same box adds nothing; fresh random padding adds leak each time. Re-typesetting in another size or font adds leak under every rule except the field box: two exact boxes leaked 6.49 to 7.57 bits in total, against 3.35 to 3.49 for two 8-pixel classes. Monospace fonts gained almost nothing from 8-pixel rounding. The results cover Latin-script names from one rasterizer, not PDF coordinates, scans, or real redacted documents.
+\end{abstract}
+
+\begin{keywords}
+Document privacy, empirical evaluation, information leakage, padding, redaction, side channel.
+\end{keywords}
+
+\titlepgskip=-21pt
+
+\maketitle
+
+\section{Introduction}
+\label{sec:introduction}
+\PARstart{R}{edaction} failures keep making news. In January 2019, lawyers for Paul Manafort filed a court document whose blacked-out passages could be read by copying and pasting them. A corrected filing followed more than an hour later, after the first had spread online~\cite{politico2019,aba2019}. In 2022, a Bishop Fox researcher showed that pixelated text can be recovered when the font and size are known, and repeated the advice that only opaque black bars are safe~\cite{bishopfox2022,unredacter}. In 2023, Bland et al.\ showed that even when a tool removes the text under a black box, the positions of the surrounding characters can reveal who was named, and they recovered real redactions from public documents~\cite{bland2023}. In February 2026, the US Department of Justice withdrew thousands of Epstein-related documents after victims' lawyers said that flawed redactions had exposed nearly 100 survivors; the department blamed ``technical or human error''~\cite{bbc2026}.
+
+Proper black bars close the first two holes, but a box still has a size. If the reader knows the font and where the text starts, the box width rules out every name that would not fit. Figure~\ref{fig:example} shows the idea.
+
+\emph{The problem.} A redaction tool must decide what box to draw, and every choice reveals something. \emph{The gap.} Defenses exist: pad the box to a standard width, round it up to a fixed step (a \emph{width class}), or black out the whole field. What is missing is a fair, repeatable comparison of how much each one hides, what it costs in extra black area, and where it breaks. \emph{What we do.} This paper is an empirical evaluation: we render real name lists in real fonts, apply each box design, and measure how many names each box still leaves possible. It is framed as document-privacy and security engineering and asks one practical question: what box should a redaction tool publish? We answer three research questions and then explain the main results with one simple model.
+
+\begin{itemize}
+\item \textbf{RQ1.} How much does an exact box leak, and how much does each common defense remove per unit of extra black area?
+\item \textbf{RQ2.} Do the answers hold across name lists, fonts, and sizes, and how much do attackers who know less still gain in ranking the names?
+\item \textbf{RQ3.} What goes wrong in practice: repeated releases, box alignment, and names wider than the field?
+\end{itemize}
+
+\begin{figure}[!t]
+\centering
+\input{figures/fig1_example.tex}
+\caption{One concrete example. A census surname rendered in DejaVu Sans at 16 px is 73 px wide. An exact box leaves 895 of 50,000 names that fit; a box rounded up to a multiple of 8 px (80 px) leaves 5,684; the full field (144 px) leaves all of them (unweighted counts for the cell with DejaVu Sans at 16 px).}
+\label{fig:example}
+\end{figure}
+
+This work differs from earlier ones in three ways. Lopresti and Spitz showed that word width shrinks a dictionary of candidates~\cite{lopresti2004,lopresti2005}, and Bland et al.\ recovered real redactions from glyph positions and proposed rounding gaps to whole character widths~\cite{bland2023}; neither compares defenses side by side. First, we compare seven box defenses like for like, under the same attacker, real name frequencies, 18 font cells, and four name lists, and report mean leak, tail exposure, extra area, and re-release together. Second, we show that one simple model, the textbook link between the entropy of a rounded quantity and its step size~\cite{cover2006}, predicts the differences between rounding rules from the width distribution alone, which turns the measurements into a check a tool builder can run without simulating an attack. Third, we turn the results into rules for practice, including where they fail (monospace fonts, centered boxes, fresh random padding, re-typesetting). Padm\'e~\cite{nikitin2019} was designed to hide the size of encrypted objects; we apply it to box widths. The measure itself is standard quantitative information flow. Our contributions are:
+
+\begin{itemize}
+\item A like-for-like evaluation of seven box defenses against a width-matching attacker, on four name lists, 18 font and size settings, and two tracks (width only and four edges), reporting mean leak, tail leak, spread across cells, and extra area together.
+\item A step-size model that predicts the gap between Padm\'e and width classes within 0.06 bits in every proportional-font cell, gives a one-line rule for choosing between them, and explains why a class fixed in page units keeps its leak when the attacker measures twice as finely (Section~\ref{sec:model}).
+\item Findings for practice: deterministic width classes remove 46\% to 88\% of the average leak for modest extra area on the census list, but names at the edges of the width distribution stay exposed, a monospace font behaves very differently, and centering, fresh random padding, or switching rules on re-release undoes the benefit.
+\item Released span files, name-list derivations, and a script and result file for every table (Section~\ref{sec:repro}).
+\end{itemize}
+
+The rest of the paper is organized as follows. Section~\ref{sec:related} reviews related work. Section~\ref{sec:design} sets out the threat model, the measures, the defenses, and the attackers. Section~\ref{sec:results} answers the three research questions and presents the step-size model. Section~\ref{sec:guidance} turns the results into practical guidance, Section~\ref{sec:threats} discusses limitations, and Section~\ref{sec:conclusion} concludes.
+
+\section{Related Work and Positioning}\label{sec:related}
+
+\textbf{Attacks on boxes.} Lopresti and Spitz showed that word width shrinks a dictionary of candidates~\cite{lopresti2004,lopresti2005}. Bland et al.\ broke PDF redactions through glyph positions~\cite{bland2023}. Mosaics and blur are a different, weaker defense~\cite{hill2016}, and leftover hidden text in a PDF is another failure~\cite{adhatarao2021}. Detecting redacted regions in page images is practical~\cite{vanheusden2025}, and public tools rank candidates from box width~\cite{unredact,deredact}. Text-level work scores what context still reveals after masking~\cite{pilan2022,charpentier2025,beltrame2024}; that channel is separate from box geometry.
+
+\textbf{Defenses proposed by Bland et al.} Bland et al.\ also discuss defenses~\cite{bland2023}. Their Edact-Ray tool can remove the glyph shifts, convert the font to a monospace one, and round each gap between two words up to $n\times w$, where $w$ is the width of one monospace character; they report that monospaced redactions leak less than five bits. They also suggest rounding glyph shifts to a discrete interval, redacting adjacent words or the whole line, replacing the text before redaction, and rasterizing, which in their test lowered about 11 bits to about 8 bits at 300 DPI and 8.6 bits at 600 DPI. Those figures are the logarithm of the number of distinct widths, not prior-weighted mutual information, so they are not directly comparable with the bits reported here. Their gap rounding is a width-class defense whose class is a whole number of character advances. Their paper does not compare class sizes, extra area, tail exposure, re-release, or alignment, which is what this paper measures. One of our results bears directly on their advice: in a monospace font a class smaller than one advance adds almost nothing, and several advances are needed (Section~\ref{sec:rq1}), which agrees with their choice of $n\times w$.
+
+\textbf{Padding and length hiding.} Hiding the length of encrypted traffic or files is a close analogue. Efficient padding often leaves sizes informative~\cite{dyer2012}, defenses are designed with explicit bounds and overhead~\cite{cherubin2017,wang2017,holland2022}, and randomized padding can help against one observation but adds information over many~\cite{degabriele2021,gellert2022}. Padm\'e~\cite{nikitin2019} rounds a length $L$ to a value whose binary mantissa has no more bits than its exponent. It is deterministic and was designed for object sizes; we apply it to box widths in pixels.
+
+\textbf{Measuring leakage.} We report Shannon mutual information, following quantitative information flow~\cite{smith2009,alvim2020,cover2006}. Averages can hide individuals who leak far more than the mean~\cite{kulynych2022,sweeney2002}, so we also report the 99th-percentile and worst-case leak. Verifiable-redaction systems prove that a published image is a faithful redaction of a signed source~\cite{naveh2016,ko2021,datta2025,dziembowski2025}; they still need a rule for which box to publish.
+
+Table~\ref{tab:position} places this work among the closest prior studies.
+
+\begin{table}[!t]
+\caption{Positioning against the closest prior work. Entries come from each source's paper or project page.}
+\label{tab:position}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{p{1.8cm}p{1.9cm}p{1.9cm}p{2.1cm}}
+\toprule
+\textbf{Work} & \textbf{Measured} & \textbf{Data} & \textbf{Defenses}\\
+\midrule
+Lopresti, Spitz~\cite{lopresti2004,lopresti2005} & Word width vs.\ dictionary & Word and name lists & Countermeasures described\\
+Bland et al.~\cite{bland2023} & Glyph positions in PDFs & Public PDFs & 11 tools surveyed; fixes given\\
+Hill et al.~\cite{hill2016} & Mosaic and blur & Real-world examples & Mosaic vs.\ blur\\
+Unredacter~\cite{bishopfox2022,unredacter} & Pixelation & Challenge image & Black bars advised\\
+Padm\'e~\cite{nikitin2019} & Object lengths & Real object sizes & Padm\'e vs.\ others\\
+\textbf{This work} & Box width & Public name lists & Seven defenses, two tracks\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Threat Model and Study Design}\label{sec:design}
+
+\subsection{Threat Model and Scope}
+
+The evaluation asks one narrow question: \emph{given a published box and a list of possible names, how many names does the box leave possible?} The redactor removes the text correctly and draws a black box; only the box geometry is left. The main attacker sees the box, knows the font file, size, renderer, and text start, and holds a list of names with their frequencies (the \emph{prior}). The attacker keeps every name whose box would look the same. The study measures this width channel only. It does not test OCR, image, or language attacks on scanned pages.
+
+A few terms are used throughout. A \emph{cell} is one font at one size. A name's \emph{span} is its rendered width from the text start. A \emph{start-aligned} box keeps its left edge at the text start, so only its right edge can reveal anything. A \emph{width class} (or grid) of size $C$ rounds the span up to the next multiple of $C$ pixels. The \emph{field box} always covers the whole field, so every name gets the same box. A name is \emph{alone} in its class when no other name in the list gets the same box.
+
+\subsection{Design Matrix}
+
+Table~\ref{tab:matrix} lists what is varied. Figure~\ref{fig:pipeline} shows the pipeline from name list to measure.
+
+\begin{table}[!t]
+\caption{Design matrix. A cell is one font and size.}
+\label{tab:matrix}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{1.7cm}p{5.8cm}}
+\toprule
+\textbf{Factor} & \textbf{Levels}\\
+\midrule
+Name lists (4) & 2010 US Census surnames (50,000; 12.878 bits); SSA given names (50,000; 10.647 bits); synthetic full names (50,000; 15.074 bits); Arezzo surnames (16,648; 12.176 bits)\\
+Cells (18) & 6 fonts (DejaVu Sans, DejaVu Serif, Liberation Sans, Liberation Serif, Noto Sans, Liberation Mono) $\times$ 3 sizes (12, 16, 24 px)\\
+Tracks (2) & Width-only (box starts at the text start; only the right edge is informative) and four-edge (all edges published)\\
+Placement (2) & Start-aligned, centered\\
+Defenses (7) & Table~\ref{tab:defences}\\
+Attackers (6) & Table~\ref{tab:attackers}\\
+Releases & 1, 2, 4, 8 (same document published again)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[!t]
+\centering
+\input{figures/fig2_pipeline.tex}
+\caption{Evaluation pipeline. Name lists are rendered in each font cell, the span of each name is computed, a defense publishes a box, and an attacker who sees only the box width keeps the names that fit. Measures are computed on the surviving candidates.}
+\label{fig:pipeline}
+\end{figure*}
+
+\subsection{Main Measure}\label{sec:measures}
+
+For a name $N$ drawn from the list with its list prior, the defense publishes a box $B$. The attacker keeps every name whose box would be the same. The measure is
+\begin{equation}
+L = H(N) - \sum_b P(B{=}b)\,H(N\mid B{=}b),
+\end{equation}
+the mutual information between name and box in bits. In plain terms, $L$ is how far the box shrinks the attacker's uncertainty on average; each bit is roughly one halving of the candidate list. For a deterministic box, $L=H(B)$. Spans and boxes are whole-pixel counts at the rendered size, so the exact box is itself rounded to whole pixels; it is the width-class rule of Eq.~(2) with $C{=}1$. An attacker who measures finer than one pixel can learn more than this whole-pixel exact box; we do not measure that case. For a fixed font and size, $L$ depends only on the box rule and the true prior, not on what the attacker knows. When the font or size is unknown (Table~\ref{tab:attackers2}), we treat it as uniform over the six fonts or the three sizes; this is a different channel with a simple modeling assumption, not a weaker attacker on the same one. Within one cell, attacker knowledge therefore shows only in measures of the attacker's ranking: the top-10 rate below and the \emph{guesswork}, the prior-weighted expected rank of the true name in the attacker's ordering of the names that fit, a guessing-entropy measure~\cite{massey1994}. We also report the pointwise leak of one name, $-\log_2 P(B{=}b)$, and its 99th percentile and maximum; the top-10 rate (how often the true name is among the attacker's ten most likely candidates); and the box area relative to the tight text box, as a prior-weighted mean. Bits, top-10, and area are means over the 18 cells. The \emph{pooled p99} is the 99th percentile of the pointwise leak, prior-weighted and pooled over all 18 cells. The \emph{mean cell max} is the mean over cells of the largest pointwise leak in a cell, and the \emph{worst cell max} is the largest over cells. \emph{Reduction} is the share of the track baseline's bits removed.
+
+\subsection{Defenses and Attackers}
+
+Let $S$ be a name's span, the distance from the shared text start to its right edge, and $F$ the field width. Width-class padding with class width $C$ publishes
+\begin{equation}
+P=\min\bigl(\lceil S/C\rceil\cdot C,\,F\bigr).
+\end{equation}
+\emph{Remark (consequences of the measure).} If $K$ distinct published spans have positive prior mass, then $L\le\log_2 K$, because $P$ is a function of the name and a variable with $K$ values has entropy at most $\log_2 K$~\cite{cover2006}. This is a textbook bound, not a contribution of this paper. It explains why a deterministic box cannot leak more than its number of classes allows and why publishing the same box again adds nothing. A second consequence is that an attacker with a shorter name list faces the same $L$; only the ranking measures can change.
+
+\begin{table}[!t]
+\caption{Defenses, the assumption each tests, and parameters.}
+\label{tab:defences}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{1.6cm}p{2.9cm}p{2.7cm}}
+\toprule
+\textbf{Defense} & \textbf{Assumption tested} & \textbf{Parameters}\\
+\midrule
+Exact box & The box may follow the text; baseline & Width-only; four-edge\\
+Padm\'e & A size-hiding rule from file padding carries over & None\\
+Width-class & Rounding to a fixed class is enough; stays the same on re-release & $C=1$ to $256$; main: 8, 32, 64\\
+Fixed p95 & Padding everyone to a high percentile is enough & Publishes $\max(S,p_{95})$; $p_{95}$ is the unweighted order-statistic 95th percentile of spans in the cell, so names above it keep their exact width\\
+Field box & Full field width hides everything & None\\
+Fresh uniform pad & Random padding helps & $U(0,k)$, $k\in\{8,32\}$: an integer uniform on the $k{+}1$ values $0,\dots,k$, added to the span; new draw each release\\
+Stored uniform pad & Same, but drawn once and reused & $U(0,8)$, $U(0,32)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!t]
+\caption{Attackers and what each sees or knows.}
+\label{tab:attackers}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{1.9cm}p{5.3cm}}
+\toprule
+\textbf{Attacker} & \textbf{Sees and knows}\\
+\midrule
+Width-matching (main) & Box width; font file, size, renderer, text start; name list and prior\\
+Font unknown & As main, but font is one of six, uniform\\
+Size unknown & As main, but size is one of three, uniform\\
+Noisy width & Width within $\pm1$ or $\pm2$ px (integer model, Section~\ref{sec:noise})\\
+Truncated list & Only the top 1,000 or 10,000 names\\
+Release intersection & Several boxes for the same name (re-releases)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Protocol}
+
+A \emph{defense} is a function that takes the spans of a name list in one cell (and, for random padding, a seed) and returns one published width per name, or four edges in the four-edge track. An \emph{attacker} is a function that takes a published box, the cell's font, size, and renderer, and a name list with its prior, and returns the set or ranking of names that fit. Each list is rendered in each cell, the defense and the attacker are applied, and the measures of Section~\ref{sec:measures} are computed together with the area ratio.
+
+\section{Results}\label{sec:results}
+
+\subsection{RQ1: What an Exact Box Leaks and What Defenses Remove}\label{sec:rq1}
+
+\emph{Takeaway: width classes remove most of the average leak for little extra area, but names at the edges of the width distribution stay exposed unless the field box is used.}
+
+
+Averages hide the tail, so we start there (Table~\ref{tab:tail}, Fig.~\ref{fig:diag}). With an exact box, the 99th-percentile name leaked 9.96 bits. Width classes lower this to 7.31, 5.13, and 4.23 bits for $C=8,32,64$. Fixed p95 padding has the second-lowest mean (0.215 bits), yet its 99th-percentile name still leaked 9.30 bits, because names above the percentile keep their exact width. The worst cell max stays near 18.6 to 18.7 bits up to $C{=}64$, because a few names stand alone in their class. Summed over the 18 cells, there are 80 such name-cells for the exact box, 4 for $C{=}8$, and 2 for $C{=}32$ and $C{=}64$. They are names at the edges of the width distribution. At $C{=}32$ and $C{=}64$ it is the widest surname, alone in the top class in Liberation Sans at 16 and 24 px (129 and 193 px, one pixel above the previous class boundary). Because the cap $F$ in Eq.~(2) is the widest span in the list, this name's box is its own span. At $C{=}8$ the same two appear, plus the narrowest surname in Liberation Sans at 12 and 24 px. Merging the extreme classes into their neighbors removes the lone names at $C{=}8$ and $C{=}32$ (worst cell max 15.2 and 11.4 bits) but helps little at $C{=}64$, where cells have only two to four classes (Appendix~\ref{app:merge}). The mean cell max falls more steadily (18.60, 16.11, 13.50, 10.18 bits). The share of names whose box leaves fewer than ten candidates is 0.109\% for the exact box, 0.018\% for $C{=}8$, and under 0.001\% for $C{=}32$ and $C{=}64$. Only the field box removes the tail. In plain terms, the defenses protect the typical name, but a name that stands alone in its class is still identified.
+
+\begin{table}[!t]
+\caption{Tail metrics, width-only track, census surnames. Pooled p99, mean cell max, and worst cell max are in bits (defined in Section~\ref{sec:measures}). ``Names $<$10 left'' is the prior share of names whose box leaves fewer than ten candidates; ``Alone'' counts name-cells whose box fits only that name.}
+\label{tab:tail}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\resizebox{\columnwidth}{!}{\input{tables/tail.tex}}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig4_mean_vs_p99.pdf}
+\caption{Mean leak against pooled 99th-percentile leak per defense, census surnames. A low mean does not mean a low tail.}
+\label{fig:diag}
+\end{figure}
+
+Table~\ref{tab:census} gives the average results for the same track. The baseline is the width-only exact box at whole-pixel resolution ($C{=}1$), which leaked 5.281 bits at area 1.500 because the box keeps the full line height. Area is shown against the tight text box (1.0) and against the exact box. The main uncertainty is the font and size, not sampling. Over the 18 cells the exact box has a standard deviation of 1.21 bits (range 2.74 to 6.44) and $C{=}8$ of 0.40 bits (2.20 to 3.51); most of the exact-box spread comes from the monospace font, and without it the exact box ranges from 5.09 to 6.44 bits (SD 0.43). Table~\ref{tab:fonts} gives every cell. List composition matters far less. A name bootstrap treats the 50,000-name list as the population: each of 1,000 draws (seed 20261205) picks 50,000 names with replacement, the same draw is used for every cell, and a drawn name keeps its prior times the number of times it was drawn. Its standard deviations are 0.012 to 0.034 bits on census, about 14 to 50 times smaller than the spread across cells for the exact box, Padm\'e, and the width classes, and about 5 times smaller for fixed p95. Intervals and the small resampling bias are in Appendix~\ref{app:ci}. The fixed p95 rule uses an unweighted percentile (one name, one vote); a prior-weighted percentile pads less and would leak 0.428 bits instead of 0.215.
+
+\begin{table}[!t]
+\caption{Width-only track, census surnames (50,000 names; one release). Bits and top-10 are 18-cell means; ``SD'' is the standard deviation and ``Cell range'' the minimum and maximum over the 18 cells. The exact box is measured in whole pixels ($C{=}1$). Area is the prior-weighted mean relative to the tight text box; ``Area vs.\ exact'' divides by the exact box's area of 1.4996.}
+\label{tab:census}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\resizebox{\columnwidth}{!}{\input{tables/census.tex}}
+\end{table}
+
+Fonts differ a lot (Table~\ref{tab:fonts}). In the five proportional fonts, $C{=}8$ removed 46\% to 57\% of the exact-box leak in each cell, but in Liberation Mono it removed only 0.4\% to 3.9\%. Every glyph in a monospace font has the same advance (7.2, 9.6, and 14.4 px at 12, 16, and 24 px), so a name's width is set almost entirely by its number of letters. Only 19 to 22 distinct widths exist per cell, and the exact box leaks only 2.7 to 2.9 bits. Most consecutive widths are about one advance apart, but 5 to 8 gaps per cell are 1 px, because the span ends at the ink of the last glyph, which differs slightly between glyphs. For monospace text the class must span several advances: $C{=}32$ removed 35\% to 65\% there.
+
+\begin{table}[!t]
+\caption{Width-only leak by font and size, census surnames: exact box / $C{=}8$ / Padm\'e, in bits. Bold marks the lower of $C{=}8$ and Padm\'e.}
+\label{tab:fonts}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\input{tables/fonts.tex}
+\end{table}
+
+Width-class padding at $C{=}8$ removed 46.2\% of the leak at area 1.595, which is 1.064 times the exact box. Padding to $C{=}64$ removed 87.8\% at area 2.232, or 1.489 times the exact box (Fig.~\ref{fig:area}). Padm\'e removed 35.7\% at area 1.554. Neither Padm\'e nor width classes dominate. On census surnames, $C{=}8$ leaked less than Padm\'e (2.843 against 3.398 bits) for 2.6\% more area (1.595 against 1.554). On the synthetic full names, Padm\'e leaked less (2.865 against 3.151 bits at area 1.466 against 1.454). The swap follows the widths of the names, not how much they vary. On whole-pixel widths, Padm\'e's step is 8 px for widths from 64 to 127 px (the same as $C{=}8$), finer below 64 px, and 16 px from 128 px, so it leaks less than $C{=}8$ only where enough names are 128 px or wider. Per cell, the order therefore depends on the size: Padm\'e beat $C{=}8$ in 1 of 18 census cells (Liberation Mono at 24 px; Table~\ref{tab:fonts}), 1 of 18 SSA cells, 4 of 18 Arezzo cells, and 13 of 18 synthetic cells, where it lost in all five proportional cells at 12 px. Section~\ref{sec:model} predicts every proportional cell from the widths alone. The leak falls steadily as $C$ grows: 5.281 ($C{=}1$), 4.473, 3.658, 2.843 ($C{=}8$), 1.967, 1.152 ($C{=}32$), 0.645 ($C{=}64$), 0.076, and 0 bits at $C{=}256$, the field box.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig3_leak_vs_area.pdf}
+\caption{Leak against box area, census surnames (width-only track). Padm\'e lies close to the width-class curve.}
+\label{fig:area}
+\end{figure}
+
+\subsection{RQ2: Other Lists, Fonts, and Attackers Who Know Less}
+
+\emph{Takeaway: the order of the defenses holds on all four name lists. For a known font and size the bits do not depend on what the attacker knows, by definition; a shorter name list shows up only in ranking and guesswork, and an unknown font or size is a different, weaker channel.}
+
+\textbf{Other name lists.} The width-class sequence is preserved on all four lists: leak falls from the exact box to $C{=}8$, $C{=}32$, $C{=}64$, and the field box (Table~\ref{tab:lists}; name-resample intervals for all four lists are in Appendix~\ref{app:ci}). Padm\'e and $C{=}8$ swap on the synthetic names (2.865 against 3.151 bits); on the other three lists $C{=}8$ leaks less. $C{=}8$ removed 44.0\% to 47.5\% of the leak, and the width-only exact box leaked 5.03 to 5.64 bits. The SSA given-name list sums the 1880--2020 yearly files from a public mirror of the official data.
+
+\begin{table}[!t]
+\caption{Bits leaked on four lists (width-only track, one release, 18-cell means).}
+\label{tab:lists}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{\input{tables/lists.tex}}
+\end{table}
+
+\textbf{Unknown font or size, and a truncated list.} If the font or size is unknown to the attacker, modeled as uniform over the six fonts or three sizes (Section~\ref{sec:measures}), every defense leaks less (Table~\ref{tab:attackers2}), but width classes remain far below the exact box. An attacker who knows only the top 1,000 or 10,000 names faces the same bits by definition, because $L$ depends on the true prior (Section~\ref{sec:measures}); its knowledge shows only in the ranking measures (lower part of Table~\ref{tab:attackers2}). Names outside the attacker's list stay in its candidate set with zero score, so a true name outside the list is ranked after every listed candidate, with ties broken at random in expectation. The top-10 rate of an exact box is 0.356 with 1,000 names and 0.370 with 10,000, against 0.370 with the full list, so it hardly moves, although the true name is outside the list for 50.4\% and 17.3\% of the prior mass: the names that reach the top ten are frequent ones. The guesswork shows the cost of the shorter list. For the exact box the expected rank of the true name rises from 242 with the full list to 291 with 10,000 names and 573 with 1,000, and for $C{=}8$ from 872 to 1,051 and 2,074. The order of the defenses does not change.
+
+\begin{table}[!t]
+\caption{Attackers who know less (census, width-only). Top: bits leaked when the font or size is unknown. Bottom: top-10 rate and guesswork (prior-weighted expected rank of the true name) when the attacker knows only part of the list.}
+\label{tab:attackers2}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\input{tables/attackers.tex}\\[4pt]
+\input{tables/trunc.tex}
+\end{table}
+
+
+\textbf{Noisy measurement.}\label{sec:noise} The published width is an integer. With width error $\pm1$ px, the error is uniform on $\{-1,0,1\}$, the score averages the three cases, and the attacker's likelihood is flat on integers within the same radius. Under this model, Padm\'e leaked 3.398, 3.369, and 3.158 bits at tolerance $\pm0.5$ (no added error), $\pm1$, and $\pm2$ px. Width classes were unchanged, and the exact box fell to 3.996 and 3.392 bits at $\pm1$ and $\pm2$ px.
+
+
+\subsection{RQ3: What Goes Wrong in Practice}
+
+\emph{Takeaway: deterministic boxes stay stable across releases only if the same rule is kept, fresh random padding builds up leak, and centering a padded box undoes most of its benefit.}
+
+\textbf{Repeated releases.} Deterministic boxes leak the same however often the document is released (Table~\ref{tab:releases}, Fig.~\ref{fig:rel}). Fresh uniform padding drifts up: $U(0,8)$ (nine values, $0$ to $8$) on census surnames went from 2.684 bits to 4.549 after eight releases, $U(0,32)$ from 1.127 to 3.158, and $U(0,8)$ on synthetic names from 3.009 to 4.897. Padding drawn once and stored behaves like a deterministic box (2.684 and 1.127 bits at area 1.611 and 1.946). Width classes give the same stability without storing a random draw for every box.
+
+\begin{table}[!t]
+\caption{Bits leaked after $r$ releases of the same document.}
+\label{tab:releases}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\input{tables/releases.tex}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig5_releases.pdf}
+\caption{Leak against number of releases, census surnames.}
+\label{fig:rel}
+\end{figure}
+
+Re-release in a different size or font is a different matter (Table~\ref{tab:rerelease}). The first release is in DejaVu Sans at 12 px, and the second is in the same font at 16 px or in Liberation Sans at 16 px. We report the added bits, $H(B_1,B_2)-H(B_1)$, and the total leak after both releases, $H(B_1,B_2)$. Compared like for like on census, a second box adds similar amounts under both rules in the same font (exact then exact 1.03 bits, $C{=}8$ then $C{=}8$ 0.97), and more for the exact box in a new font (2.10 against 0.82). The total is what an attacker holds: after two releases the exact box has leaked 6.49 and 7.57 bits, against 3.49 and 3.35 for $C{=}8$, so the class keeps its advantage. Switching rules between releases undoes the class: a $C{=}8$ first release followed by an exact box leaks 5.95 and 5.96 bits in total, close to what the exact box alone leaks (5.87 and 5.67). Across the four lists, a second $C{=}8$ box added 0.94 to 0.99 bits (same font) and 0.82 to 1.03 (new font), and a second exact box after $C{=}8$ added 3.37 to 3.47 and 3.38 to 3.73. The same box, or a second box with a coarser class, added nothing. Over every rule (Table~\ref{tab:rerelease}), the re-typeset second box added leak except under the field box, which added 0 bits; fixed p95 added only 0.03 and 0.05 bits, and $C{=}64$ added 0.84 and 0.54. Stability across releases therefore holds only for an unchanged output mapping: the same font, size, and class; if a document must be re-typeset, keeping the same class rule leaks about half as much in total as exact boxes.
+
+\begin{table}[!t]
+\caption{Second release of the same document, census. First release: DejaVu Sans 12 px; second: DejaVu Sans 16 px or Liberation Sans 16 px. ``Added'' is $H(B_1,B_2)-H(B_1)$ and ``Total'' is $H(B_1,B_2)$, both in bits. Like-for-like rows use the same rule twice (``same''); mixed rows switch rule. A single release leaks 5.46 (exact) or 2.52 ($C{=}8$) bits in the first cell.}
+\label{tab:rerelease}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{\input{tables/rerelease.tex}}
+\end{table}
+
+\textbf{Box geometry and alignment.} The width-only track and every area figure assume boxes that span the full line height, so the vertical edges carry nothing. The four-edge track instead takes the top and bottom of the ink, which models a box drawn tight around the glyphs on all four sides. We use it as a stress case, not as observed tool behavior; with full-line-height boxes the four-edge track reduces to the width-only track, its extra 1.2 bits disappear, and the start-aligned field box leaks 0 bits. Edge-consistent baselines make the comparison fair: each defense is compared with the tight box that publishes the same edges. That is 5.439 bits for the two horizontal edges and 6.654 bits for four edges (the four-edge tight box). The start-aligned four-edge exact box is a different quantity, 6.537 bits. The $C{=}8$ reduction against the tight box (47.7\%) differs from the 46.2\% above, which is against the start-aligned width-only exact box (5.281 bits). A start-aligned box keeps its left edge at the text start, so its left edge says nothing. We do not know of a redaction tool that centers a padded box; the centered rows are a stress test of alignment, not an observed failure. They model a redactor who pads to a class but draws the box centered on the word, so that both edges move with the text. Centering publishes both sides and removes most of the benefit (Table~\ref{tab:align}, Fig.~\ref{fig:align}). This result follows almost directly from the model: with a known text start, a centered box begins about half the padding to the left of the text, so its position reveals the text width even when its size is fixed: even the field box leaks 4.472 bits when centered (17.8\% removed), against 0 when start-aligned. Across all four lists, centered boxes removed 15\% to 20\% of the leak (width only) and 12\% to 15.5\% (four edges). With ink-tight vertical edges, even a start-aligned field box still leaks 1.345 bits on census (1.05 to 1.40 across lists), because the ink height is informative. Centered boxes place the left edge half the width difference to the left of the text, rounded down to a whole pixel.
+
+\begin{table}[!t]
+\caption{Edge-consistent alignment, census (bits, with percent removed against the tight box with the same edges in brackets).}
+\label{tab:align}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\input{tables/align.tex}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig6_alignment.pdf}
+\caption{Share of leak removed, start-aligned against centered boxes, census surnames. Each bar is measured against the tight box that publishes the same edges (Table~\ref{tab:align}).}
+\label{fig:align}
+\end{figure}
+
+\textbf{Names wider than the field.} The cap $F$ is the widest name in each cell, so no name overflows the field. A tool may instead size the field for most names. With $F$ at the 99th percentile of the spans in each cell and overflowing names boxed to the next multiple of 64 px, the field box's area fell from 3.81 to 2.82 times the text box on census (8.27 to 4.27 on Arezzo) and its leak rose from 0 to between 0.02 and 0.08 bits across the lists. The cost falls on the 0.2\% to 0.9\% of prior mass that overflows: on census, Synthetic, and Arezzo some of these names are alone in their box (Appendix~\ref{app:qcap}). The $C{=}32$ and $C{=}64$ leaks change by 0.04 bits or less.
+
+
+\subsection{A Step-Size Model of the Leak}\label{sec:model}
+
+\emph{Takeaway: for proportional fonts, the leak of a rounding rule follows from the width distribution and the rule's step size, which predicts the Padm\'e--$C{=}8$ order in every cell and the effect of a finer measurement.}
+
+Many results above follow one pattern. Suppose a rule rounds a width $w$ up with a local step $s(w)$, and the widths are spread roughly evenly inside each step. Then the published box carries about $H(W)-\mathrm{E}[\log_2 s(W)]$ bits, where $W$ is the measured width; this is the textbook link between the entropy of a rounded quantity and its step~\cite{cover2006}. The $H(W)$ term is the same for every rule in one cell, so the gap between two rules depends only on their steps. On whole pixels Padm\'e's step is 2 px for widths of 8 to 31 px, 4 px for 32 to 63 px, 8 px for 64 to 127 px, and 16 px for 128 to 511 px, so
+\begin{equation}
+L_{\mathrm{Padm\acute e}}-L_{C=8}\approx 2\,P_{8\text{--}31}+P_{32\text{--}63}-P_{128\text{--}511},
+\end{equation}
+where $P_{a\text{--}b}$ is the prior mass of names whose span is $a$ to $b$ px (no span is below 8 px, and the rare spans of 512 px or more have a step of 32 px). Fig.~\ref{fig:model} compares Eq.~(3) with the measured gap in all 72 list-cells. In the 60 proportional cells the prediction was within 0.06 bits of the measurement (mean error 0.014 bits, $r=0.9997$) and had the right sign in every cell, including every cell where the order flips. It fails in the monospace font, where widths sit one advance apart and are not spread evenly inside a step, and has the wrong sign in 6 of 12 cells; there the measured gap is within 0.03 bits of zero in those 6 cells. For a tool builder, Eq.~(3) is a check that needs no attack simulation: render the candidate names once, and Padm\'e should leak less than $C{=}8$ only when the share of names at 128 px or wider exceeds the share at 32 to 63 px plus twice the share at 8 to 31 px.
+
+The same model predicts that each doubling of a class removes about one bit while the class is narrow compared with the spread of the widths. In the proportional cells of the four lists, doubling $C$ from 1 to 16 px removed 0.93 to 0.98 bits per doubling on average, while doubling from 16 to 32 px and from 32 to 64 px removed 0.82 and 0.56 bits, because those classes are about as wide as the spread of widths itself (prior-weighted standard deviation 7 to 29 px).
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig7_step_model.pdf}
+\caption{Measured against predicted (Eq.~(3)) leak difference between Padm\'e and $C{=}8$, width-only track, all 72 list-cells. Blue: proportional fonts; red: Liberation Mono. The dotted line is equality.}
+\label{fig:model}
+\end{figure}
+
+\textbf{Measurement resolution.} The size axis can be read as resolution. Within one font, the 24 px rendering is the 12 px text seen at twice the resolution, rasterized and hinted at that size, as a raster at twice the resolution would be. From 12 to 24 px the exact box gained 0.75 to 1.00 bits in the proportional fonts of the four lists, close to the one bit per doubling the model predicts. A class fixed in page units doubles in pixels, so $C{=}8$ at 12 px is the same page width as $C{=}16$ at 24 px; the two leaked the same bits within 0.03 bits in all 20 proportional font-list pairs. The share removed by a fixed page-unit class therefore grows with resolution: on census, $C{=}8$ at 12 px removed 54\% to 57\%, and the same page width at 24 px removed 61\% to 63\%. This covers only a factor of two on one rasterizer, not PDF coordinates, but it suggests that an attacker who measures more finely gains against exact boxes and not against a class fixed in page units.
+
+\subsection{Summary of Findings}
+
+Table~\ref{tab:readout} compares what each defense was expected to do with what we observed.
+
+\begin{table}[!t]
+\caption{Expected against observed, by defense.}
+\label{tab:readout}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{p{1.45cm}p{2.5cm}p{3.1cm}}
+\toprule
+\textbf{Defense} & \textbf{Expected} & \textbf{Observed (census)}\\
+\midrule
+Exact box & Leaks most & 5.281 bits; top-10 0.370; pooled p99 9.96; worst cell max 19.12\\
+Padm\'e & One point near the frontier & 3.398 bits at area 1.554; $C{=}8$ lower on census, Padm\'e lower on synthetic; neither dominates\\
+Width-class & $L\le\log_2K$; same on re-release & 2.843, 1.152, 0.645 bits at 1.595, 1.946, 2.232; same at 1 to 8 releases\\
+Fixed p95 & Low mean, tail exposed & Mean 0.215 but pooled p99 9.30 and worst cell max 19.12\\
+Field box & Zero leak, most black & 0 bits at area 3.810 (width-only)\\
+Fresh pad & Helps once, then degrades & 2.684 $\rightarrow$ 4.549 ($U(0,8)$); 1.127 $\rightarrow$ 3.158 ($U(0,32)$)\\
+Stored pad & Flat, like a deterministic box & 2.684 and 1.127 at 1 and 8 releases\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Practical Guidance}\label{sec:guidance}
+
+Use a start-aligned, deterministic box. Round the width up to a class $C$ chosen from the leak you can accept. A tool uses one font and size, so read the numbers for that font in Table~\ref{tab:fonts} rather than the 18-cell mean. For proportional fonts, 8 px removed 46\% to 57\% of the width-only leak in each cell and 64 px about 90\% on average (83\% to 99\% per cell). These are pixel values at 12 to 24 px. Define the class in page units, as a fraction of the font size, rather than in screen pixels: a class of two thirds of the font size (8 px at 12 px, 16 px at 24 px) leaked the same bits at both sizes, while the exact box leaked about one bit more at the larger size (Section~\ref{sec:model}). For a monospace font, choose $C$ relative to the advance width: $C{=}8$ did almost nothing there, and several advances were needed. Use the fixed field width if no leak is acceptable. Store the box so that every re-release repeats it, and if the document must be re-typeset in another size or font, keep the same class rule: in our re-release test (first release in DejaVu Sans at 12 px), two exact boxes leaked 6.5 to 7.6 bits in total, against 3.3 to 3.5 for two $C{=}8$ boxes, and switching from a class to an exact box gave back almost all of the exact box's leak. Keep a padded box start-aligned; our centered configuration is a stress test, and a centered box loses most of its benefit because its position reveals the text width. Avoid fresh random padding if a document may be released more than once; stored random padding is a reasonable alternative but needs a stored draw per box. To choose between Padm\'e and $C{=}8$ for one font and size, use Eq.~(3): Padm\'e wins only when enough names are 128 px or wider, which held in 13 of 18 synthetic cells but in only 1 of 18 census cells. The widest and narrowest names can sit alone in the top or bottom class; merging the extreme classes into their neighbors removed these lone names at $C{=}8$ and $C{=}32$ (Appendix~\ref{app:merge}). Where one name matters most, use the field box. Padding limits what the width reveals; it does not limit what the surrounding text reveals. All percentages here assume an attacker who reproduces the renderer's widths in whole pixels (Section~\ref{sec:threats}).
+
+\section{Limitations and Threats to Validity}\label{sec:threats}
+
+\emph{Construct.} We measure how many names a box leaves possible, not whether a person can read or guess the name. Bits and top-10 are a proxy for risk. \emph{Internal.} All results assume an attacker who reproduces the renderer's widths exactly, in whole pixels. Real PDF producers may lay out text differently from Pillow, and an attacker could measure finer than a pixel or calibrate a producer's glyph advances from the visible text in the same PDF; we did not study these cases. Reading the size axis as resolution (Section~\ref{sec:model}) suggests that a finer measurement adds about one bit per doubling to the exact box but leaves a class fixed in page units unchanged; this covers only a factor of two on one rasterizer. The study therefore supports the order of the defenses better than the exact number of bits an attacker would gain from a real redacted PDF. The prior is each list's own frequency, treated as the population. The field width $F$ is the widest name in each cell, so the field box's area depends on that one name; a list with a very long outlier name, as in the Arezzo list, gets a much wider field box. Setting $F$ at the 99th percentile instead lowers that area at a small leak (Appendix~\ref{app:qcap}). \emph{External.} The lists are Latin-script and English-style or Italian names. Other scripts, other fonts, multi-line text, and real documents are untested, and one of the lists is synthetic. \emph{Conclusion.} Only attackers that match the box width against a name list were tested. The bootstrap intervals describe resampling of each name list only (list composition), not variation across fonts, sizes, or renderers; we therefore give the spread across font cells as the main uncertainty.
+
+\section{Reproducibility}\label{sec:repro}
+
+The numbers come from scripts with fixed seeds (the name bootstrap uses seed 20261205). Before every run, the code checks two reference values: 6.654311 bits for the four-edge tight box and 5.281303 bits for the width-only exact box. Rendering used Pillow 13.0.0 with Raqm 0.11.0, FreeType 2.14.3, HarfBuzz 14.5.0 and FriBidi 1.0.13, and NumPy 2.5.5; font file checksums are recorded with the results. Names are rendered in title case (for example, Smith), as in the released name-list scripts. The census list is the first 50,000 alphabetic rows of the 2010 Census file in file order; 107 surnames share the count 419 at the cut, and the first two in file order are kept. The repository holds the span files, the name-list derivations, and, for every table and plotted figure in this paper, the script that computes it from the span files and the result file it writes; its README lists each table with its script. All scripts read the released span files and do not render. The version used for this paper is tagged ``ieee-access-v1''.
+
+\section{Conclusion}\label{sec:conclusion}
+
+A redaction box leaks its size, even when the text underneath is removed correctly. On census surnames, a width-only exact box measured in whole pixels leaked 5.28 bits on average (2.74 to 6.44 across font cells) against an attacker who matches the renderer exactly. Rounding to a class of 8 or 64 px removed 46\% or 88\% of that for about 6\% or 49\% more area than the exact box, and deterministic classes stay fixed across releases. The width-class sequence holds on four name lists. A simple step-size model predicts the gap between Padm\'e and $C{=}8$ in every proportional-font cell from the widths alone, and a class fixed in page units kept its leak when the text was rendered at twice the resolution, while the exact box gained about one bit. Re-typesetting adds leak under every rule except the field box. The benefit largely disappears when the box is centered, because its position then reveals the width, or when the font is monospace and the class is small. These results show the order of the defenses more reliably than the exact bits a real attacker would gain from a real PDF. The findings do not extend to image attacks on scans, other scripts, or real redacted documents, and names that stand alone in their class stay exposed unless the full field is used.
+
+\section*{Data Availability}
+Code and data for this paper are available at \url{https://github.com/neervasa00000000/Guard}. The census, SSA, and Arezzo lists are public; the synthetic names are generated by the released code. No real redacted document was used.
+
+\section*{Responsible Use}
+This work measures how much a redaction box reveals so that redactors can choose safer boxes. We used only public name lists and generated names, made no attempt to identify anyone in a real redacted document, and release code and aggregate results rather than recovered names.
+
+\section*{Conflict of Interest}
+The author declares no conflicts of interest.
+
+\appendices
+\section{Confidence Intervals for the Four Lists}\label{app:ci}
+Table~\ref{tab:ci} gives the point estimates, the bootstrap bias (mean of resamples minus point), and the plain 2.5th--97.5th percentile interval of the resamples for each of the four lists. Each list has its own shared resample of the names (1,000 draws, seed 20261205). The field box is omitted (0 bits). The points equal the values in the main tables. Because names that are not drawn drop out, the plug-in entropy is biased downward under resampling; where the bias is large relative to the spread (the four-edge tight box on census and SSA), the plain interval lies below the point estimate. The last column is the bias-corrected percentile interval, the plain interval minus the bias; it contains the point estimate in every row. We also computed BCa intervals (the script is released). Where most resamples fall below the point, as for the four-edge rows (97\% to 100\% of resamples) and the width-only exact box (73\% to 95\%), the upper BCa endpoint is the largest resample, so we report the bias-corrected percentile interval instead. The Miller--Madow correction, $(K-1)/(2N\ln 2)$ bits for $K$ distinct boxes and $N{=}50{,}000$ names, adds 0.0016 bits for the exact box, 0.0002 for $C{=}8$, and 0.0065 for the four-edge tight box. These intervals reflect list composition only; the spread across font cells (Section~\ref{sec:rq1}) is far larger.
+
+\begin{table}[!t]
+\caption{Bits leaked, resampling bias, plain percentile name-resample intervals, and bias-corrected intervals (plain minus bias), four lists (width-only track and four-edge tight box).}
+\label{tab:ci}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{\input{tables/cis.tex}}
+\end{table}
+
+\section{Merged Extreme Classes}\label{app:merge}
+The lone-name tail comes from the narrowest and widest classes. The merge rule moves the narrowest class into the next class, and merges the widest two classes into one that publishes the wider width, so the box still covers the text. Both moves use the original class labels. Cells with fewer than four classes are left unchanged, because applying the rule there would collapse them into the field box. In the census list this leaves 1 of 18 cells unchanged at $C{=}32$ (the cell with 3 classes) and 13 of 18 at $C{=}64$ (cells with two or three classes), so the merged $C{=}64$ row mostly equals the plain row except in 5 cells. Table~\ref{tab:merge} gives the results. At $C{=}8$ the rule removes the lone names at no extra width; at $C{=}32$ it lowers the worst cell max to 11.4 bits and the mean cell max to 6.8 bits, at a cost of 1.32 against 1.28 times the text width; at $C{=}64$ it leaves one lone name and the worst cell max at 18.6 bits, and the mean cell max is 7.6 bits at 1.49 against 1.45 times the text width.
+
+\begin{table}[!t]
+\caption{Width classes with and without merging the extreme classes (census, width-only). ``Width vs.\ text'' is, in each cell, the prior-weighted mean published width divided by the prior-weighted mean span, averaged over the 18 cells.}
+\label{tab:merge}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\input{tables/merge.tex}
+\end{table}
+
+\section{Field Width at a Quantile}\label{app:qcap}
+In the main results the cap $F$ is the widest span in each cell. Here $F$ is the unweighted 99.9th or 99th percentile of the spans in the cell. Names wider than $F$ cannot fit in the field; they get the next multiple of 64 px (field box) or their uncapped class ($C{=}64$). Table~\ref{tab:qcap} gives the prior share of names that overflow, the field box's leak, area (relative to the tight text box, full line height), and name-cells alone in their box, and the $C{=}64$ leak and alone count.
+
+\begin{table}[!t]
+\caption{Field width $F$ at the widest name or at a quantile of the spans (width-only, 18-cell means; ``alone'' summed over cells).}
+\label{tab:qcap}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\columnwidth}{!}{\input{tables/qcap.tex}}
+\end{table}
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\begin{IEEEbiographynophoto}{Neer Jaykumar Vasa}
+is a Master of Information Technology student at the Faculty of Information Technology, Monash University, Clayton, VIC, Australia. He works on the Globus project at the EmVis lab at Monash University. His research interests include document privacy and information leakage. ORCID: 0009-0002-1097-9083.
+\end{IEEEbiographynophoto}
+
+\EOD
+
+\end{document}

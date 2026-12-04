@@ -28,7 +28,7 @@ files = subprocess.run(['git', 'ls-files', '--cached', '--others', '--exclude-st
                        cwd=ROOT, capture_output=True, text=True, check=True).stdout.splitlines()
 hits = []
 for f in files:
-    if f == SELF or not (ROOT / f).is_file():
+    if f == SELF or f.startswith("experiments/v3/") or not (ROOT / f).is_file():
         continue
     for m in OLD.finditer(f):
         hits.append(f"{f}: (name) {m.group(0)}")

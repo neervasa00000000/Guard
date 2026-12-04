@@ -1,4 +1,4 @@
-# Guard v3 benchmark
+# Guard v3 measurements
 
 This folder measures how much a published redaction width narrows a public name list. The score is the prior entropy minus the expected posterior entropy, in bits. The files are counts and rates. They do not contain name strings or real documents.
 
@@ -10,7 +10,7 @@ The locked check compares those tables with a fresh run of the same scorer. It r
 |---|---|
 | `_import/scripts/` | Shared scorer and the 2010 gate |
 | `name_lists/` | SSA given names, synthetic full names, and Arezzo surnames |
-| `benchmark/` | Defence API, leaderboard, Croissant metadata, datasheet, artifact appendix |
+| defence API, leaderboard, datasheet | Left in place because the launch scripts call that folder |
 | `p1_ci/`, `ablations/`, `attackers/`, `unredact/`, `fixes/` | Result tables |
 | `NUMBERS_LOCK.csv` | Every locked number, with the script, output file, and seed |
 | `verify_numbers.py` | Recomputes the lock file |
@@ -34,10 +34,10 @@ The launch scripts read the account from the environment. Nothing in this folder
 ```sh
 export GCP_PROJECT=YOUR_GCP_PROJECT
 export GCP_SERVICE_ACCOUNT=YOUR_SERVICE_ACCOUNT
-bash experiments/v3/gcp/launch_job.sh benchmark
+bash experiments/v3/gcp/launch_job.sh
 ```
 
-`GCP_PROJECT` is the Google Cloud project id. `GCP_SERVICE_ACCOUNT` is the compute service-account email, such as `YOUR_SERVICE_ACCOUNT`. Each launcher copies the project id into a temporary startup script and deletes that file when the launch ends.
+`GCP_PROJECT` is the Google Cloud project id. `GCP_SERVICE_ACCOUNT` is the compute service-account email. Each launcher copies the project id into a temporary startup script and deletes that file when the launch ends. The job name is the first argument of `launch_job.sh`.
 
 ## Check the locked numbers
 
@@ -55,3 +55,7 @@ python3 experiments/v3/verify_numbers.py
 | Arezzo surnames | Comune di Arezzo, surnames counted in the municipality at 31/12/2017, modified 2018-07-03 | CC BY 2.0 IT in the download. The portal label says CC BY 4.0. One municipality, not a national list |
 
 Attribution for the Arezzo file: Comune di Arezzo, Statistica sulla frequenza dei cognomi censiti nel Comune di Arezzo al 31/12/2017.
+
+## Label
+
+In `name_lists/results.csv`, `p1_ci/results.csv`, and the locked names that contain the words "exact box", that label is the four-edge tight box (6.654 bits on the census list). The paper's width-only exact box is 5.281 bits. The lock file reads those names, so the label is unchanged.

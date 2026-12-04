@@ -1,14 +1,18 @@
-# Guard
+# How Much Does a Redaction Box Give Away? An Empirical Evaluation of Width-Based Defenses
+
+Start here: [`ieee_access/README.md`](ieee_access/README.md). That folder has a script and a result file for every table and plotted figure in the IEEE Access paper.
+
+## Older study (tag V1)
 
 This repository is the research code and archived results for the paper “How Much Does a Redaction Box Reveal? Geometry Leakage and Over-Redaction Under Matched-Renderer Attacks.”
 
-Cite the software as: Vasa, N. Guard: Research Code and Data for Measuring Geometry Leakage of Redaction Boxes. GitHub Repository, 2026. The manuscript cites this repository as reference [30].
+Cite the software as: Vasa, N. Guard: Research Code and Data for Measuring Geometry Leakage of Redaction Boxes. GitHub Repository, 2026. The manuscript cites this repository.
 
-Older tags are historical snapshots. This tree is tag V1.
+Older tags are historical snapshots.
 
 ## Requirements
 
-Python packages for the archive rebuild are listed in `requirements.txt` and `environment.yml`. Pillow 13.0.0 is the pin for that non-render path. New renders must use `research/main_sweep/requirements-render.txt` (Pillow 12.3.0 with RAQM 0.10.5), matching the paper. The original-name study used Pillow 12.0.0 with RAQM off. Do not mix those stacks.
+Python packages for the archive rebuild are listed in `requirements.txt` and `environment.yml`. Pillow 13.0.0 is the pin for that non-render path. New renders must use `research/main_sweep/requirements-render.txt` (Pillow 12.3.0 with RAQM 0.10.5). That Pillow 12.3.0 / RAQM 0.10.5 line is for the older study. The original-name study used Pillow 12.0.0 with RAQM off. Do not mix those stacks.
 
 `requirements-optional.txt` adds pytesseract, PyMuPDF, ReportLab, and pypdf for research tests. Those packages are not required for the archive rebuild.
 
@@ -34,9 +38,9 @@ sh scripts/run_all.sh
 | `results/` | Archived outputs for those programs |
 | `data/` | Shared archives and the data licence |
 | `manuscript/` | Claim map and figure scripts |
-| `experiments/v3/` | Public redaction-box benchmark on census, SSA, synthetic, and Arezzo names |
+| `experiments/v3/` | span files, scorer and locked numbers used by the IEEE Access paper |
 
-## v3 benchmark
+## v3 measurements
 
 `experiments/v3/` compares defences by how much a published redaction width narrows a public name list. The tables are aggregates. Name strings and real documents are not in the tree. Sources, licences, and the folder layout are in `experiments/v3/README.md`. From the repository root, with NumPy installed:
 
@@ -74,7 +78,7 @@ python3 experiments/class_policies/class_policies.py
 
 Third-party page images, font binaries, the full census file, and model weights are not in this tree.
 
-- 2010 Census surnames: <https://www2.census.gov/topics/genealogy/2010surnames/names.zip>. SHA-256 `6b4933178060b4e5ac8dd9a611ec15472d35eab98fe9027474bc5ccc5b7a8708`. Public-domain US government work. `research/main_sweep/data/surnames_head1000.csv` is the first 1,000 alphabetic names only.
+- 2010 Census surnames: <https://www2.census.gov/topics/genealogy/2010surnames/names.zip>. SHA-256 `6b4933178060b4e5ac8dd9a611ec15472d35eab98fe9027474bc5ccc5b7a8708` is the hash of `Names_2010Census.csv` inside `names.zip`, not the hash of the zip. Public-domain US government work. `research/main_sweep/data/surnames_head1000.csv` is the first 1,000 alphabetic names only.
 - DocLayNet and FUNSD: use the authors’ releases. Pages are not included.
 - FOIA box geometry: measurements only, from van Heusden, Marx and Meijer, IJDAR 2025, Zenodo 10805206, CC BY 4.0. Page images are not included.
 - Fonts. The six study fonts, with the SHA-256 values in `research/main_sweep/data/fonts.json` and the baseline rows of `results/font_sensitivity/font_hashes.csv`, are DejaVu Sans `57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e`, DejaVu Serif `8cb29f7db250ebb2551a6ce2c1e0bfd5a0eb520e9e233370db0493e82e1f36f7`, Liberation Sans `bade59d822652f76e6941aa87b40a87c13d1cc70db98ededb5011127efafd1d3`, Liberation Serif `9caef765d2e891c10dd73658894f01e660fe0c1c83e0bda7d6edf561d8f623d4`, Noto Sans `7b8cac46a1c86d2533a616b1fcf4e1926b8e39bda69034508b0df96791f56d97`, and Liberation Mono `5883330d94debd992952cd8f0571b225f478c2d797d3f36c7521b0a5c9bde0f2`. DejaVu is under the Bitstream Vera / DejaVu licence. Liberation and Noto are under SIL OFL 1.1. Bit-exact Liberation re-renders need those exact builds, not merely a font of the same family. The alternate Liberation Sans build is `f8ace1f892b2bd9dc1792ba7f097fa7588f84fed48321480e04de5390828221f`. `scripts/fetch_data.py` does not download fonts. Put the six files in one directory, set `E1_FONT_DIR` to that directory, and run `python3 scripts/check_fonts.py`. The renderer reads `E1_FONT_DIR` the same way and exits if a file is missing or the hash does not match.

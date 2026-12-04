@@ -1,0 +1,10 @@
+{
+  "pass": true,
+  "n_names": 50000,
+  "n_cells": 18,
+  "exact_box_bits": 6.65431120912241,
+  "width_only_bits": 5.281303013132832,
+  "exact_gate": 6.65431120912241,
+  "width_gate": 5.281303013132832,
+  "census_sha256": "6b4933178060b4e5ac8dd9a611ec15472d35eab98fe9027474bc5ccc5b7a8708"
+}
